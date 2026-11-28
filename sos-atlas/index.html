@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoS Atlas · AI for Mathematics Atlas</title>
+<meta name="description" content="SoS Atlas: which classes of polynomials have exact sum-of-squares certificates, under what conditions, and how cheaply. Every theorem is kept as a reusable skill.">
+<link rel="canonical" href="https://aimathatlas.org/sos-atlas/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>
+/* VOICE: the same calm, exact research ledger as the Atlas; every entry says who found it and how sure we are.
+   IDEA: an atlas of polynomial classes. Each entry is a region on the map: SoS-exact, not SoS, or a boundary.
+   PICTURE: the propose-and-verify loop around a skill library; two skills (build a Gram matrix / rule every Gram matrix out) that together locate the boundary.
+   COLOUR and TYPE: Oxford blue ground as on the Atlas; green for positive (SoS) entries, coral for negative, gold for boundaries and transfers, violet for human-research provenance. */
+:root{color-scheme:dark;--bg:#001a3a;--bg2:#002147;--panel:#06294f;--panel2:#0a3263;--line:#1e4a80;--ink:#f3f6fb;--mute:#a9bcd6;--sky:#5aa9ff;--gold:#d9a93a;--coral:#ff7a6b;--teal:#5fd1c1;--green:#4cc38a;--violet:#c3b2ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+h3{font-size:18px;font-weight:600;line-height:1.28}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:72ch;margin:10px 0 0}
+nav{position:sticky;top:0;z-index:5;background:rgba(0,26,58,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.brand{font-family:"Inter Tight";font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand span{color:var(--gold)}
+nav a.l{color:var(--mute);text-decoration:none;font-size:14px;padding:8px 2px}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
+nav a.l.on{color:var(--ink);border-bottom:2px solid var(--gold)}
+.hero{background:radial-gradient(1100px 480px at 75% 0%,#0b3a74 0%,transparent 60%),var(--bg2);border-bottom:1px solid var(--line)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:36px;align-items:start}
+.hero h1{font-size:clamp(38px,5.2vw,62px);font-weight:700;margin:6px 0 12px}
+.eyebrow{color:var(--gold);font-weight:600;font-size:14px}
+.big{font-size:clamp(18px,1.7vw,21px);color:#dbe6f4;max-width:58ch;margin:0}
+.qs{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;counter-reset:q}
+.qs li{counter-increment:q;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(6,41,79,.6)}
+.qs li::before{content:counter(q);width:34px;height:34px;border-radius:9px;background:var(--sky);color:#001a3a;display:grid;place-items:center;font:700 16px "Inter Tight"}
+.qs b{display:block}.qs span{color:var(--mute);font-size:14.5px}
+.amb{margin-top:20px;border-left:3px solid var(--gold);padding:4px 0 4px 14px;color:#ffe2a8;font-size:16px;max-width:60ch}
+.prov{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(6,41,79,.75)}
+.prov h3{margin-bottom:8px}
+.prov .row{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:start;margin-top:12px}
+.prov p{margin:0;color:#d6e1f0;font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:14px;background:rgba(6,41,79,.6)}
+.stat b{display:block;font-family:"Inter Tight";font-size:clamp(24px,3vw,32px);color:var(--sky)}
+.stat span{color:var(--mute);font-size:13px}
+.b{display:inline-block;font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.4}
+.b.hu{color:#1b1140;background:var(--violet);border-color:var(--violet);font-weight:600}
+.b.ai{color:var(--sky);border-color:var(--sky)}
+.b.pos{color:var(--green);border-color:var(--green)}
+.b.neg{color:var(--coral);border-color:var(--coral)}
+.b.bd{color:var(--gold);border-color:var(--gold)}
+.b.tr{color:var(--teal);border-color:var(--teal)}
+.b.st{color:#e8eef7;border-color:#7d95b5}
+.b.op{color:#ffd9d3;border-color:#ff7a6b;border-style:dashed}
+/* loop */
+.loop{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center;margin-top:24px}
+.sk2{display:grid;gap:14px}
+.sk{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.sk .hd{padding:10px 16px;font:600 16px "Inter Tight";color:#fff}
+.sk.p .hd{background:#1f6b45}.sk.n .hd{background:#a8323e}
+.sk .bd{padding:12px 16px;color:#d6e1f0;font-size:15px}
+.sk .bd small{color:var(--mute)}
+.bound{color:#dbe6f4;font-size:15.5px;margin:4px 0 0}
+.figl{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#022a57,#011d40);aspect-ratio:11/8;position:relative}
+.figl svg{position:absolute;inset:0;width:100%;height:100%}
+.fails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.fail{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel)}
+.fail h3{font-size:16px}.fail p{margin:6px 0 0;color:var(--mute);font-size:14.5px}
+.note{border:1px solid var(--gold);background:rgba(217,169,58,.07);border-radius:12px;padding:14px 18px;color:#f1e3c2;font-size:15px;margin-top:22px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:24px}
+.skill{border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;flex-direction:column}
+.skill .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:16px 18px 0}
+.skill .no{font:700 13px "Inter Tight";color:var(--gold);letter-spacing:.02em}
+.skill h3{padding:4px 18px 0}
+.skill dl{margin:10px 18px 16px;display:grid;gap:8px}
+.skill dt{font-weight:600;font-size:13.5px;color:var(--ink)}
+.skill dd{margin:0;color:#cfdbec;font-size:14.5px}
+.skill ol{margin:2px 0 0;padding-left:20px;color:#cfdbec;font-size:14.5px}
+.skill .src{margin:auto 18px 16px;font-size:13px;color:var(--mute)}
+/* examples */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}
+.tab,.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 14.5px Inter;cursor:pointer}
+.tab[aria-selected=true],.chip[aria-pressed=true]{background:var(--panel2);color:var(--ink);border-color:var(--sky)}
+.tab:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ex{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:clamp(16px,2.4vw,26px)}
+.ex[hidden]{display:none}
+.ex .g2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:26px}
+.ex p{margin:0 0 10px;color:#d6e1f0}
+.ex .k{color:var(--mute);font-size:14px}
+.stepper{display:flex;gap:6px;margin:14px 0}
+.stepper button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 14px Inter;cursor:pointer}
+.stepper button[aria-current=step]{background:var(--sky);color:#001a3a;border-color:var(--sky)}
+.stepbody{min-height:150px;border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(0,26,58,.5)}
+.stepbody h3{margin-bottom:6px}
+.stepbody ul{margin:6px 0 0;padding-left:20px;color:#d6e1f0}
+.nav2{display:flex;gap:10px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:10px;font:600 14.5px Inter,sans-serif;text-decoration:none;border:1px solid var(--sky);color:var(--ink);background:transparent;cursor:pointer}
+.btn:hover{background:rgba(90,169,255,.12)}
+.btn.p{background:var(--sky);color:#001a3a}
+.flow{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.flow li{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:rgba(0,26,58,.5);color:#d6e1f0;font-size:14.5px}
+.flow li.hot{border-color:var(--coral);background:rgba(255,122,107,.1)}
+.side{border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(0,26,58,.5)}
+.side h3{margin-bottom:8px}
+.side p{font-size:14.5px}
+.regime{margin-top:12px}
+.regime svg{width:100%;height:auto;display:block}
+/* atlas table */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.cnt{color:var(--mute);font-size:14px;margin:8px 0 0}
+.grp{margin:30px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.grp h3{font-size:21px;color:var(--ink)}
+.grp span{color:var(--mute);font-size:14.5px}
+.entries{display:grid;gap:12px}
+.entry{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:18px}
+.entry.human{border-left:4px solid var(--violet)}
+.entry.ai{border-left:4px solid var(--sky)}
+.entry.open{border-style:dashed}
+.entry .cls{color:var(--gold);font-weight:600;font-size:13px}
+.entry h4{font:600 17px/1.3 "Inter Tight";margin:3px 0 6px}
+.entry p{margin:0;color:#d6e1f0;font-size:15px}
+.entry .who{margin-top:6px;color:var(--mute);font-size:13.5px}
+.entry .meta{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.entry .lk{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.entry .lk a{font-size:13.5px;font-weight:600;color:var(--sky);text-decoration:none;border-bottom:1px solid rgba(90,169,255,.4)}
+.entry[hidden]{display:none}
+.lemmas{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;margin-top:14px}
+.lemma{border:1px solid var(--teal);border-radius:14px;padding:16px 18px;background:rgba(95,209,193,.06)}
+.lemma h4{font:600 16.5px/1.3 "Inter Tight";margin:0 0 6px}
+.lemma p{margin:0 0 6px;color:#d6e1f0;font-size:14.8px}
+.lemma .why{color:var(--mute);font-size:13.8px}
+.lemma[hidden]{display:none}
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.pr{border:1px solid var(--gold);border-radius:14px;padding:16px;background:rgba(217,169,58,.06)}
+.pr p{margin:6px 0 0;color:#e9dcc0;font-size:14.5px}
+.algo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.algo .stat b{font-size:clamp(28px,3.4vw,40px)}
+footer{color:var(--mute);font-size:13.5px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.katex{font-size:1.02em}
+.entry .katex-display,.lemma .katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media(max-width:960px){.hero .grid,.loop,.ex .g2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fails,.princ,.algo{grid-template-columns:1fr}.entry{grid-template-columns:1fr}.entry .meta{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:600px){.skills,.lemmas{grid-template-columns:1fr}nav a.l{font-size:13px}.stepper button{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+  <a class="brand" href="/">AI for Mathematics <span>Atlas</span></a>
+  <a class="l" href="/#results">Results</a><a class="l on" href="/sos-atlas/" aria-current="page">SoS Atlas</a><a class="l" href="#loop">How it works</a><a class="l" href="#skills">Skills</a><a class="l" href="#examples">Worked examples</a><a class="l" href="#atlas">The atlas</a><a class="l" href="/#ask">Ask us</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="grid">
+    <div>
+      <div class="eyebrow">SoS Atlas · sums of squares and polynomial optimisation</div>
+      <h1>A map of where sums of squares work, and where they stop</h1>
+      <p class="big">Many scientific questions come down to finding the true minimum of a polynomial model and proving that nothing lower exists. Sums of squares can give that proof, but the theory is scattered: one problem family, one theorem, one paper at a time. SoS Atlas gathers it into one library and keeps every theorem as a reusable skill.</p>
+      <ol class="qs" aria-label="The four questions SoS Atlas answers for a class of problems">
+        <li><div><b>Can we solve it with a guarantee?</b><span>A certified global minimum, not just a good local one.</span></div></li>
+        <li><div><b>Under what conditions?</b><span>A condition on the coefficients of the whole class, not one solved instance.</span></div></li>
+        <li><div><b>What is the most efficient method?</b><span>The smallest certificate that is still exact.</span></div></li>
+        <li><div><b>If the guarantee does not apply, why not?</b><span>A counterexample or obstruction that marks the boundary, and sometimes a new theorem.</span></div></li>
+      </ol>
+      <p class="amb">The ambition is not simply to automate mathematical discovery. It is to make mathematical discoveries reusable.</p>
+    </div>
+    <aside class="prov" aria-label="Who wrote what">
+      <h3>Who wrote what</h3>
+      <p>Every entry says where it came from.</p>
+      <div class="row"><span class="b hu">Our research</span><p>Ideas, proofs and papers by our own researchers, done without the AI workflow: Kate Wenqi Zhu's doctoral research with Coralia Cartis, earlier papers, and work with co-authors.</p></div>
+      <div class="row"><span class="b ai">AI-assisted</span><p>Found with the multi-agent workflow of the <a href="/">AI for Mathematics Atlas</a>. The people named on each entry understood, checked and wrote it.</p></div>
+      <p style="margin-top:14px;color:var(--mute);font-size:13.5px">Statuses are stated conservatively. "Draft" means a written proof exists that has not yet been independently checked; it is not a claim of correctness or of novelty.</p>
+    </aside>
+  </div>
+  <div class="stats" id="stats">
+    <div class="stat"><b id="n-all">–</b><span>entries in the atlas</span></div>
+    <div class="stat"><b id="n-hu">–</b><span>from our own research</span></div>
+    <div class="stat"><b id="n-ai">–</b><span>from the AI-assisted workflow</span></div>
+    <div class="stat"><b id="n-tr">–</b><span>transfer lemmas</span></div>
+  </div>
+</div></header>
+
+<section class="band" id="loop"><div class="wrap">
+  <h2>From solving problems to finding where theorems are</h2>
+  <p class="lede">A mathematician leads; AI agents from different companies open lanes in parallel, each testing one hypothesis grounded in the literature. Lanes report, challenge each other and exchange results. Some survive; others are closed by a counterexample or an obstruction. What survives is proved, checked, and distilled into a skill that the next problem can call.</p>
+  <div class="loop">
+    <div class="sk2">
+      <div class="sk p"><div class="hd">Positive skill: Strict Gram</div><div class="bd">Build a positive definite Gram matrix \(Q\succ0\): with enough regularisation, the model is SoS-exact. <small>Cartis &amp; Zhu, 2026</small></div></div>
+      <div class="sk n"><div class="hd">Negative skill: Complex Gram Obstruction</div><div class="bd">Rule out every \(Q\succeq0\): the form is not a sum of squares. <small>Zhu &amp; Nie, 2026</small></div></div>
+      <p class="bound">Used together they locate the <b>boundary</b>: for which polynomial families is a sum-of-squares relaxation exact, and where does it stop?</p>
+    </div>
+    <div class="figl" role="img" aria-label="Diagram of the SoS Atlas loop: conjecture from many experiments, counterexample search, proof by composing lemmas, exact verification and Lean, then a new skill is distilled into the skill library at the centre, which feeds the next conjecture.">
+      <svg id="cyc" viewBox="0 0 660 480"></svg>
+    </div>
+  </div>
+  <div class="fails">
+    <div class="fail"><h3><span class="b neg">Counterexample</span></h3><p>The hypothesis is refuted. Close the lane and keep the counterexample: it shows exactly where a theorem stops working.</p></div>
+    <div class="fail"><h3><span class="b bd">Obstruction</span></h3><p>One method is structurally blocked. Record the boundary and try another method.</p></div>
+    <div class="fail"><h3><span class="b st">Failed search</span></h3><p>No proof has been found yet. The status stays "unknown"; a failed search never counts as a disproof.</p></div>
+  </div>
+  <p class="note"><b>Status.</b> The skills and the theorems behind them exist. The loop is what we are building; it is not yet an autonomous system. Bad ideas have become affordable, and informative, but understanding, checking and writing remain a human stage.</p>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <h2>The skill library</h2>
+  <p class="lede">When we establish a theorem we keep more than its proof: the technique behind it, its assumptions, its construction, its limits, and how to apply it elsewhere. Each skill below is written so that a person or an agent can call it on the next problem.</p>
+  <div class="skills">
+
+    <article class="skill"><div class="top"><span class="no">SKILL 01 · NEGATIVE</span><span class="b ai">AI-assisted</span></div>
+      <h3>Complex Gram Obstruction</h3>
+      <dl>
+        <dt>When to call it</dt><dd>An agent is trying to prove that a family is a sum of squares and cannot build a positive semidefinite Gram matrix.</dd>
+        <dt>Procedure</dt><dd><ol><li>Parametrise all admissible Gram matrices.</li><li>Reduce by symmetry.</li><li>Test in complex Hermitian directions: \(Q\succeq0\Rightarrow V^*QV\succeq0\) for complex \(V\).</li><li>Seek one witness that is negative for all of them.</li><li>Verify exactly; formalise if possible.</li></ol></dd>
+        <dt>Output</dt><dd>A checkable obstruction certificate, or an honest "none found".</dd>
+        <dt>Do not use when</dt><dd>The Gram family has not been fully parametrised.</dd>
+      </dl>
+      <div class="src">From the Toeplitz Böttcher–Wenzel form (László's question, 2012). Careful: this is not "the polynomial is negative at a complex point"; a real PSD Gram matrix must pass every Hermitian test.</div>
+    </article>
+
+    <article class="skill"><div class="top"><span class="no">SKILL 02 · POSITIVE</span><span class="b ai">AI-assisted</span></div>
+      <h3>Strict Gram for sufficiently regularised models</h3>
+      <dl>
+        <dt>When to call it</dt><dd>A Taylor model of degree \(2d-1\) with a Euclidean regulariser \(\tfrac{\sigma}{2d}\|s\|^{2d}\) and a nonzero gradient \(g\).</dd>
+        <dt>Procedure</dt><dd><ol><li>Shift to the global minimiser \(s^*\) and split the gap into a Taylor part and the radial Bregman remainder \(R_{s^*}\).</li><li>Use the strictly positive definite Gram matrix of \(R_{s^*}\) on the full basis of degrees \(1,\dots,d\), with margin \(\lambda_{\min}\ge c_{n,d}\min\{\|s^*\|^{2d-2},1\}\).</li><li>Absorb the bounded lower-degree terms into that margin.</li></ol></dd>
+        <dt>Output</dt><dd>A threshold on \(\sigma\) beyond which the model is SoS-exact at the zeroth level, with a unique global minimiser. Convexity is not needed.</dd>
+        <dt>Do not use when</dt><dd>\(g=0\) and \(H=0\): homogeneous scaling keeps the problem hard (see Skill 03).</dd>
+      </dl>
+      <div class="src">Cartis &amp; Zhu, arXiv:2611.12697; builds on our earlier quartic theorem (arXiv:2601.20418).</div>
+    </article>
+
+    <article class="skill"><div class="top"><span class="no">SKILL 03 · NEGATIVE · TRANSFER</span><span class="b ai">AI-assisted</span></div>
+      <h3>Pseudoexpectation boundary transfer</h3>
+      <dl>
+        <dt>When to call it</dt><dd>A degree-matched certificate on a sphere or ball is suspected of being inexact, and a sphere pseudoexpectation with a gap is available.</dd>
+        <dt>Procedure</dt><dd><ol><li>Take a degree-\(2k\) sphere pseudoexpectation \(\tilde{\mathbb E}\) and lift it to radius \(D\): \(\mathcal L[p]=\tilde{\mathbb E}[p(Du)]\).</li><li>Check that every extra term \(M\) of the certificate satisfies \(\mathcal L[M]=0\).</li><li>Compare \(\mathcal L[P]\) with the true value on the shell.</li></ol></dd>
+        <dt>Output</dt><dd>A proof that no certificate of that shape is exact, with the size of the deficit.</dd>
+        <dt>Do not use when</dt><dd>All you know is that the problem is NP-hard. A concrete pseudo-gap is required; hardness alone does not make a particular instance inexact.</dd>
+      </dl>
+      <div class="src">Transfer lemmas below. Applies to trust-region and ball-module certificates and, by radial absorption, to plain SoS on regularised models.</div>
+    </article>
+
+    <article class="skill"><div class="top"><span class="no">SKILL 04 · POSITIVE · TRANSFER</span><span class="b ai">AI-assisted</span></div>
+      <h3>Quartic lift to sextic gap</h3>
+      <dl>
+        <dt>When to call it</dt><dd>A cubic spectral bound \(|C(x)|\le\alpha\,q(x)^{3/2}\) has two SoS encodings and only one of them is easy to certify.</dd>
+        <dt>Procedure</dt><dd>Certify the quartic lift \(\tfrac14q(x)^2+zC(x)+\tfrac{27}{4}\alpha^4z^4\); an explicit identity turns that decomposition into one for \(\alpha^2q(x)^3-C(x)^2\).</dd>
+        <dt>Output</dt><dd>A sextic certificate in every dimension, so the quartic SDP bound is never weaker than the sextic one.</dd>
+        <dt>Do not use when</dt><dd>You need the reverse direction: that one is special to three variables.</dd>
+      </dl>
+      <div class="src">From the ternary cubic spectral-norm manuscript.</div>
+    </article>
+
+    <article class="skill"><div class="top"><span class="no">SKILL 05 · EFFICIENCY</span><span class="b hu">Our research</span></div>
+      <h3>Regulariser-aware reduced cones</h3>
+      <dl>
+        <dt>When to call it</dt><dd>A certificate is known to exist, but the full monomial Gram matrix is too large to solve.</dd>
+        <dt>Procedure</dt><dd><ol><li>Split the Gram basis into cheap radial blocks and Taylor blocks.</li><li>Keep only the cross-terms that the theory says can be nonzero.</li><li>Use the nested family of admissible cones; choose the smallest one that is still tight.</li></ol></dd>
+        <dt>Output</dt><dd>A much smaller semidefinite program with the same exactness guarantee.</dd>
+        <dt>Do not use when</dt><dd>The model has no radial regularisation structure to exploit.</dd>
+      </dl>
+      <div class="src">Zhu &amp; Cartis; radial Bregman quotients (in preparation).</div>
+    </article>
+
+    <article class="skill"><div class="top"><span class="no">SKILL 06 · SELECTION</span><span class="b hu">Our research</span></div>
+      <h3>Learned choice of the smallest tight cone</h3>
+      <dl>
+        <dt>When to call it</dt><dd>Several admissible certificate cones exist and trying them all is too slow.</dd>
+        <dt>Procedure</dt><dd>Mathematics constructs the family of admissible cones; a learned model predicts which one is the smallest that stays tight; the SDP then decides what is true.</dd>
+        <dt>Output</dt><dd>A cone choice, checked by the solver. A wrong guess costs extra solves, never a wrong answer.</dd>
+        <dt>Do not use when</dt><dd>The cone family has not been proved admissible for the class.</dd>
+      </dl>
+      <div class="src">Prototype: smallest tight cone chosen in 84% of test cases (majority baseline 43%); up to 10.7 times fewer Gram variables on the current benchmark. Zhu &amp; Cartis, WiML at NeurIPS 2026.</div>
+    </article>
+
+    <article class="skill"><div class="top"><span class="no">SKILL 07 · POSITIVE</span><span class="b ai">AI-assisted</span></div>
+      <h3>Missing middle coefficient</h3>
+      <dl>
+        <dt>When to call it</dt><dd>A form can be written in one distinguished variable as \(p=\sum_{j}z^jp_j(x,y)\) and the middle block can be made to vanish.</dd>
+        <dt>Procedure</dt><dd>Find a line and plane on which the middle polar vanishes, so \(p_3=0\); then check the two end blocks: \(p_0,p_2,p_4,p_6\ge0\), \(p_1^2\le4p_0p_2\), \(p_5^2\le4p_4p_6\).</dd>
+        <dt>Output</dt><dd>A sum-of-squares decomposition, without needing global convexity.</dd>
+        <dt>Do not use when</dt><dd>The support condition fails; it is a sufficient condition only.</dd>
+      </dl>
+      <div class="src">The geometric core of the convex ternary sextic proof. Draft.</div>
+    </article>
+
+    <article class="skill"><div class="top"><span class="no">SKILL 08 · LOWER BOUND</span><span class="b ai">AI-assisted</span></div>
+      <h3>Rigidity at the zeros: multiplier degree adds over blocks</h3>
+      <dl>
+        <dt>When to call it</dt><dd>A nonnegative form is a sum of copies of a non-SoS form in disjoint variables, and you need the least degree of an SoS multiplier.</dd>
+        <dt>Procedure</dt><dd><ol><li>Split each multiplier term by one block and the rest.</li><li>Show every block part vanishes to high order at the zeros of the form.</li><li>Use rigidity: a form of that order is a power of the original form.</li><li>Conclude by induction on the number of blocks.</li></ol></dd>
+        <dt>Output</dt><dd>An exact multiplier degree, for example \(2m\) for \(m\) Motzkin blocks.</dd>
+        <dt>Do not use when</dt><dd>The blocks share variables; then the degree can collapse, and a different transfer is needed.</dd>
+      </dl>
+      <div class="src">From the Motzkin-sum theorem (Hilbert's 17th problem lanes). Cross-AI reviewed.</div>
+    </article>
+
+  </div>
+</div></section>
+
+<section class="band" id="examples"><div class="wrap">
+  <h2>Worked examples</h2>
+  <p class="lede">How the Atlas meets a problem. Each example shows which skills were called, what came back, and its status.</p>
+  <div class="tabs" role="tablist" aria-label="Worked examples">
+    <button class="tab" role="tab" id="t-landau" aria-controls="p-landau" aria-selected="true">Landau free energy</button>
+    <button class="tab" role="tab" id="t-laszlo" aria-controls="p-laszlo" aria-selected="false" tabindex="-1">László's conjecture</button>
+    <button class="tab" role="tab" id="t-cubic" aria-controls="p-cubic" aria-selected="false" tabindex="-1">Ternary cubic norms</button>
+    <button class="tab" role="tab" id="t-nest" aria-controls="p-nest" aria-selected="false" tabindex="-1">Nesterov's hard cubics</button>
+  </div>
+
+  <div class="ex" role="tabpanel" id="p-landau" aria-labelledby="t-landau">
+    <div class="g2">
+      <div>
+        <p>The Landau free energy describes which phase a material prefers. Its global minimum is the thermodynamically preferred state; a higher local minimum may be a metastable one. This family was new to our workflow.</p>
+        <div class="stepper" role="group" aria-label="Steps of the worked example"></div>
+        <div class="stepbody" id="stepbody" aria-live="polite"></div>
+        <div class="nav2"><button class="btn" type="button" id="prev">Back</button><button class="btn p" type="button" id="next">Next step</button></div>
+      </div>
+      <div class="side">
+        <h3>What the Atlas returns for this class</h3>
+        <p><b>Model.</b> A field term, quadratic anisotropy, and quartic and sextic terms in the size of the order parameter.</p>
+        <p><b>Exact guarantee</b> if and only if the stable state satisfies \(\|s^*\|^2\ge-15\,\beta_4/\beta_6\), a closed-form condition.</p>
+        <p><b>Near the transition</b>, where metastable phases compete, no exact certificate exists; a second exact method, the secular equation, finds the global minimum.</p>
+        <p><b>Speed.</b> A few hundredths of a second up to 100 components; the generic semidefinite approach takes about half a minute.</p>
+        <div class="regime" aria-label="Schematic: along the applied field strength, a region near the phase transition where no exact certificate exists and the secular method is used, followed by a region where the guarantee is exact.">
+          <svg viewBox="0 0 400 96"><rect x="10" y="22" width="104" height="34" rx="6" fill="rgba(255,122,107,.18)" stroke="#ff7a6b"/><rect x="114" y="22" width="276" height="34" rx="6" fill="rgba(76,195,138,.14)" stroke="#4cc38a"/><line x1="58" y1="14" x2="58" y2="64" stroke="#a9bcd6" stroke-dasharray="3 4"/><text x="62" y="76" fill="#a9bcd6" font-family="Inter" font-size="10.5">phase transition</text><text x="62" y="44" text-anchor="middle" fill="#ffd9d3" font-family="Inter" font-size="11" font-weight="600" dx="0">secular</text><text x="252" y="44" text-anchor="middle" fill="#bdf0d4" font-family="Inter" font-size="12" font-weight="600">guarantee is exact</text><text x="10" y="92" fill="#a9bcd6" font-family="Inter" font-size="10.5">applied field strength →</text></svg>
+        </div>
+        <p class="k">Schematic of the regimes in our manuscript (three components, field strength swept from 0 to 1.2). <span class="b st">Ongoing · manuscript</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex" role="tabpanel" id="p-laszlo" aria-labelledby="t-laszlo" hidden>
+    <div class="g2">
+      <div>
+        <p><b>The question.</b> The Toeplitz Böttcher–Wenzel form is nonnegative. László asked in 2012 whether it is a sum of squares in every order.</p>
+        <p><b>The difficulty.</b> A polynomial is a sum of squares if and only if some Gram matrix is positive semidefinite, \(p(x)=z(x)^\top Q\,z(x)\), \(Q\succeq0\). But \(Q\) is not unique. One bad \(Q\) proves nothing; to show that \(p\) is not a sum of squares we must rule out every \(Q\).</p>
+        <p><b>The turn.</b> The problem is real; the test need not be. With symmetry reduction, complex test directions give a small matrix that is negative for every admissible \(Q\).</p>
+        <p><b>Answer.</b> No for all large orders; yes for orders 2 to 50 and for special structures.</p>
+        <p class="k">We had been staring at real Gram matrices. The step that broke the problem was to test them in complex directions. The agents now reach for this skill on later SoS problems, and so do we.</p>
+      </div>
+      <div class="side">
+        <h3>The proof, step by step</h3>
+        <ol class="flow"><li>All Gram matrices of the form</li><li>Symmetry removes most of the freedom</li><li class="hot">Complex test directions</li><li>A negative witness for every \(Q\)</li><li>Exact arithmetic, then Lean</li></ol>
+        <p style="margin-top:12px"><span class="b ai">AI-assisted</span> <span class="b st">Lean-checked core</span> <span class="b st">Under review</span></p>
+        <p class="k" style="margin-top:8px">W. Zhu and P. Nie · <a href="https://arxiv.org/abs/2610.08980">arXiv:2610.08980</a> · became Skill 01</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex" role="tabpanel" id="p-cubic" aria-labelledby="t-cubic" hidden>
+    <div class="g2">
+      <div>
+        <p><b>The question.</b> For a cubic form \(C\), the spectral norm \(\alpha_\infty(C)=\max_{\|x\|=1}|C(x)|\) is NP-hard to compute in general. Two natural SoS relaxations exist: ask whether the sextic \(\alpha^2\|x\|^6-C(x)^2\) is a sum of squares, or whether the quartic lift \(\tfrac14\|x\|^4+zC(x)+\tfrac{27}{4}\alpha^4z^4\) is.</p>
+        <p>Both cases sit just outside Hilbert's list, where nonnegative and sum of squares coincide, so neither certificate follows from degree and number of variables alone.</p>
+        <p><b>Answer.</b> For every real ternary cubic, \(\alpha_Q(C)=\alpha_{\mathrm{sq}}(C)=\alpha_\infty(C)\): both semidefinite programs compute the norm exactly.</p>
+        <p class="k">Exploratory numerics found the tetrahedral basis and the rational Gram section; the proof itself uses exact identities and factorisations only.</p>
+      </div>
+      <div class="side">
+        <h3>Proof route</h3>
+        <ol class="flow"><li>Transfer identity: quartic certificate gives sextic certificate, every dimension (Skill 04)</li><li>Extremal reduction: certify the extreme points of the cubic norm ball (Ivanova–Hildebrand classification)</li><li>Zonal extremes: radial symmetrisation and Hilbert's theorem for ternary quartics</li><li class="hot">Four-contact families: one rational 6×6 tetrahedral Gram matrix, six factored minors</li><li>Boundary strata by continuity and closedness</li></ol>
+        <p style="margin-top:12px"><span class="b ai">AI-assisted</span> <span class="b st">Manuscript, sections 1–2 written</span> <span class="b op">Awaiting independent review</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex" role="tabpanel" id="p-nest" aria-labelledby="t-nest" hidden>
+    <div class="g2">
+      <div>
+        <p><b>The question.</b> Nesterov showed that minimising a cubic over the sphere is NP-hard, using a family of cubics indexed by graphs. He gave no particular graph on which a given relaxation fails. In the hard case \(g=0,\ H=0\), larger regularisation cannot help: scaling keeps the problem exactly as hard.</p>
+        <p><b>First failure (our research).</b> Searching harder members of the family, Kate Wenqi Zhu found that for \(G=K_2\vee C_5\) (two adjacent vertices joined to every vertex of a five-cycle; 23 variables) the regularised model \(T_G(s)+\|s\|^4\) has exact minimum \(-1/3072\), yet the matched degree-4 plain SoS test fails, with a stable gap of about \(10^{-5}\). The larger degree-4 ball relaxation is still numerically exact on this graph.</p>
+        <p><b>Then the workflow.</b> A complete scan of all 995 connected graphs on at most 7 vertices shows \(K_2\vee C_5\) is the only failure there. The first graph on which the ball and sphere relaxations also fail is \(K_3\vee C_5\) (31 variables), with an exact rational certificate; among all connected 8-vertex graphs with at most 31 variables it is the only one.</p>
+      </div>
+      <div class="side">
+        <h3>What it teaches</h3>
+        <p>Three degree-4 certificates, strictly layered on one graph: plain SoS ⊂ ball module ⊆ sphere. NP-hardness says some graph must defeat each fixed relaxation; these are the smallest ones.</p>
+        <p style="margin-top:10px"><span class="b hu">Our research: K₂∨C₅</span> <span class="b ai">AI-assisted: minimality scan, K₃∨C₅</span></p>
+        <p class="k" style="margin-top:8px">K₂∨C₅: SDP evidence with an exact optimal value; exact separation certificate in progress. Discussed with Coralia Cartis, July 2026.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="atlas"><div class="wrap">
+  <h2>The atlas</h2>
+  <p class="lede">Every entry is one region of the map: a class of polynomials where sums of squares are exact, a place where they fail, or a tool that moves results from one class to another. Filter by who found it or by what it says.</p>
+  <div class="chips" role="group" aria-label="Filter entries"></div>
+  <p class="cnt" id="cnt" aria-live="polite"></p>
+
+  <div class="grp"><h3>Foundations: our research</h3><span>Kate Wenqi Zhu's doctoral research, earlier papers and work with co-authors. Written by us, without the AI workflow.</span></div>
+  <div class="entries">
+    <article class="entry human" data-p="hu" data-v="method"><div><div class="cls">Doctoral thesis · high-order regularised models</div><h4>Tensor Methods for Nonconvex Optimization</h4><p>Where the SoS questions of this atlas come from: the polynomial subproblems of third- and higher-order regularisation methods, how to solve them, and when they can be solved globally.</p><div class="who">K. W. Zhu · D.Phil. thesis, University of Oxford (2026) · supervisor Coralia Cartis</div><div class="lk"><a href="https://ora.ox.ac.uk/objects/uuid:c7186c24-80de-4053-8e57-41ef967e666a">ORA</a></div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">Thesis</span></div></article>
+
+    <article class="entry human" data-p="hu" data-v="pos"><div><div class="cls">Quartically regularised cubic models</div><h4>Sufficiently regularized nonnegative quartic polynomials are sums-of-squares</h4><p>With enough quartic regularisation, the shifted model is a sum of squares, so its global minimum is found by one semidefinite program at the zeroth level of relaxation. The first theorem of the "sufficient regularisation" line.</p><div class="who">W. Zhu and C. Cartis</div><div class="lk"><a href="https://arxiv.org/abs/2601.20418">arXiv:2601.20418</a></div></div><div class="meta"><span class="b hu">Our research</span><span class="b pos">SoS-exact</span><span class="b st">Under review</span></div></article>
+
+    <article class="entry human" data-p="hu" data-v="pos"><div><div class="cls">Regularised third-order Taylor models</div><h4>Global optimality characterizations and algorithms for minimizing quartically-regularized third-order Taylor polynomials</h4><p>Necessary and sufficient conditions for global optimality of these subproblems, and algorithms built on them. A building block for knowing when a certificate can be tight.</p><div class="who">C. Cartis and W. Zhu</div><div class="lk"><a href="https://arxiv.org/abs/2504.20259">arXiv:2504.20259</a></div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">Mathematics of Computation (2026)</span></div></article>
+
+    <article class="entry human" data-p="hu" data-v="method"><div><div class="cls">High-order regularisation methods</div><h4>Global convergence of high-order regularization methods with sums-of-squares Taylor models</h4><p>Replace each Taylor model by a sum-of-squares model, so every subproblem is a semidefinite program, and keep global convergence of the method.</p><div class="who">W. Zhu and C. Cartis</div><div class="lk"><a href="https://arxiv.org/abs/2404.03035">arXiv:2404.03035</a></div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">Minor revision, SIAM J. Optim.</span></div></article>
+
+    <article class="entry human" data-p="hu" data-v="method"><div><div class="cls">Third-order Newton subproblems</div><h4>A globally convergent third-order Newton method via unified semidefinite programming subproblems</h4><p>Every step of a third-order Newton method reduces to one semidefinite subproblem, with global convergence.</p><div class="who">Y. Cai, W. Zhu, C. Cartis and G. Zardini</div><div class="lk"><a href="https://arxiv.org/abs/2603.09682">arXiv:2603.09682</a></div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">Under review</span></div></article>
+
+    <article class="entry human" data-p="hu" data-v="method"><div><div class="cls">Machine learning for certificates</div><h4>Learning regularization-aware sum-of-squares certificates</h4><p>The theory builds a nested family of admissible reduced cones; a learned model picks the smallest tight one. Prototype: 84% correct against a 43% majority baseline; up to 10.7 times fewer Gram variables on our benchmark. The source of Skills 05 and 06.</p><div class="who">W. Zhu and C. Cartis</div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">WiML at NeurIPS 2026</span></div></article>
+
+    <article class="entry human" data-p="hu" data-v="method"><div><div class="cls">Language models and nonnegativity</div><h4>SoS1: O1- and R1-like reasoning LLMs are sum-of-squares solvers</h4><p>A benchmark of polynomial nonnegativity questions. Structured sum-of-squares reasoning instructions make reasoning models much more accurate than plain prompting.</p><div class="who">K. Li, W. Zhu, C. Cartis, T. Ji and S. Liu</div><div class="lk"><a href="https://arxiv.org/abs/2502.20545">arXiv:2502.20545</a></div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">Under review</span></div></article>
+
+    <article class="entry human" data-p="hu" data-v="neg"><div><div class="cls">Homogeneous cubics on the sphere (Nesterov's graph family)</div><h4>A Nesterov graph cubic whose regularised model is not a sum of squares</h4><p>For \(G=K_2\vee C_5\), 23 variables: exact minimum \(-1/3072\) of \(T_G(s)+\|s\|^4\) from the Nesterov–Motzkin–Straus formula, while the matched degree-4 plain SoS test (equivalently the scalar radial certificate) has a stable gap of about \(10^{-5}\). The full degree-4 ball module is numerically exact here, so this is not yet a counterexample for the constrained relaxation.</p><div class="who">K. W. Zhu, July 2026; discussed with C. Cartis</div></div><div class="meta"><span class="b hu">Our research</span><span class="b neg">Not SoS</span><span class="b st">SDP evidence; exact certificate in progress</span></div></article>
+
+    <article class="entry human" data-p="hu" data-v="pos"><div><div class="cls">Radial models \(T_2(s)+r(\|s\|^2)\)</div><h4>From Global Optimality to Reduced SOS Exactness via Radial Bregman Quotients</h4><p>One univariate function, the radial Bregman quotient, links global optimality conditions, Bregman representations and reduced SDP certificates; its nonnegativity says exactly when a reduced certificate is tight.</p><div class="who">W. Zhu and C. Cartis</div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">In preparation</span></div></article>
+
+    <article class="entry human" data-p="hu" data-v="pos"><div><div class="cls">High-order norm-regularised models</div><h4>Global Optimization of High-Order Norm-Regularized Models: SDP Tightness and Secular Root Geometry</h4><p>When the semidefinite relaxation is tight, and when the secular equation must take over. The theory behind the Landau worked example.</p><div class="who">W. Zhu; joint work with J. Nie, L. Zhang and C. Cartis</div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">In preparation</span></div></article>
+
+    <article class="entry human" data-p="hu" data-v="method"><div><div class="cls">Certified global optimisation</div><h4>Certified global optimization via higher-order Lipschitz branch-and-bound with local sum-of-squares certificates</h4><p>Where no global certificate exists, split the domain and certify each piece locally.</p><div class="who">C. Cartis, T. Lyons, B. Walker and W. Zhu</div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">Work in progress</span></div></article>
+  </div>
+
+  <div class="grp"><h3>Results from the AI-assisted workflow</h3><span>Found with the multi-agent workflow; understood, checked and written by the people named.</span></div>
+  <div class="entries">
+    <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Regularised Taylor models of any even degree</div><h4>When is Polynomial Optimization SoS-Exact? Sufficient Regularization and Strict Gram Representations</h4><p>For \(m_\sigma(s)=T_{2d-1}(s)+\tfrac{\sigma}{2d}\|s\|^{2d}\) with nonzero gradient, large enough \(\sigma\) makes \(m_\sigma-m_\sigma^*\) a sum of squares, with a unique global minimiser and an exact lowest-order relaxation; \(m_\sigma\) need not be convex. Key step: the radial Bregman remainder has a strictly positive definite Gram matrix with a quantitative margin.</p><div class="who">C. Cartis and W. Zhu</div><div class="lk"><a href="https://arxiv.org/abs/2611.12697">arXiv:2611.12697</a></div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b pos">SoS-exact</span><span class="b st">Preprint</span></div></article>
+
+    <article class="entry ai" data-p="ai" data-v="both"><div><div class="cls">NLA catalogue MI-15 · Toeplitz Böttcher–Wenzel form</div><h4>Sum-of-Squares and Non-Sum-of-Squares Regimes for the Toeplitz Böttcher–Wenzel Form</h4><p>László's question (2012): not a sum of squares for all large orders; a sum of squares for orders 2 to 50 and for special structures.</p><div class="who">W. Zhu and P. Nie</div><div class="lk"><a href="https://arxiv.org/abs/2610.08980">arXiv:2610.08980</a></div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b bd">Boundary found</span><span class="b st">Under review · Lean-checked core</span></div></article>
+
+    <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Ternary forms · Pythagoras numbers</div><h4>Every sum of squares of ternary forms of degree \(d\) is a sum of \(d+1\) squares</h4><p>The Blekherman–Dunbar–Sinn conjecture: \(\mathrm{py}(3,2d)=d+1\) for every \(d\ge2\), and \(d+1\) is sharp. Before, only the bound \(d+2\) was known in general, with equality checked up to degree 12. The proof is uniform in the degree.</p><div class="who">W. Zhu and P. Nie</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b pos">Exact count</span><span class="b st">Manuscript · two internal reports</span></div></article>
+
+    <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Convex forms · ternary sextics</div><h4>Every Convex Ternary Sextic Is a Sum of Squares</h4><p>Parrilo asked in 2007 whether convex forms are sums of squares; ternary sextics are the first open case. Proved without Blekherman's Conjecture 7.3, which is shown false as stated by an explicit counterexample.</p><div class="who">W. Zhu and P. Nie</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b pos">SoS</span><span class="b st">Manuscript · literature check pending</span></div></article>
+
+    <article class="entry ai" data-p="ai" data-v="neg"><div><div class="cls">Convex forms · quartics</div><h4>A convex quartic in 135 variables that is not a sum of squares</h4><p>Less than half of the previous record of 272 variables (Saunderson). The smallest number of variables is now known to lie between 5 and 135.</p><div class="who">W. Zhu and P. Nie</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b neg">Not SoS</span><span class="b st">Manuscript</span></div></article>
+
+    <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Ternary cubics · spectral norm</div><h4>The Two Natural Sum-of-Squares Relaxations for Ternary Cubic Spectral Norms Are Simultaneously Exact</h4><p>For every real ternary cubic, both \(\alpha^2\|x\|^6-C(x)^2\) and the quartic lift \(\tfrac14\|x\|^4+zC(x)+\tfrac{27}{4}\alpha^4z^4\) are sums of squares at \(\alpha=\alpha_\infty(C)\). A sharp contrast with the hard cubics in many variables.</p><div class="who">Manuscript in preparation</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b pos">SoS-exact</span><span class="b op">Draft · awaiting review</span></div></article>
+
+    <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Ternary sextics and beyond · coordinate structure</div><h4>A missing middle coefficient gives a sum of squares</h4><p>If \(p=\sum_{j=0}^6z^jp_j(x,y)\) with \(p_3=0\), \(p_0,p_2,p_4,p_6\ge0\), \(p_1^2\le4p_0p_2\) and \(p_5^2\le4p_4p_6\), then \(p\) is a sum of squares. Extends to blocks \(U\oplus V\) with \(\dim U,\dim V\le2\) in any even degree. The middle coefficient can be removed universally in exactly three ranges: quadratic forms, binary forms of odd half-degree, and ternary sextics.</p><div class="who">Research notes</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b pos">Sufficient condition</span><span class="b op">Draft</span></div></article>
+
+    <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Symmetric and structured convex forms</div><h4>Three structured classes where nonnegative or convex implies sum of squares</h4><p>Permutation-symmetric convex quartics in any number of variables; even-symmetric convex sextics in any number of variables; and nonnegative forms \(F(q_1(x),q_2(x))\) built from two PSD quadratic forms, which need not be convex. These are structured applications of classical tools, and may overlap known results.</p><div class="who">Research notes</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b pos">SoS</span><span class="b op">Draft · novelty unchecked</span></div></article>
+
+    <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Spherical quartics with spurious local minima</div><h4>Exact certificates despite local minima</h4><p>For \(f(t,y)=\rho(t^2+\|y\|^2)^2+t^2y^\top Cy\) and \(\mu=\min\{0,\lambda_{\min}(C)\}\): \[f-\left(\rho+\tfrac{\mu}{4}\right)(t^2+\|y\|^2)^2=t^2y^\top(C-\mu I)y-\tfrac{\mu}{4}(t^2-\|y\|^2)^2,\] a visible sum of squares. So "no spurious local minima", "SoS relaxation exact" and "strict Gram" are three different labels.</p><div class="who">Observation made while reading Lasserre's recent work</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b pos">SoS-exact</span><span class="b st">Identity · novelty unchecked</span></div></article>
+
+    <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Hilbert's 17th problem · effective degree</div><h4>Sums of Motzkin forms need multipliers of degree exactly \(2m\)</h4><p>For \(S_m=\sum_{i=1}^m M(x_i,y_i,z_i)\), the least degree of a nonzero SoS multiplier \(q\) with \(qS_m\) a sum of squares is exactly \(2m\), for every \(m\ge1\). Proved by induction with a rigidity lemma; no finite computation and no restriction on \(m\). Two independent proofs. Also: on disjoint blocks the multiplier degree is additive, so superlinear growth must come from blocks that share variables.</p><div class="who">Project lanes 025 and 033; cross-reviewed in lanes 035 and 036</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b bd">Exact degree</span><span class="b st">Cross-AI reviewed · welcome human review</span></div></article>
+
+    <article class="entry ai" data-p="ai" data-v="neg"><div><div class="cls">Homogeneous cubics on the sphere · random instances</div><h4>Degree-4 certificates are inexact for random cubics, at every radius</h4><p>With high probability for large \(n\), every degree-4 certificate whose multipliers vanish on its own sphere (trust-region, full ball module) and the plain SoS test for any radial quartic regulariser are inexact, with depth ratio \(\Omega(n^{1/4}/(\log n)^{3/4})\). Conditional on the published sphere pseudo-gap theorems of Hopkins–Shi–Steurer and successors.</p><div class="who">Research notes</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b neg">Not exact</span><span class="b op">Written proof · unreviewed</span></div></article>
+
+    <article class="entry ai" data-p="ai" data-v="neg"><div><div class="cls">Nesterov's graph family · smallest witnesses</div><h4>The smallest graphs on which degree-4 relaxations fail</h4><p>\(K_2\vee C_5\) is the only failure of the plain SoS level among all 995 connected graphs on at most 7 vertices. \(K_3\vee C_5\) (31 variables) is the smallest graph on which the ball and sphere relaxations also fail, with an exact rational certificate, and the only one among all connected 8-vertex graphs with at most 31 variables.</p><div class="who">Graph scan, July 2026</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b neg">Not exact</span><span class="b st">Exact certificate (K₃∨C₅)</span></div></article>
+
+    <article class="entry ai" data-p="ai" data-v="method"><div><div class="cls">Proof complexity · SoS proofs</div><h4>Tight Examples for the Size–Degree Conversion of Sum-of-Squares Proofs</h4><p>Families on which the Atserias–Hakoniemi size–degree relation is tight, including the logarithmic factor and its constants, and the first fully bounded-width family.</p><div class="who">Draft manuscript</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b bd">Tight</span><span class="b st">Cross-AI reviewed · draft</span></div></article>
+  </div>
+
+  <div class="grp" id="transfer"><h3>Transfer lemmas</h3><span>Tools that carry a result, or an obstruction, from one class or certificate to another.</span></div>
+  <div class="lemmas">
+    <article class="lemma" data-p="ai" data-v="tr"><h4>Boundary-transfer principle</h4><p>Let \(\tilde{\mathbb E}\) be a degree-\(2k\) sphere pseudoexpectation and \(\mathcal L[p]=\tilde{\mathbb E}[p(Du)]\). If \(P-\gamma+M\) is a sum of squares with \(\mathcal L[M]=0\), then \(\gamma\le\mathcal L[P]\). So if \(\mathcal L[P]<\min_{\|s\|=D}P\), no exact certificate of this shape exists.</p><p class="why">Covers \(M=\rho(\|s\|^{2r}-D^{2r})\) and \(M=\sigma(s)(D^2-\|s\|^2)\): trust-region and ball-module certificates alike.</p><span class="b ai">AI-assisted</span> <span class="b op">Written proof</span></article>
+    <article class="lemma" data-p="ai" data-v="tr"><h4>Radius-free transfer for homogeneous objectives</h4><p>If \(P_d\) is homogeneous of degree \(d\) and \(\tilde{\mathbb E}[P_d(u)]<\min_{\|u\|=1}P_d\), then for every radius \(D>0\) no degree-\(2k\) boundary-vanishing certificate proves the shell value \(D^d\tau\). The gap scales like \(D^d\).</p><p class="why">Shrinking the radius never removes the inexactness of a fixed-degree relaxation.</p><span class="b ai">AI-assisted</span> <span class="b op">Written proof</span></article>
+    <article class="lemma" data-p="ai" data-v="tr"><h4>Radial absorption</h4><p>For \(m(s)=f(s)+\rho(\|s\|^2)\) with global minimiser at radius \(D^*>0\): if \(m-m^*\) is a sum of squares, then every degree-matched sphere pseudoexpectation satisfies \(\tilde{\mathbb E}[f(D^*u)]\ge\min_{\|s\|=D^*}f\).</p><p class="why">A sphere pseudo-gap therefore rules out plain SoS exactness of any radially regularised model, with no multiplier anywhere.</p><span class="b ai">AI-assisted</span> <span class="b op">Written proof</span></article>
+    <article class="lemma" data-p="ai" data-v="tr"><h4>Quartic lift and pseudoexpectation transfer</h4><p>For a homogeneous cubic \(C\), \(\alpha=\max_{\|u\|=1}|C(u)|\) and \(m_\sigma=C+\tfrac{\sigma}{4}\|x\|^4\): \(m_\sigma^*=-27\alpha^4/(4\sigma^3)\); whether \(m_\sigma-m_\sigma^*\) is SoS does not depend on \(\sigma\); and \(m_1-m_1^*\) is SoS if and only if \(Q_{\beta_*}=\tfrac14\|x\|^4+zC(x)+\tfrac{27}{4}\alpha^4z^4\) is. A degree-4 pseudoexpectation with \(\tilde{\mathbb E}[C(u)]\le-\hat\alpha<-\alpha\) proves \(Q_{\beta_*}\) is not SoS.</p><p class="why">Also: quartic regularisation and the matched quartic trust-region certificate are exact together or not at all on this hard row.</p><span class="b ai">AI-assisted</span> <span class="b op">Written proof</span></article>
+    <article class="lemma" data-p="ai" data-v="tr"><h4>Quartic-to-sextic transfer, any dimension</h4><p>If \(q\succeq0\) and \(\tfrac14q(x)^2+zC(x)+\tfrac{27}{4}\alpha^4z^4\) is a sum of squares, then so is \(\alpha^2q(x)^3-C(x)^2\), by an explicit identity. Hence \(\alpha_{\mathrm{sq}}\le\alpha_Q\) in every dimension.</p><p class="why">The positive counterpart of the transfers above; Skill 04.</p><span class="b ai">AI-assisted</span> <span class="b op">Draft</span></article>
+    <article class="lemma" data-p="ai" data-v="tr"><h4>Two regimes, one picture</h4><p>\(g\neq0\): enough regularisation enters the strict-Gram region and the model is SoS-exact. \(g=H=0\): homogeneous scaling preserves the angular hard problem, and the transfers above decide exactness.</p><p class="why">The negative transfers are conditional theorems: they need a real pseudo-gap of the right degree, not just NP-hardness.</p><span class="b ai">AI-assisted</span> <span class="b st">Summary</span></article>
+  </div>
+
+  <div class="grp"><h3>Open targets and candidates</h3><span>Stated so that anyone can attack them. None of these is claimed as a result.</span></div>
+  <div class="entries">
+    <article class="entry open" data-p="open" data-v="open"><div><div class="cls">SoS-convex Bregman remainders</div><h4>A criterion for a strict Gram matrix</h4><p>Candidate: the Bregman remainder of an SoS-convex \(f\) has a strictly positive definite Gram matrix on the full non-constant basis if and only if the top-degree part has a homogeneous strict Gram matrix and \(\nabla^2f(s)\succ0\). Corollaries would follow for sums of even powers of linear forms (\(2n-1\) Vandermonde directions suffice in every degree) and for sums of powers of degenerate quadratic forms.</p></div><div class="meta"><span class="b op">Candidate · proof route only</span></div></article>
+    <article class="entry open" data-p="open" data-v="open"><div><div class="cls">Convex forms</div><h4>Are even-symmetric convex octics, and permutation-symmetric convex sextics, sums of squares?</h4><p>In any number of variables. And: what is the smallest number of variables of a convex quartic that is not a sum of squares? Now known to lie between 5 and 135.</p></div><div class="meta"><span class="b op">Open</span></div></article>
+    <article class="entry open" data-p="open" data-v="open"><div><div class="cls">Hilbert's 17th problem</div><h4>Superlinear multiplier degree at fixed input degree</h4><p>Disjoint blocks cannot give it. A family built from Motzkin summands with linear arguments needs many summands that share coordinates, and the present lower-bound transfers only see disjoint sub-sums. What is missing is a transfer that keeps many overlapping summands.</p></div><div class="meta"><span class="b op">Open</span></div></article>
+    <article class="entry open" data-p="open" data-v="open"><div><div class="cls">Recorded correction</div><h4>A missing cross term does not rule out a positive definite Gram matrix</h4><p>That one natural decomposition has no mixed monomials does not show that no Gram representation is positive definite. Our draft's negative statement about separable regularisers such as \(\sum_i x_i^{2d}\) has been narrowed: it can fail at base points with zero coordinates, not at every base point.</p></div><div class="meta"><span class="b st">Correction kept on record</span></div></article>
+  </div>
+</div></section>
+
+<section class="band" id="algorithm"><div class="wrap">
+  <h2>From a theorem to an algorithm</h2>
+  <p class="lede">Knowing that a certificate exists is not the end. There may be several valid semidefinite formulations, and some are far cheaper than others. Mathematics builds the family of admissible cones; learning picks the right one; the solver decides what is true.</p>
+  <div class="algo">
+    <div class="stat"><b>84%</b><span>smallest tight cone chosen correctly by the prototype (majority baseline 43%)</span></div>
+    <div class="stat"><b>10.7×</b><span>fewer Gram variables with the mathematically designed reduced cones, on our current benchmark</span></div>
+    <div class="stat"><b>0</b><span>wrong answers allowed: a wrong guess costs another solve, never a false certificate</span></div>
+  </div>
+  <div class="princ">
+    <div class="pr"><h3>Interpretable, teachable, traceable, reusable</h3><p>We keep the technique behind every proof: its assumptions, its construction, its limits.</p></div>
+    <div class="pr"><h3>Useful, not just many</h3><p>Not hundreds of proofs that nobody reads. Each result should help solve the next problem.</p></div>
+    <div class="pr"><h3>Honest when it cannot</h3><p>If no guarantee applies, the Atlas says so, and says why, rather than give an unsupported answer.</p></div>
+  </div>
+  <p class="note">We would like scientific problems: physicists, biologists, engineers with an optimisation problem inside their model. Write to <b>wenqi.zhu@maths.ox.ac.uk</b>.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div>SoS Atlas · part of the <a href="/">AI for Mathematics Atlas</a> · Mathematical Institute, University of Oxford</div>
+  <div>Statuses as of 28 November 2026. Corrections welcome.</div>
+</div></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})});
+{
+/* counts */
+const E=[...document.querySelectorAll(".entry,.lemma")];
+const cnt=sel=>E.filter(sel).length;
+document.getElementById("n-all").textContent=cnt(e=>e.dataset.p!=="open");
+document.getElementById("n-hu").textContent=cnt(e=>e.dataset.p==="hu");
+document.getElementById("n-ai").textContent=cnt(e=>e.dataset.p==="ai"&&!e.classList.contains("lemma"));
+document.getElementById("n-tr").textContent=cnt(e=>e.classList.contains("lemma"));
+
+/* filters */
+const F=[["all","All"],["hu","Our research"],["ai","AI-assisted"],["pos","Sums of squares"],["neg","Not SoS or inexact"],["tr","Transfer lemmas"],["open","Open"]];
+const chips=document.querySelector(".chips");
+chips.innerHTML=F.map(([k,v])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
+const show=k=>E.forEach(e=>{const p=e.dataset.p,v=e.dataset.v;let on=k==="all"||p===k||v===k||(k==="pos"&&v==="both")||(k==="neg"&&v==="both")||(k==="ai"&&p==="ai");e.hidden=!on});
+const grps=[...document.querySelectorAll(".grp")];
+const upd=k=>{show(k);grps.forEach(g=>{const box=g.nextElementSibling;const any=[...box.children].some(c=>!c.hidden);g.hidden=!any;box.hidden=!any});const n=E.filter(e=>!e.hidden).length;document.getElementById("cnt").textContent=`${n} ${n===1?"entry":"entries"} shown`};
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));upd(b.dataset.k)});
+upd("all");
+
+/* tabs */
+const tabs=[...document.querySelectorAll(".tab")];
+const sel=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on})};
+tabs.forEach((t,i)=>{t.addEventListener("click",()=>sel(t));t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const j=(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;sel(tabs[j]);tabs[j].focus()}})});
+
+/* Landau stepper */
+const S=[
+ ["Bring the problem","Relevant results are identified",["From our own papers: sufficient regularisation and radial Bregman quotients.","From other researchers: the secular equation and moment relaxations.","From recent AI-assisted work: strict Gram representations."]],
+ ["Propose","The mathematician and the agents propose hypotheses",["Can we exploit the radial structure of the model?","Does our regularisation theory apply?","Is there a smaller certificate?","Is there an alternative exact method?"]],
+ ["Challenge","Each hypothesis is attacked in its own lane",["Mathematical arguments.","Numerical experiments.","Counterexample searches."]],
+ ["Combine","Useful ideas are combined, hypotheses refined, and the loop repeats",["A first round of exploration can take about half an hour; understanding, checking and writing the mathematics remains our work."]],
+ ["Result","A theorem for the whole family, not one minimum",["Under what conditions on the model and its parameters is there an exact SoS certificate? When there is none, is there another way to solve the problem globally?","The proof connects techniques that were developed in different contexts."]]
+];
+let k=0;const st=document.querySelector(".stepper"),body=document.getElementById("stepbody");
+st.innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${i+1}. ${s[0]}</button>`).join("");
+const draw=()=>{st.querySelectorAll("button").forEach((b,i)=>{if(i===k)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});const s=S[k];body.innerHTML=`<h3>${s[1]}</h3><ul>${s[2].map(x=>`<li>${x}</li>`).join("")}</ul>`;document.getElementById("prev").disabled=k===0;document.getElementById("next").textContent=k===S.length-1?"Start again":"Next step"};
+st.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;k=+b.dataset.i;draw()});
+document.getElementById("prev").addEventListener("click",()=>{if(k>0){k--;draw()}});
+document.getElementById("next").addEventListener("click",()=>{k=(k+1)%S.length;draw()});
+draw();
+
+/* loop diagram */
+const svg=document.getElementById("cyc");
+const N=[["Conjecture","from many experiments",330,70,"#2c5f9e"],["Counterexample","search",560,175,"#2c5f9e"],["Proof","compose lemmas",470,395,"#2c5f9e"],["Verify","exact arithmetic, Lean",190,395,"#2c5f9e"],["Distil","a new skill",100,175,"#d9a93a"]];
+let g=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5aa9ff"/></marker></defs>`;
+const W=150,H=58;
+const pt=i=>[N[i][2],N[i][3]];
+let d="";
+N.forEach((n,i)=>{const [x1,y1]=pt(i),[x2,y2]=pt((i+1)%N.length);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);const ox=dx/L,oy=dy/L;const sx=x1+ox*70,sy=y1+oy*44,ex=x2-ox*72,ey=y2-oy*46;g+=`<path d="M${sx} ${sy} L${ex} ${ey}" stroke="#5aa9ff" stroke-width="2" fill="none" marker-end="url(#ah)" opacity=".85"/>`;d+=(i?" L":"M")+x1+" "+y1});
+d+=" Z";
+g+=`<circle cx="330" cy="245" r="62" fill="rgba(217,169,58,.08)" stroke="#d9a93a" stroke-width="1.5" stroke-dasharray="4 5"/><text x="330" y="240" text-anchor="middle" fill="#ffe2a8" font-family="Inter Tight" font-weight="700" font-size="18">Skill</text><text x="330" y="262" text-anchor="middle" fill="#ffe2a8" font-family="Inter Tight" font-weight="700" font-size="18">library</text>`;
+N.forEach((n,i)=>{g+=`<g class="nd" data-i="${i}"><rect x="${n[2]-W/2}" y="${n[3]-H/2}" width="${W}" height="${H}" rx="11" fill="#06294f" stroke="${n[4]}" stroke-width="1.6"/><text x="${n[2]}" y="${n[3]-4}" text-anchor="middle" fill="#f3f6fb" font-family="Inter Tight" font-weight="600" font-size="16">${n[0]}</text><text x="${n[2]}" y="${n[3]+15}" text-anchor="middle" fill="#a9bcd6" font-family="Inter" font-size="12">${n[1]}</text></g>`});
+g+=`<path d="M160 200 Q 230 230 268 240" stroke="#d9a93a" stroke-width="1.4" fill="none" stroke-dasharray="3 5" marker-end="url(#ah)"/><path d="M380 210 Q 360 150 340 108" stroke="#d9a93a" stroke-width="1.4" fill="none" stroke-dasharray="3 5"/>`;
+const still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!still)g+=`<circle r="6" fill="#ffe2a8"><animateMotion dur="10s" repeatCount="indefinite" path="${d}"/></circle>`;
+svg.innerHTML=g;
+if(!still){const nds=[...svg.querySelectorAll(".nd rect")];let h=0;setInterval(()=>{nds.forEach((r,i)=>r.setAttribute("fill",i===h?"#0d3e78":"#06294f"));h=(h+1)%nds.length},2000)}
+}
+</script>
+</body>
+</html>
