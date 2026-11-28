@@ -462,13 +462,6 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <article class="lemma" data-p="ai" data-v="tr"><h4>Two regimes, one picture</h4><p>\(g\neq0\): enough regularisation enters the strict-Gram region and the model is SoS-exact. \(g=H=0\): homogeneous scaling preserves the angular hard problem, and the transfers above decide exactness.</p><p class="why">The negative transfers are conditional theorems: they need a real pseudo-gap of the right degree, not just NP-hardness.</p><span class="b ai">AI-assisted</span> <span class="b st">Summary</span></article>
   </div>
 
-  <div class="grp"><h3>Open targets and candidates</h3><span>Not claimed as results.</span></div>
-  <div class="entries">
-    <article class="entry open" data-p="open" data-v="open"><div><div class="cls">SoS-convex Bregman remainders</div><h4>A criterion for a strict Gram matrix</h4><p>Candidate: the Bregman remainder of an SoS-convex \(f\) has a strictly positive definite Gram matrix on the full non-constant basis if and only if the top-degree part has a homogeneous strict Gram matrix and \(\nabla^2f(s)\succ0\). Corollaries would follow for sums of even powers of linear forms (\(2n-1\) Vandermonde directions suffice in every degree) and for sums of powers of degenerate quadratic forms.</p></div><div class="meta"><span class="b op">Candidate · proof route only</span></div></article>
-    <article class="entry open" data-p="open" data-v="open"><div><div class="cls">Convex forms</div><h4>Are even-symmetric convex octics, and permutation-symmetric convex sextics, sums of squares?</h4><p>In any number of variables. And: what is the smallest number of variables of a convex quartic that is not a sum of squares? Now known to lie between 5 and 135.</p></div><div class="meta"><span class="b op">Open</span></div></article>
-    <article class="entry open" data-p="open" data-v="open"><div><div class="cls">Hilbert's 17th problem</div><h4>Superlinear multiplier degree at fixed input degree</h4><p>Disjoint blocks cannot give it. A family built from Motzkin summands with linear arguments needs many summands that share coordinates, and the present lower-bound transfers only see disjoint sub-sums. What is missing is a transfer that keeps many overlapping summands.</p></div><div class="meta"><span class="b op">Open</span></div></article>
-    <article class="entry open" data-p="open" data-v="open"><div><div class="cls">Recorded correction</div><h4>A missing cross term does not rule out a positive definite Gram matrix</h4><p>That one natural decomposition has no mixed monomials does not show that no Gram representation is positive definite. Our draft's negative statement about separable regularisers such as \(\sum_i x_i^{2d}\) has been narrowed: it can fail at base points with zero coordinates, not at every base point.</p></div><div class="meta"><span class="b st">Correction kept on record</span></div></article>
-  </div>
 </div></section>
 
 <section class="band" id="algorithm"><div class="wrap">
@@ -498,13 +491,13 @@ document.addEventListener("DOMContentLoaded",()=>{if(window.renderMathInElement)
 /* counts */
 const E=[...document.querySelectorAll(".entry,.lemma")];
 const cnt=sel=>E.filter(sel).length;
-document.getElementById("n-all").textContent=cnt(e=>e.dataset.p!=="open");
+document.getElementById("n-all").textContent=cnt(e=>true);
 document.getElementById("n-hu").textContent=cnt(e=>e.dataset.p==="hu");
 document.getElementById("n-ai").textContent=cnt(e=>e.dataset.p==="ai"&&!e.classList.contains("lemma"));
 document.getElementById("n-tr").textContent=cnt(e=>e.classList.contains("lemma"));
 
 /* filters */
-const F=[["all","All"],["hu","Our research"],["ai","AI-assisted"],["pos","Sums of squares"],["neg","Not SoS or inexact"],["tr","Transfer lemmas"],["open","Open"]];
+const F=[["all","All"],["hu","Our research"],["ai","AI-assisted"],["pos","Sums of squares"],["neg","Not SoS or inexact"],["tr","Transfer lemmas"]];
 const chips=document.querySelector(".chips");
 chips.innerHTML=F.map(([k,v])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
 const show=k=>E.forEach(e=>{const p=e.dataset.p,v=e.dataset.v;let on=k==="all"||p===k||v===k||(k==="pos"&&v==="both")||(k==="neg"&&v==="both")||(k==="ai"&&p==="ai");e.hidden=!on});
