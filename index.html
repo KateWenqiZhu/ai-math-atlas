@@ -11,7 +11,7 @@
 <style>
 /* VOICE: a research lab's public ledger — calm, exact, confident; every claim carries its status.
    IDEA: an atlas plate of results, like the Atlas Works deck: dark Oxford-blue ground, outlined panels, gold and sky lines.
-   PICTURE: the live workflow — one lead agent dispatching lanes to two model vendors, findings flowing to cross-vendor review and the record.
+   PICTURE: the live workflow — one lead agent dispatching lanes to several model families, findings flowing to cross-model review and the record.
    COLOUR and TYPE: Oxford blue #002147 ground, sky #5aa9ff, gold #d9a93a, coral #ff7a6b for caveats; Inter Tight + Inter.
    LAYOUT: hero band with the workflow picture, results ranked by importance with status lenses, pursuits with stage trackers, workflow, papers, footer. */
 :root{color-scheme:dark;--bg:#001a3a;--bg2:#002147;--panel:#06294f;--panel2:#0a3263;--line:#1e4a80;--ink:#f3f6fb;--mute:#a9bcd6;--sky:#5aa9ff;--gold:#d9a93a;--coral:#ff7a6b;--teal:#5fd1c1}
@@ -134,32 +134,32 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <div>
       <div class="eyebrow">Traceable multi-agent mathematics · Oxford</div>
       <h1>One lead, many lanes, every step on the record</h1>
-      <p class="lede">A human expert chooses the question. A lead agent splits it into lanes, each run by a frontier model from one of several companies. Every claim is reviewed by a model from a different company, machine-checked where possible, and kept with its full evidence. This page lists what has come out of it, ranked by importance, with an honest status on each result.</p>
+      <p class="lede">A human expert chooses the question. A lead agent splits it into lanes run on different models. Every claim is checked by a different model, by Lean where possible, and kept with its evidence. Results are ranked by importance, each with its status.</p>
       <div class="cta"><a class="btn p" href="#results">See the results</a><a class="btn" href="#ask">Send us your hardest question</a></div>
       <p class="hard">We welcome the hardest questions you have: a conjecture you care about, a bound you think is not tight, a proof you want checked. Write to <b>wenqi.zhu@maths.ox.ac.uk</b>.</p>
     </div>
-    <div class="fig" role="img" aria-label="Animated diagram: a human expert sets a question; a lead agent dispatches research lanes to models from four companies; findings flow into a shared evidence log, are reviewed by the other vendor, and enter the record. One lane is closed after a failed check.">
+    <div class="fig" role="img" aria-label="Animated diagram: a human expert sets a question; a lead agent dispatches research lanes to four model families; findings flow into a shared evidence log, are reviewed by a different model, and enter the record. One lane is closed after a failed check.">
       <svg id="flow" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet"></svg>
     </div>
   </div>
   <div class="pstrip">
-    <div class="ps x"><h3>Cross-company by design</h3><p>No single lab's model checks its own work. Lanes run on models from different companies (Anthropic's Claude, OpenAI's Codex, DeepSeek and Qwen). A result is reviewed by a model from another company, and the Lean kernel is the neutral referee.</p></div>
-    <div class="ps"><h3>Teachable and traceable</h3><p>Every lemma, number and design choice points back to a source, a computation or a named lane, so a specialist can follow it.</p></div>
-    <div class="ps"><h3>Every theorem becomes a skill</h3><p>A finished proof is distilled into a reusable, checkable procedure, so the next problem starts further ahead.</p></div>
+    <div class="ps x"><h3>Cross-model</h3><p>No model checks its own work. Lanes run on Claude, Codex, DeepSeek and Qwen; each result is reviewed by a different model, and Lean is the neutral referee.</p></div>
+    <div class="ps"><h3>Teachable and traceable</h3><p>Every lemma and number points back to a source or a computation, so a specialist can follow it.</p></div>
+    <div class="ps"><h3>Every theorem becomes a skill</h3><p>A finished proof becomes a reusable procedure for the next problem.</p></div>
     <div class="ps"><h3>Not scattered knowledge</h3><p>Results are joined into one atlas. <a href="/sos-atlas/">SoS Atlas</a> maps which classes of polynomials have exact sum-of-squares certificates, and how to find them.</p></div>
   </div>
   <div class="stats">
     <div class="stat"><b>79</b><span>research lanes opened since autumn 2026</span></div>
-    <div class="stat"><b>87</b><span>statements promoted after cross-company review</span></div>
-    <div class="stat"><b>4</b><span>model families from different companies: Claude, Codex, DeepSeek, Qwen</span></div>
-    <div class="stat"><b>500</b><span>open problems from ProofAtlas triaged</span></div>
+    <div class="stat"><b>87</b><span>statements accepted after cross-model review</span></div>
+    <div class="stat"><b>4</b><span>model families: Claude, Codex, DeepSeek, Qwen</span></div>
+    <div class="stat"><b>500</b><span>open problems from public catalogues triaged</span></div>
   </div>
-  <div class="notice"><b>Status first.</b> These are AI-assisted working results. Unless a card says "arXiv" or "under review", nothing here has been peer reviewed yet. We publish each result with its status and evidence so that specialists can check it. Corrections are welcome and will be recorded.</div>
+  <div class="notice"><b>Status first.</b> These are AI-assisted working results. Unless a card says "arXiv" or "under review", nothing here is peer reviewed yet. Corrections are welcome.</div>
 </div></header>
 
 <section class="band" id="results"><div class="wrap">
   <h2>Results, by importance</h2>
-  <p class="lede">Ranked by the value of the result as a paper. Each card names the problem it answers (catalogue number where there is one), what we found, who wrote it, and what kind of evidence stands behind it. Gold tags are problems from the Open Problems in Numerical Linear Algebra catalogue; blue tags are ProofAtlas problems.</p>
+  <p class="lede">Ranked by the potential impact of the result if it holds. Within each group, results we have already written up come first.</p>
   <div class="chips" role="group" aria-label="Filter by status"></div>
   <div id="res"></div>
 </div></section>
@@ -167,7 +167,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <section class="ask band" id="ask"><div class="wrap">
   <div>
     <h2>We welcome your hardest questions</h2>
-    <p class="lede">The pipeline has mostly been tested on numerical linear algebra, polynomial optimisation and complexity theory. We would like questions from experts in other fields: a conjecture you care about, a bound you believe is not tight, a proof you would like checked. You will get a traceable answer, including the routes that failed.</p>
+    <p class="lede">So far we have worked mostly on numerical linear algebra, polynomial optimisation and complexity theory. We would like questions from other fields too. You will get a traceable answer, including the routes that failed.</p>
   </div>
   <div class="box">
     <div class="who">Write to</div>
@@ -179,7 +179,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 <section class="band" id="pursuing"><div class="wrap">
   <h2>What we are pursuing now</h2>
-  <p class="lede">Progress is shown as stages, not percentages: a stage counts only when its evidence exists. Hatched means in progress.</p>
+  <p class="lede">A stage counts only when its evidence exists. Hatched means in progress.</p>
   <div class="pursue" id="pur"></div>
 </div></section>
 
@@ -187,23 +187,23 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <h2>How a result earns its place</h2>
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>An exact question</h3><p>The human expert fixes the statement first. A weaker statement is never substituted to make a proof pass.</p></div>
-    <div class="step"><div class="n">2</div><h3>Lanes in parallel</h3><p>The lead agent opens lanes with briefs, kill criteria and budgets. Failed routes are kept, with the exact obstruction.</p></div>
-    <div class="step"><div class="n">3</div><h3>Checked evidence</h3><p>Exact arithmetic, fail-closed checkers with negative controls, and Lean proofs that print only the standard axioms.</p></div>
-    <div class="step"><div class="n">4</div><h3>Cross-vendor review</h3><p>The model that produced a proof never reviews it. Only reviewed statements enter the record; humans write every manuscript.</p></div>
+    <div class="step"><div class="n">2</div><h3>Lanes in parallel</h3><p>The lead agent opens lanes, one idea each. Failed routes are kept, with the reason they failed.</p></div>
+    <div class="step"><div class="n">3</div><h3>Checked evidence</h3><p>Exact arithmetic, independent checking programs, and Lean proofs.</p></div>
+    <div class="step"><div class="n">4</div><h3>Cross-model review</h3><p>The model that wrote a proof never reviews it. Humans write every manuscript.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="papers"><div class="wrap">
   <h2>Papers and manuscripts</h2>
-  <p class="lede">AI produces experiment logs. We understand, trace and check every step, and we write the papers ourselves. * marks the lead author. Full list on <a href="https://katewenqizhu.github.io/publications/">the publications page</a>.</p>
+  <p class="lede">We check every step and write the papers ourselves. * marks the lead author. Full list on <a href="https://katewenqizhu.github.io/publications/">the publications page</a>.</p>
   <ul class="papers" id="pap"></ul>
 </div></section>
 
 <section class="band about" id="about"><div class="wrap">
   <div>
     <h2>About the Atlas</h2>
-    <p class="lede">The Atlas was started by researchers at the Mathematical Institute, University of Oxford, and is led by Kate Wenqi Zhu. It began in autumn 2026 as a test of a simple idea: AI systems from several companies can work on hard mathematics together, provided every step is recorded, checked by a model from a different company, and understood by a human before anything is claimed.</p>
-    <p class="lede">Ping Nie is the main collaborator on the catalogue results. Co-authors of each result are named on its card. The AI lanes run on models from Anthropic, OpenAI, DeepSeek and Qwen; the people are responsible for every statement and every manuscript.</p>
+    <p class="lede">The Atlas was started by researchers at the Mathematical Institute, University of Oxford, and is led by Kate Wenqi Zhu. It began in autumn 2026 to test one idea: different AI models can work on hard mathematics together, if every step is recorded, checked by another model, and understood by a human before anything is claimed.</p>
+    <p class="lede">Ping Nie is the main collaborator on the catalogue results. Co-authors of each result are named on its card. The people named are responsible for every statement and manuscript.</p>
   </div>
   <div class="person">
     <div>
@@ -217,35 +217,43 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 <footer class="band"><div class="wrap">
   <div>Kate Wenqi Zhu · Mathematical Institute, University of Oxford · AI for Mathematics Atlas</div>
-  <div>Statuses as of 27 November 2026. Corrections welcome.</div>
+  <div>Statuses as of 28 November 2026. Corrections welcome.</div>
 </div></footer>
 
 <script>
 {
 const R=[
- {t:"Headline results",c:"headline",items:[
-  {src:"NLA catalogue · MI-15",lk:[["Paper (arXiv)", "https://arxiv.org/abs/2610.08980"]],h:"Sum-of-Squares and Non-Sum-of-Squares Regimes for the Toeplitz Böttcher–Wenzel Form",p:"László's question: is a matrix polynomial that is never negative always a sum of squares? No for all large orders; yes for orders 2 to 50.",from:"Open since 2012",to:"resolved both ways",l:["ms","lean"],lt:{ms:"arXiv:2610.08980 · under review"},who:"W. Zhu and P. Nie"},
-  {src:"NLA catalogue · IV-01",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/interval-matrices/2026-11/iv01-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/interval-matrices/2026-11/iv01-sketch.pdf"], ["Code", "https://github.com/erenup/two-vertex-sign-regularity"]],h:"Two Vertices Certify a Whole Interval of Nonsingular Sign-Regular Matrices",p:"Garloff's conjecture: two vertex matrices suffice to certify sign regularity of the whole interval, in every dimension.",from:"Conjectured 2016",to:"proved",l:["ms","lean"],who:"W. Zhu, J. Garloff, M. Adm, K. Zou and P. Nie"},
-  {src:"NLA catalogue · KE-02",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/numerical-analysis/2026-11/ke02-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/numerical-analysis/2026-11/ke02-sketch.pdf"], ["arXiv", "https://arxiv.org/abs/2611.21055"], ["Code", "https://github.com/KateWenqiZhu/spectral-separation-certificates"]],h:"A Deterministic Algorithm for Eigenvalue Separation in Tridiagonal Matrices",p:"One explicit diagonal perturbation, D = t·diag(1, 2, …, n), separates all eigenvalues, with no randomness.",from:"Posed 2025",to:"yes, explicit",l:["ms"],lt:{ms:"arXiv:2611.21055 · under review"},who:"W. Zhu and P. Nie"},
-  {src:"Sums of squares · convexity",h:"Every Convex Ternary Sextic Is a Sum of Squares",p:"In the smallest open case, convexity forces a sum-of-squares certificate. In the same programme the smallest known convex quartic that is not a sum of squares drops from 272 to 135 variables.",from:"Smallest open case",to:"settled; record improved",l:["ms"],lt:{ms:"Manuscript"},who:"W. Zhu and P. Nie"},
-  {src:"ProofAtlas #133",pa:1,h:"List Distinctness Requires Superlinear Circuits, Assuming the Network-Volume Theorem",p:"Deciding whether a list of words is pairwise distinct needs ω(n) gates in fan-in-two Boolean circuits, at every input length, exactly as ProofAtlas #133 asks. The derivation is checked by the Lean kernel; it assumes OpenAI's network-volume theorem (November 2026), which humans have not yet reviewed.",from:"Best known: 3.1n",to:"superlinear, conditionally",l:["cond","lean","human"],lt:{lean:"Lean-checked derivation"}}
+ {t:"Conditional, potentially foundational",c:"headline",items:[
+  {src:"Circuit complexity",h:"List Distinctness Requires Superlinear Circuits, Assuming the Network-Volume Theorem",p:"Deciding whether a list of words is pairwise distinct needs ω(n) gates in fan-in-two Boolean circuits, at every input length. The derivation is checked in Lean; it assumes OpenAI's network-volume theorem (November 2026), which humans have not yet reviewed.",from:"Best known: 3.1n",to:"superlinear, conditionally",l:["cond","lean","human"],lt:{lean:"Lean-checked derivation"}}
  ]},
- {t:"More open problems from published catalogues",c:"",items:[
-  {src:"NLA catalogue · TR-25",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr25-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr25-sketch.pdf"], ["Code", "https://github.com/erenup/segre-secant-cohen-macaulay"]],h:"Secant Varieties of Segre Products Need Not Be Cohen–Macaulay",p:"An explicit counterexample and an infinite family.",from:"Conjectured 2016",to:"disproved",l:["ms","lean"],lt:{lean:"Lean (part)"},who:"W. Zhu and P. Nie"},
-  {src:"NLA catalogue · TR-28",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr28-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr28-sketch.pdf"], ["Code", "https://github.com/erenup/dicke-tensor-subrank"]],h:"The Entropy Law for the Asymptotic Subrank of Dicke Tensors",p:"The growth rate of the subrank of Dicke tensors equals the entropy bound.",from:"Open since 2013",to:"exact rate",l:["ms","lean","exp"],lt:{lean:"Lean (part)"},who:"W. Zhu, C. Liu, K. Zou and P. Nie"},
-  {src:"NLA catalogue · TR-23",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr23-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr23-sketch.pdf"], ["Code", "https://github.com/erenup/asymptotic-rank-sublevels"]],h:"Asymptotic Tensor-Rank Sublevels Need Not Be Irreducible",p:"An explicit order-4 counterexample.",from:"Raised 2024–25",to:"disproved",l:["ms","lean","exp"],lt:{lean:"Lean (part)"},who:"W. Zhu, Q. Chen and P. Nie"},
-  {src:"NLA catalogue · TR-29",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr29-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr29-sketch.pdf"], ["Code", "https://github.com/erenup/w-tensor-product-rank"]],h:"The Exact Partially Symmetric Rank of Products of W-States",p:"An exact formula for the number of rank-one terms.",from:"Asked 2025",to:"exact formula",l:["ms","lean","exp"],lt:{lean:"Lean (part)"},who:"W. Zhu and P. Nie"},
-  {src:"Williams, Conjecture 6.8 · related to ProofAtlas #014",pa:1,h:"Alternation-Trading Proofs Cannot Beat 4^{1/3} for Tautologies",p:"The main technique behind time–space lower bounds for small-space machines cannot show that tautologies need time n^{c} for any c at or above the cube root of 4. This settles a conjecture open since 2010, including its boundary case.",from:"Open since 2010",to:"proved, exact limit",l:["rev","human"],lt:{rev:"Reviewed by a second AI company"}}
+ {t:"Major results",c:"headline",items:[
+  {src:"Real algebraic geometry · sums of squares",h:"Every Sum of Squares of Ternary Forms of Degree 2d Is a Sum of d+1 Squares",p:"The Blekherman–Dunbar–Sinn conjecture, with one proof for every d ≥ 2; d+1 is sharp.",from:"Known: d+2",to:"d+1, sharp",l:["ms","human"],who:"W. Zhu and P. Nie"},
+  {src:"Algebraic geometry · tensors",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr25-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr25-sketch.pdf"], ["Code", "https://github.com/erenup/segre-secant-cohen-macaulay"]],h:"Secant Varieties of Segre Products Need Not Be Cohen–Macaulay",p:"An explicit counterexample and an infinite family.",from:"Conjectured 2016",to:"disproved",l:["ms","lean"],lt:{lean:"Lean (part)"},who:"W. Zhu and P. Nie"}
+ ]},
+ {t:"Structural and method results",c:"",items:[
+  {src:"Numerical linear algebra · eigenvalues",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/numerical-analysis/2026-11/ke02-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/numerical-analysis/2026-11/ke02-sketch.pdf"], ["arXiv", "https://arxiv.org/abs/2611.21055"], ["Code", "https://github.com/KateWenqiZhu/spectral-separation-certificates"]],h:"A Deterministic Algorithm for Eigenvalue Separation in Tridiagonal Matrices",p:"One explicit diagonal perturbation, D = t·diag(1, 2, …, n), separates all eigenvalues, with no randomness.",from:"Posed 2025",to:"yes, explicit",l:["ms"],lt:{ms:"arXiv:2611.21055 · under review"},who:"W. Zhu and P. Nie"},
+  {src:"Tensors · quantum information",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr28-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr28-sketch.pdf"], ["Code", "https://github.com/erenup/dicke-tensor-subrank"]],h:"The Entropy Law for the Asymptotic Subrank of Dicke Tensors",p:"The growth rate of the subrank of Dicke tensors equals the entropy bound.",from:"Open since 2013",to:"exact rate",l:["ms","lean","exp"],lt:{lean:"Lean (part)"},who:"W. Zhu, C. Liu, K. Zou and P. Nie"},
+  {src:"Proof complexity · sums of squares",h:"Tight Examples for the Size–Degree Conversion of Sum-of-Squares Proofs",p:"The Atserias–Hakoniemi size–degree relation is tight, including the logarithmic factor; plus the first fully bounded-width family.",from:"Tightness unknown",to:"tight",l:["rev","lean","ms"],lt:{lean:"Lean (part)",ms:"Draft manuscript"}},
+  {src:"Hilbert's 17th problem",h:"Sums of Motzkin Forms Need Multipliers of Degree Exactly 2m",p:"For m Motzkin forms in disjoint variables, the least degree of a sum-of-squares multiplier is exactly 2m, for every m. A general proof, not a finite check.",from:"Bounds only",to:"exact, every m",l:["rev","human"]},
+  {src:"Complexity theory · time–space bounds",h:"Alternation-Trading Proofs Cannot Beat 4^{1/3} for Tautologies",p:"The standard technique for time–space lower bounds cannot show that tautologies need time n^{c} for any c ≥ 4^{1/3}. Settles Williams' conjecture from 2010, including the boundary case.",from:"Open since 2010",to:"proved, exact limit",l:["rev","human"]}
+ ]},
+ {t:"Further important results",c:"",items:[
+  {src:"Matrix analysis · interval matrices",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/interval-matrices/2026-11/iv01-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/interval-matrices/2026-11/iv01-sketch.pdf"], ["Code", "https://github.com/erenup/two-vertex-sign-regularity"]],h:"Two Vertices Certify a Whole Interval of Nonsingular Sign-Regular Matrices",p:"Garloff's conjecture: two vertex matrices certify sign regularity of the whole interval, in every dimension.",from:"Conjectured 2016",to:"proved",l:["ms","lean"],who:"W. Zhu, J. Garloff, M. Adm, K. Zou and P. Nie"},
+  {src:"Convexity · sums of squares",h:"Every Convex Ternary Sextic Is a Sum of Squares",p:"The smallest open case of Parrilo's question: here convexity forces a sum-of-squares certificate.",from:"Smallest open case",to:"settled",l:["ms"],who:"W. Zhu and P. Nie"},
+  {src:"Tensors · symmetric rank",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr29-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr29-sketch.pdf"], ["Code", "https://github.com/erenup/w-tensor-product-rank"]],h:"The Exact Partially Symmetric Rank of Products of W-States",p:"An exact formula for the number of rank-one terms.",from:"Asked 2025",to:"exact formula",l:["ms","lean","exp"],lt:{lean:"Lean (part)"},who:"W. Zhu and P. Nie"},
+  {src:"Tensors · asymptotic rank",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr23-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr23-sketch.pdf"], ["Code", "https://github.com/erenup/asymptotic-rank-sublevels"]],h:"Asymptotic Tensor-Rank Sublevels Need Not Be Irreducible",p:"An explicit order-4 counterexample.",from:"Raised 2024–25",to:"disproved",l:["ms","lean","exp"],lt:{lean:"Lean (part)"},who:"W. Zhu, Q. Chen and P. Nie"},
+  {src:"Sums of squares · cubic forms",h:"Both Natural Sum-of-Squares Relaxations Compute Ternary Cubic Spectral Norms Exactly",p:"For every real ternary cubic, the sextic relaxation and the quartic-lift relaxation both return the true spectral norm.",from:"Unknown",to:"both exact",l:["ms","human"],lt:{ms:"Draft manuscript"}},
+  {src:"Complexity · semidefinite programming",h:"Exact SDP Encodings of Simple Stochastic Games Need Doubly Exponential Numbers",p:"Every vertex-local encoding of these games as semidefinite feasibility forces doubly exponential magnitudes, with an exact threshold. Two independent lanes on different models agree.",from:"Route proposed 2025",to:"exact barrier",l:["exp","human"],lt:{exp:"Two independent lanes"}}
  ]},
  {t:"Further results",c:"",items:[
-  {src:"Proof complexity · sums of squares",h:"Tight Examples for the Size–Degree Conversion of Sum-of-Squares Proofs",p:"Families on which the Atserias–Hakoniemi size–degree relation is tight, including the logarithmic factor, its constants, and the first fully bounded-width family.",from:"Tightness unknown",to:"tight in several regimes",l:["rev","lean","ms"],lt:{lean:"Lean (part)",ms:"Draft manuscript"}},
-  {src:"Circuit walks · Smale's 9th problem programme",h:"A Reset Rule Restores a Published Circuit-Diameter Bound",p:"An explicit 3×6 instance on which a published circuit-walk algorithm does not terminate as written; with one added reset rule the O(m² log m) bound holds again.",from:"Published proof",to:"gap found and closed",l:["rev","human"]},
-  {src:"Related to ProofAtlas #353, #068, #069",pa:1,h:"Exact SDP Encodings of Simple Stochastic Games Need Doubly Exponential Numbers",p:"An exact scale threshold for the reduction from simple stochastic games to semidefinite feasibility, and a family showing that every vertex-local encoding forces doubly exponential magnitudes. Two independent lanes from different companies agree.",from:"Route proposed 2025",to:"exact barrier",l:["exp","human"],lt:{exp:"Two independent lanes"}},
-  {src:"Hilbert's 17th problem",h:"Sums of Motzkin Forms Need Multipliers of Degree Exactly 2m",p:"For m Motzkin sextics in disjoint variables, the least degree of a sum-of-squares multiplier is exactly 2m, for every m: a general proof by induction, not a finite check. Two independent proofs.",from:"Bounds only",to:"exact value, every m",l:["rev"]}
+  {src:"Sums of squares · matrix polynomials",lk:[["Paper (arXiv)", "https://arxiv.org/abs/2610.08980"]],h:"Sum-of-Squares and Non-Sum-of-Squares Regimes for the Toeplitz Böttcher–Wenzel Form",p:"László's question (2012): is this nonnegative form always a sum of squares? No for all large orders; yes for orders 2 to 50.",from:"Open since 2012",to:"resolved both ways",l:["ms","lean"],lt:{ms:"arXiv:2610.08980 · under review"},who:"W. Zhu and P. Nie"},
+  {src:"Convexity · sums of squares",h:"A Convex Quartic in 135 Variables That Is Not a Sum of Squares",p:"Halves the previous record of 272 variables.",from:"Record: 272",to:"135",l:["ms"],who:"W. Zhu and P. Nie"},
+  {src:"Sums of squares · hard cubics",h:"Larger Regularisation Cannot Make a Hard Cubic Exact",p:"For homogeneous cubics, sum-of-squares exactness does not depend on the regularisation weight, and a sphere pseudo-gap rules out exact certificates at every radius.",from:"Open",to:"conditional barrier",l:["cond","human"],lt:{cond:"Conditional · written proof"}},
+  {src:"Linear programming · circuit walks",h:"A Reset Rule Restores a Published Circuit-Diameter Bound",p:"An explicit 3×6 instance on which a published circuit-walk algorithm does not terminate as written; one added reset rule restores the O(m² log m) bound.",from:"Published proof",to:"gap found and closed",l:["rev","human"]}
  ]}
 ];
-const L={rev:["rev","Cross-AI reviewed"],lean:["lean","Lean-checked"],ms:["ms","Manuscript"],cond:["cond","Conditional"],human:["human","Welcome human review"],exp:["exp","Expert-read"]};
-const F=[["all","All"],["rev","Cross-AI reviewed"],["lean","Lean-checked"],["ms","Manuscript or paper"],["human","Welcome human review"],["cond","Conditional"]];
+const L={rev:["rev","Cross-model reviewed"],lean:["lean","Lean-checked"],ms:["ms","Manuscript"],cond:["cond","Conditional"],human:["human","Welcome human review"],exp:["exp","Expert-read"]};
+const F=[["all","All"],["rev","Cross-model reviewed"],["lean","Lean-checked"],["ms","Manuscript or paper"],["human","Welcome human review"],["cond","Conditional"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sup=s=>esc(s).replace(/\^\{([^}]+)\}/g,"<sup>$1</sup>").replace(/\^(\d[\d ]*)/g,"<sup>$1</sup>");
 let cur="all";
@@ -258,12 +266,12 @@ draw();
 
 const ST=["Question","Statement","Proof","AI review","Machine check","Human read","Paper"];
 const P=[
- {h:"ProofAtlas #133: superlinear circuit lower bounds",s:"Conditional statement now matches the catalogue word for word, at every input length, checked in Lean.",d:3,n:[3,4],x:"Review by a second AI company"},
- {h:"Williams' Conjecture 6.8 (related to ProofAtlas #014): the paper",s:"The proof is reviewed by a second AI vendor; certificate inventory to finish.",d:4,n:[4,6],x:"Write the paper; invite expert readers"},
- {h:"SoS size–degree tightness: the paper",s:"Draft of 36 pages with machine-checked lower bounds.",d:5,n:[5,6],x:"Our own reading, appendices, references"},
- {h:"Games to exact SDP, round 2",s:"Look for an encoding that is not vertex-local, or show none exists.",d:3,n:[3],x:"Cross-review of both lanes"},
+ {h:"Superlinear circuit lower bounds for list distinctness",s:"Conditional statement checked in Lean at every input length.",d:3,n:[3,4],x:"Review by a second model"},
+ {h:"Limits of alternation-trading proofs: the paper",s:"Proof reviewed by a second model.",d:4,n:[4,6],x:"Write the paper; invite expert readers"},
+ {h:"Sum-of-squares size–degree tightness: the paper",s:"36-page draft with machine-checked lower bounds.",d:5,n:[5,6],x:"Our own reading and references"},
+ {h:"Stochastic games and exact SDP",s:"Find an encoding that is not vertex-local, or show none exists.",d:3,n:[3],x:"Cross-model review"},
  {h:"Hilbert's 17th problem: effective degree bounds",s:"Exact multiplier degrees for structured families of nonnegative polynomials.",d:3,n:[3],x:"New families beyond Motzkin sums"},
- {h:"SoS Atlas",s:"A map of polynomial classes with exact certificates, each theorem stored as a reusable skill. First version online at aimathatlas.org/sos-atlas.",d:2,n:[2],x:"Independent review of the drafts; Landau manuscript"}
+ {h:"SoS Atlas",s:"Which polynomial classes have exact certificates; each theorem kept as a reusable skill. First version online.",d:2,n:[2],x:"Review the drafts; Landau manuscript"}
 ];
 document.getElementById("pur").innerHTML=P.map(p=>`<div class="prow"><div><h3>${esc(p.h)}</h3><div class="sub">${esc(p.s)}</div></div><div><div class="track" aria-label="${p.d} of 7 stages complete">${ST.map((_,i)=>`<i class="${i<p.d?"d":p.n.includes(i)?"n":""}"></i>`).join("")}</div><div class="tl">${ST.map(t=>`<span>${t}</span>`).join("")}</div></div><div class="next"><span class="who">Next</span><br>${esc(p.x)}</div></div>`).join("");
 
@@ -300,7 +308,7 @@ g+=`<path d="M112 250 L120 250" stroke="#d9a93a" stroke-width="1.5"/>`;
 g+=box(120,215,80,70,"Lead","splits, relays","#5aa9ff");
 g+=box(530,205,110,90,"Evidence","shared log","#2c5f9e");
 g+=`<path d="M640 250 L660 250" stroke="#1e4a80" stroke-width="1.5"/>`;
-g+=box(660,150,124,80,"Review","other company","#5aa9ff");
+g+=box(660,150,124,80,"Review","another model","#5aa9ff");
 g+=`<path d="M722 230 L722 280" stroke="#1e4a80" stroke-width="1.5"/>`;
 g+=box(660,280,124,80,"Record","after review","#d9a93a");
 g+=`<path d="M660 190 C620 120 260 30 160 215" fill="none" stroke="#d9a93a" stroke-width="1" stroke-dasharray="3 6" opacity=".7"/><text x="420" y="40" text-anchor="middle" fill="#d9a93a" font-family="Inter" font-size="11.5">findings return to other lanes</text>`;

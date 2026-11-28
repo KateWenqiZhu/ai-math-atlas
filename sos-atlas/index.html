@@ -167,7 +167,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <div>
       <div class="eyebrow">SoS Atlas · sums of squares and polynomial optimisation</div>
       <h1>A map of where sums of squares work, and where they stop</h1>
-      <p class="big">Many scientific questions come down to finding the true minimum of a polynomial model and proving that nothing lower exists. Sums of squares can give that proof, but the theory is scattered: one problem family, one theorem, one paper at a time. SoS Atlas gathers it into one library and keeps every theorem as a reusable skill.</p>
+      <p class="big">Many scientific questions need the true minimum of a polynomial model, with a proof that nothing lower exists. Sums of squares can give that proof, but the theory is scattered across papers. SoS Atlas collects it into one library and keeps every theorem as a reusable skill.</p>
       <ol class="qs" aria-label="The four questions SoS Atlas answers for a class of problems">
         <li><div><b>Can we solve it with a guarantee?</b><span>A certified global minimum, not just a good local one.</span></div></li>
         <li><div><b>Under what conditions?</b><span>A condition on the coefficients of the whole class, not one solved instance.</span></div></li>
@@ -179,9 +179,9 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <aside class="prov" aria-label="Who wrote what">
       <h3>Who wrote what</h3>
       <p>Every entry says where it came from.</p>
-      <div class="row"><span class="b hu">Our research</span><p>Ideas, proofs and papers by our own researchers, done without the AI workflow: Kate Wenqi Zhu's doctoral research with Coralia Cartis, earlier papers, and work with co-authors.</p></div>
-      <div class="row"><span class="b ai">AI-assisted</span><p>Found with the multi-agent workflow of the <a href="/">AI for Mathematics Atlas</a>. The people named on each entry understood, checked and wrote it.</p></div>
-      <p style="margin-top:14px;color:var(--mute);font-size:13.5px">Statuses are stated conservatively. "Draft" means a written proof exists that has not yet been independently checked; it is not a claim of correctness or of novelty.</p>
+      <div class="row"><span class="b hu">Our research</span><p>Written by our researchers without the AI workflow: Kate Wenqi Zhu's doctoral research with Coralia Cartis, later papers, and work with co-authors.</p></div>
+      <div class="row"><span class="b ai">AI-assisted</span><p>Found with the <a href="/">AI for Mathematics Atlas</a> workflow; checked and written by the people named.</p></div>
+      <p style="margin-top:14px;color:var(--mute);font-size:13.5px">"Draft" means a written proof that has not yet been independently checked.</p>
     </aside>
   </div>
   <div class="stats" id="stats">
@@ -194,7 +194,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 <section class="band" id="loop"><div class="wrap">
   <h2>From solving problems to finding where theorems are</h2>
-  <p class="lede">A mathematician leads; AI agents from different companies open lanes in parallel, each testing one hypothesis grounded in the literature. Lanes report, challenge each other and exchange results. Some survive; others are closed by a counterexample or an obstruction. What survives is proved, checked, and distilled into a skill that the next problem can call.</p>
+  <p class="lede">A mathematician leads; agents on different models test hypotheses from the literature in parallel and challenge each other. What survives is proved, checked and kept as a skill for the next problem.</p>
   <div class="loop">
     <div class="sk2">
       <div class="sk p"><div class="hd">Positive skill: Strict Gram</div><div class="bd">Build a positive definite Gram matrix \(Q\succ0\): with enough regularisation, the model is SoS-exact. <small>Cartis &amp; Zhu, 2026</small></div></div>
@@ -210,12 +210,12 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <div class="fail"><h3><span class="b bd">Obstruction</span></h3><p>One method is structurally blocked. Record the boundary and try another method.</p></div>
     <div class="fail"><h3><span class="b st">Failed search</span></h3><p>No proof has been found yet. The status stays "unknown"; a failed search never counts as a disproof.</p></div>
   </div>
-  <p class="note"><b>Status.</b> The skills and the theorems behind them exist. The loop is what we are building; it is not yet an autonomous system. Bad ideas have become affordable, and informative, but understanding, checking and writing remain a human stage.</p>
+  <p class="note"><b>Status.</b> The skills and theorems exist; the loop is still being built and is not autonomous. Understanding, checking and writing stay with us.</p>
 </div></section>
 
 <section class="band alt" id="skills"><div class="wrap">
   <h2>The skill library</h2>
-  <p class="lede">When we establish a theorem we keep more than its proof: the technique behind it, its assumptions, its construction, its limits, and how to apply it elsewhere. Each skill below is written so that a person or an agent can call it on the next problem.</p>
+  <p class="lede">For each theorem we keep the technique, its assumptions and its limits, so that a person or an agent can use it on the next problem.</p>
   <div class="skills">
 
     <article class="skill"><div class="top"><span class="no">SKILL 01 · NEGATIVE</span><span class="b ai">AI-assisted</span></div>
@@ -229,7 +229,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
       <div class="src">From the Toeplitz Böttcher–Wenzel form (László's question, 2012). Careful: this is not "the polynomial is negative at a complex point"; a real PSD Gram matrix must pass every Hermitian test.</div>
     </article>
 
-    <article class="skill"><div class="top"><span class="no">SKILL 02 · POSITIVE</span><span class="b ai">AI-assisted</span></div>
+    <article class="skill"><div class="top"><span class="no">SKILL 02 · POSITIVE</span><span class="b hu">Our research</span></div>
       <h3>Strict Gram for sufficiently regularised models</h3>
       <dl>
         <dt>When to call it</dt><dd>A Taylor model of degree \(2d-1\) with a Euclidean regulariser \(\tfrac{\sigma}{2d}\|s\|^{2d}\) and a nonzero gradient \(g\).</dd>
@@ -303,7 +303,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
         <dt>Output</dt><dd>An exact multiplier degree, for example \(2m\) for \(m\) Motzkin blocks.</dd>
         <dt>Do not use when</dt><dd>The blocks share variables; then the degree can collapse, and a different transfer is needed.</dd>
       </dl>
-      <div class="src">From the Motzkin-sum theorem (Hilbert's 17th problem lanes). Cross-AI reviewed.</div>
+      <div class="src">From the Motzkin-sum theorem. Cross-model reviewed.</div>
     </article>
 
   </div>
@@ -311,7 +311,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 <section class="band" id="examples"><div class="wrap">
   <h2>Worked examples</h2>
-  <p class="lede">How the Atlas meets a problem. Each example shows which skills were called, what came back, and its status.</p>
+  <p class="lede">Which skills each problem used, and what came back.</p>
   <div class="tabs" role="tablist" aria-label="Worked examples">
     <button class="tab" role="tab" id="t-landau" aria-controls="p-landau" aria-selected="true">Landau free energy</button>
     <button class="tab" role="tab" id="t-laszlo" aria-controls="p-laszlo" aria-selected="false" tabindex="-1">László's conjecture</button>
@@ -394,16 +394,17 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 <section class="band alt" id="atlas"><div class="wrap">
   <h2>The atlas</h2>
-  <p class="lede">Every entry is one region of the map: a class of polynomials where sums of squares are exact, a place where they fail, or a tool that moves results from one class to another. Filter by who found it or by what it says.</p>
+  <p class="lede">Each entry is a class where sums of squares are exact, a place where they fail, or a lemma that carries results between classes.</p>
   <div class="chips" role="group" aria-label="Filter entries"></div>
   <p class="cnt" id="cnt" aria-live="polite"></p>
 
-  <div class="grp"><h3>Foundations: our research</h3><span>Kate Wenqi Zhu's doctoral research, earlier papers and work with co-authors. Written by us, without the AI workflow.</span></div>
+  <div class="grp"><h3>Foundations: our research</h3><span>Written by us, without the AI workflow.</span></div>
   <div class="entries">
     <article class="entry human" data-p="hu" data-v="method"><div><div class="cls">Doctoral thesis · high-order regularised models</div><h4>Tensor Methods for Nonconvex Optimization</h4><p>Where the SoS questions of this atlas come from: the polynomial subproblems of third- and higher-order regularisation methods, how to solve them, and when they can be solved globally.</p><div class="who">K. W. Zhu · D.Phil. thesis, University of Oxford (2026) · supervisor Coralia Cartis</div><div class="lk"><a href="https://ora.ox.ac.uk/objects/uuid:c7186c24-80de-4053-8e57-41ef967e666a">ORA</a></div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">Thesis</span></div></article>
 
     <article class="entry human" data-p="hu" data-v="pos"><div><div class="cls">Quartically regularised cubic models</div><h4>Sufficiently regularized nonnegative quartic polynomials are sums-of-squares</h4><p>With enough quartic regularisation, the shifted model is a sum of squares, so its global minimum is found by one semidefinite program at the zeroth level of relaxation. The first theorem of the "sufficient regularisation" line.</p><div class="who">W. Zhu and C. Cartis</div><div class="lk"><a href="https://arxiv.org/abs/2601.20418">arXiv:2601.20418</a></div></div><div class="meta"><span class="b hu">Our research</span><span class="b pos">SoS-exact</span><span class="b st">Under review</span></div></article>
 
+    <article class="entry human" data-p="hu" data-v="pos"><div><div class="cls">Regularised Taylor models of any even degree</div><h4>When is Polynomial Optimization SoS-Exact? Sufficient Regularization and Strict Gram Representations</h4><p>For \(m_\sigma(s)=T_{2d-1}(s)+\tfrac{\sigma}{2d}\|s\|^{2d}\) with nonzero gradient, large enough \(\sigma\) makes \(m_\sigma-m_\sigma^*\) a sum of squares, with a unique global minimiser and an exact lowest-order relaxation; \(m_\sigma\) need not be convex. Key step: the radial Bregman remainder has a strictly positive definite Gram matrix with a quantitative margin.</p><div class="who">C. Cartis and W. Zhu</div><div class="lk"><a href="https://arxiv.org/abs/2611.12697">arXiv:2611.12697</a></div></div><div class="meta"><span class="b hu">Our research</span><span class="b pos">SoS-exact</span><span class="b st">Preprint</span></div></article>
     <article class="entry human" data-p="hu" data-v="pos"><div><div class="cls">Regularised third-order Taylor models</div><h4>Global optimality characterizations and algorithms for minimizing quartically-regularized third-order Taylor polynomials</h4><p>Necessary and sufficient conditions for global optimality of these subproblems, and algorithms built on them. A building block for knowing when a certificate can be tight.</p><div class="who">C. Cartis and W. Zhu</div><div class="lk"><a href="https://arxiv.org/abs/2504.20259">arXiv:2504.20259</a></div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">Mathematics of Computation (2026)</span></div></article>
 
     <article class="entry human" data-p="hu" data-v="method"><div><div class="cls">High-order regularisation methods</div><h4>Global convergence of high-order regularization methods with sums-of-squares Taylor models</h4><p>Replace each Taylor model by a sum-of-squares model, so every subproblem is a semidefinite program, and keep global convergence of the method.</p><div class="who">W. Zhu and C. Cartis</div><div class="lk"><a href="https://arxiv.org/abs/2404.03035">arXiv:2404.03035</a></div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">Minor revision, SIAM J. Optim.</span></div></article>
@@ -423,11 +424,10 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <article class="entry human" data-p="hu" data-v="method"><div><div class="cls">Certified global optimisation</div><h4>Certified global optimization via higher-order Lipschitz branch-and-bound with local sum-of-squares certificates</h4><p>Where no global certificate exists, split the domain and certify each piece locally.</p><div class="who">C. Cartis, T. Lyons, B. Walker and W. Zhu</div></div><div class="meta"><span class="b hu">Our research</span><span class="b st">Work in progress</span></div></article>
   </div>
 
-  <div class="grp"><h3>Results from the AI-assisted workflow</h3><span>Found with the multi-agent workflow; understood, checked and written by the people named.</span></div>
+  <div class="grp"><h3>Results from the AI-assisted workflow</h3><span>Checked and written by the people named.</span></div>
   <div class="entries">
-    <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Regularised Taylor models of any even degree</div><h4>When is Polynomial Optimization SoS-Exact? Sufficient Regularization and Strict Gram Representations</h4><p>For \(m_\sigma(s)=T_{2d-1}(s)+\tfrac{\sigma}{2d}\|s\|^{2d}\) with nonzero gradient, large enough \(\sigma\) makes \(m_\sigma-m_\sigma^*\) a sum of squares, with a unique global minimiser and an exact lowest-order relaxation; \(m_\sigma\) need not be convex. Key step: the radial Bregman remainder has a strictly positive definite Gram matrix with a quantitative margin.</p><div class="who">C. Cartis and W. Zhu</div><div class="lk"><a href="https://arxiv.org/abs/2611.12697">arXiv:2611.12697</a></div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b pos">SoS-exact</span><span class="b st">Preprint</span></div></article>
 
-    <article class="entry ai" data-p="ai" data-v="both"><div><div class="cls">NLA catalogue MI-15 · Toeplitz Böttcher–Wenzel form</div><h4>Sum-of-Squares and Non-Sum-of-Squares Regimes for the Toeplitz Böttcher–Wenzel Form</h4><p>László's question (2012): not a sum of squares for all large orders; a sum of squares for orders 2 to 50 and for special structures.</p><div class="who">W. Zhu and P. Nie</div><div class="lk"><a href="https://arxiv.org/abs/2610.08980">arXiv:2610.08980</a></div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b bd">Boundary found</span><span class="b st">Under review · Lean-checked core</span></div></article>
+    <article class="entry ai" data-p="ai" data-v="both"><div><div class="cls">Matrix polynomials · Toeplitz Böttcher–Wenzel form</div><h4>Sum-of-Squares and Non-Sum-of-Squares Regimes for the Toeplitz Böttcher–Wenzel Form</h4><p>László's question (2012): not a sum of squares for all large orders; a sum of squares for orders 2 to 50 and for special structures.</p><div class="who">W. Zhu and P. Nie</div><div class="lk"><a href="https://arxiv.org/abs/2610.08980">arXiv:2610.08980</a></div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b bd">Boundary found</span><span class="b st">Under review · Lean-checked core</span></div></article>
 
     <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Ternary forms · Pythagoras numbers</div><h4>Every sum of squares of ternary forms of degree \(d\) is a sum of \(d+1\) squares</h4><p>The Blekherman–Dunbar–Sinn conjecture: \(\mathrm{py}(3,2d)=d+1\) for every \(d\ge2\), and \(d+1\) is sharp. Before, only the bound \(d+2\) was known in general, with equality checked up to degree 12. The proof is uniform in the degree.</p><div class="who">W. Zhu and P. Nie</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b pos">Exact count</span><span class="b st">Manuscript · two internal reports</span></div></article>
 
@@ -443,16 +443,16 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
     <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Spherical quartics with spurious local minima</div><h4>Exact certificates despite local minima</h4><p>For \(f(t,y)=\rho(t^2+\|y\|^2)^2+t^2y^\top Cy\) and \(\mu=\min\{0,\lambda_{\min}(C)\}\): \[f-\left(\rho+\tfrac{\mu}{4}\right)(t^2+\|y\|^2)^2=t^2y^\top(C-\mu I)y-\tfrac{\mu}{4}(t^2-\|y\|^2)^2,\] a visible sum of squares. So "no spurious local minima", "SoS relaxation exact" and "strict Gram" are three different labels.</p><div class="who">Observation made while reading Lasserre's recent work</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b pos">SoS-exact</span><span class="b st">Identity · novelty unchecked</span></div></article>
 
-    <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Hilbert's 17th problem · effective degree</div><h4>Sums of Motzkin forms need multipliers of degree exactly \(2m\)</h4><p>For \(S_m=\sum_{i=1}^m M(x_i,y_i,z_i)\), the least degree of a nonzero SoS multiplier \(q\) with \(qS_m\) a sum of squares is exactly \(2m\), for every \(m\ge1\). Proved by induction with a rigidity lemma; no finite computation and no restriction on \(m\). Two independent proofs. Also: on disjoint blocks the multiplier degree is additive, so superlinear growth must come from blocks that share variables.</p><div class="who">Project lanes 025 and 033; cross-reviewed in lanes 035 and 036</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b bd">Exact degree</span><span class="b st">Cross-AI reviewed · welcome human review</span></div></article>
+    <article class="entry ai" data-p="ai" data-v="pos"><div><div class="cls">Hilbert's 17th problem · effective degree</div><h4>Sums of Motzkin forms need multipliers of degree exactly \(2m\)</h4><p>For \(S_m=\sum_{i=1}^m M(x_i,y_i,z_i)\), the least degree of a nonzero SoS multiplier \(q\) with \(qS_m\) a sum of squares is exactly \(2m\), for every \(m\ge1\). Proved by induction with a rigidity lemma; no finite computation and no restriction on \(m\). Two independent proofs. Also: on disjoint blocks the multiplier degree is additive, so superlinear growth must come from blocks that share variables.</p><div class="who">Two independent proofs, each reviewed by a different model</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b bd">Exact degree</span><span class="b st">Cross-model reviewed · welcome human review</span></div></article>
 
     <article class="entry ai" data-p="ai" data-v="neg"><div><div class="cls">Homogeneous cubics on the sphere · random instances</div><h4>Degree-4 certificates are inexact for random cubics, at every radius</h4><p>With high probability for large \(n\), every degree-4 certificate whose multipliers vanish on its own sphere (trust-region, full ball module) and the plain SoS test for any radial quartic regulariser are inexact, with depth ratio \(\Omega(n^{1/4}/(\log n)^{3/4})\). Conditional on the published sphere pseudo-gap theorems of Hopkins–Shi–Steurer and successors.</p><div class="who">Research notes</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b neg">Not exact</span><span class="b op">Written proof · unreviewed</span></div></article>
 
     <article class="entry ai" data-p="ai" data-v="neg"><div><div class="cls">Nesterov's graph family · smallest witnesses</div><h4>The smallest graphs on which degree-4 relaxations fail</h4><p>\(K_2\vee C_5\) is the only failure of the plain SoS level among all 995 connected graphs on at most 7 vertices. \(K_3\vee C_5\) (31 variables) is the smallest graph on which the ball and sphere relaxations also fail, with an exact rational certificate, and the only one among all connected 8-vertex graphs with at most 31 variables.</p><div class="who">Graph scan, July 2026</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b neg">Not exact</span><span class="b st">Exact certificate (K₃∨C₅)</span></div></article>
 
-    <article class="entry ai" data-p="ai" data-v="method"><div><div class="cls">Proof complexity · SoS proofs</div><h4>Tight Examples for the Size–Degree Conversion of Sum-of-Squares Proofs</h4><p>Families on which the Atserias–Hakoniemi size–degree relation is tight, including the logarithmic factor and its constants, and the first fully bounded-width family.</p><div class="who">Draft manuscript</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b bd">Tight</span><span class="b st">Cross-AI reviewed · draft</span></div></article>
+    <article class="entry ai" data-p="ai" data-v="method"><div><div class="cls">Proof complexity · SoS proofs</div><h4>Tight Examples for the Size–Degree Conversion of Sum-of-Squares Proofs</h4><p>Families on which the Atserias–Hakoniemi size–degree relation is tight, including the logarithmic factor and its constants, and the first fully bounded-width family.</p><div class="who">Draft manuscript</div></div><div class="meta"><span class="b ai">AI-assisted</span><span class="b bd">Tight</span><span class="b st">Cross-model reviewed · draft</span></div></article>
   </div>
 
-  <div class="grp" id="transfer"><h3>Transfer lemmas</h3><span>Tools that carry a result, or an obstruction, from one class or certificate to another.</span></div>
+  <div class="grp" id="transfer"><h3>Transfer lemmas</h3><span>Carry a result or an obstruction from one setting to another.</span></div>
   <div class="lemmas">
     <article class="lemma" data-p="ai" data-v="tr"><h4>Boundary-transfer principle</h4><p>Let \(\tilde{\mathbb E}\) be a degree-\(2k\) sphere pseudoexpectation and \(\mathcal L[p]=\tilde{\mathbb E}[p(Du)]\). If \(P-\gamma+M\) is a sum of squares with \(\mathcal L[M]=0\), then \(\gamma\le\mathcal L[P]\). So if \(\mathcal L[P]<\min_{\|s\|=D}P\), no exact certificate of this shape exists.</p><p class="why">Covers \(M=\rho(\|s\|^{2r}-D^{2r})\) and \(M=\sigma(s)(D^2-\|s\|^2)\): trust-region and ball-module certificates alike.</p><span class="b ai">AI-assisted</span> <span class="b op">Written proof</span></article>
     <article class="lemma" data-p="ai" data-v="tr"><h4>Radius-free transfer for homogeneous objectives</h4><p>If \(P_d\) is homogeneous of degree \(d\) and \(\tilde{\mathbb E}[P_d(u)]<\min_{\|u\|=1}P_d\), then for every radius \(D>0\) no degree-\(2k\) boundary-vanishing certificate proves the shell value \(D^d\tau\). The gap scales like \(D^d\).</p><p class="why">Shrinking the radius never removes the inexactness of a fixed-degree relaxation.</p><span class="b ai">AI-assisted</span> <span class="b op">Written proof</span></article>
@@ -462,7 +462,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <article class="lemma" data-p="ai" data-v="tr"><h4>Two regimes, one picture</h4><p>\(g\neq0\): enough regularisation enters the strict-Gram region and the model is SoS-exact. \(g=H=0\): homogeneous scaling preserves the angular hard problem, and the transfers above decide exactness.</p><p class="why">The negative transfers are conditional theorems: they need a real pseudo-gap of the right degree, not just NP-hardness.</p><span class="b ai">AI-assisted</span> <span class="b st">Summary</span></article>
   </div>
 
-  <div class="grp"><h3>Open targets and candidates</h3><span>Stated so that anyone can attack them. None of these is claimed as a result.</span></div>
+  <div class="grp"><h3>Open targets and candidates</h3><span>Not claimed as results.</span></div>
   <div class="entries">
     <article class="entry open" data-p="open" data-v="open"><div><div class="cls">SoS-convex Bregman remainders</div><h4>A criterion for a strict Gram matrix</h4><p>Candidate: the Bregman remainder of an SoS-convex \(f\) has a strictly positive definite Gram matrix on the full non-constant basis if and only if the top-degree part has a homogeneous strict Gram matrix and \(\nabla^2f(s)\succ0\). Corollaries would follow for sums of even powers of linear forms (\(2n-1\) Vandermonde directions suffice in every degree) and for sums of powers of degenerate quadratic forms.</p></div><div class="meta"><span class="b op">Candidate · proof route only</span></div></article>
     <article class="entry open" data-p="open" data-v="open"><div><div class="cls">Convex forms</div><h4>Are even-symmetric convex octics, and permutation-symmetric convex sextics, sums of squares?</h4><p>In any number of variables. And: what is the smallest number of variables of a convex quartic that is not a sum of squares? Now known to lie between 5 and 135.</p></div><div class="meta"><span class="b op">Open</span></div></article>
@@ -473,7 +473,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 <section class="band" id="algorithm"><div class="wrap">
   <h2>From a theorem to an algorithm</h2>
-  <p class="lede">Knowing that a certificate exists is not the end. There may be several valid semidefinite formulations, and some are far cheaper than others. Mathematics builds the family of admissible cones; learning picks the right one; the solver decides what is true.</p>
+  <p class="lede">Several semidefinite formulations may be valid, and some are far cheaper. Mathematics builds the admissible cones, learning picks one, and the solver decides.</p>
   <div class="algo">
     <div class="stat"><b>84%</b><span>smallest tight cone chosen correctly by the prototype (majority baseline 43%)</span></div>
     <div class="stat"><b>10.7×</b><span>fewer Gram variables with the mathematically designed reduced cones, on our current benchmark</span></div>
@@ -484,7 +484,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <div class="pr"><h3>Useful, not just many</h3><p>Not hundreds of proofs that nobody reads. Each result should help solve the next problem.</p></div>
     <div class="pr"><h3>Honest when it cannot</h3><p>If no guarantee applies, the Atlas says so, and says why, rather than give an unsupported answer.</p></div>
   </div>
-  <p class="note">We would like scientific problems: physicists, biologists, engineers with an optimisation problem inside their model. Write to <b>wenqi.zhu@maths.ox.ac.uk</b>.</p>
+  <p class="note">Have an optimisation problem inside a scientific model? Write to <b>wenqi.zhu@maths.ox.ac.uk</b>.</p>
 </div></section>
 
 <footer class="band"><div class="wrap">
