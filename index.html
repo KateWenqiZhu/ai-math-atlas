@@ -32,6 +32,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px m
 .brand span{color:var(--gold)}
 nav a.l{color:var(--mute);text-decoration:none;font-size:14px;padding:8px 2px}
 nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
+nav a.ask{color:var(--gold);font-weight:600}
 .hero{background:radial-gradient(1200px 500px at 70% 0%,#0b3a74 0%,transparent 60%),var(--bg2);border-bottom:1px solid var(--line)}
 .hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
 .hero h1{font-size:clamp(36px,5vw,58px);font-weight:700;margin:6px 0 14px}
@@ -121,12 +122,14 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 @media(max-width:900px){.hero .grid,.ask .wrap{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.princ{grid-template-columns:1fr}.prow{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.steps{grid-template-columns:1fr}.cards.big{grid-template-columns:1fr}.tl{font-size:10px}nav a.l{font-size:13px}.papers li{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:14px;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}.brand{flex:none;font-size:16px}nav a.l{flex:none;white-space:nowrap}}
 </style>
 </head>
 <body>
 <nav aria-label="Sections"><div class="wrap">
   <a class="brand" href="#top">AI for Mathematics <span>Atlas</span></a>
-  <a class="l" href="#results">Results</a><a class="l" href="/sos-atlas/">SoS Atlas</a><a class="l" href="#pursuing">Pursuing</a><a class="l" href="#workflow">Workflow</a><a class="l" href="#papers">Papers</a><a class="l" href="#about">About</a><a class="l" href="#ask">Ask us</a>
+  <a class="l ask" href="/ask/">Ask a question</a><a class="l" href="#results">Results</a><a class="l" href="/sos-atlas/">SoS Atlas</a><a class="l" href="#pursuing">Pursuing</a><a class="l" href="#workflow">Workflow</a><a class="l" href="#papers">Papers</a><a class="l" href="#about">About</a>
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap">
@@ -135,8 +138,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
       <div class="eyebrow">Traceable multi-agent mathematics · Oxford</div>
       <h1>One lead, many lanes, every step on the record</h1>
       <p class="lede">A human expert chooses the question. A lead agent splits it into lanes run on different models. Every claim is checked by a different model, by Lean where possible, and kept with its evidence. Results are ranked by importance, each with its status.</p>
-      <div class="cta"><a class="btn p" href="#results">See the results</a><a class="btn" href="#ask">Send us your hardest question</a></div>
-      <p class="hard">We welcome the hardest questions you have: a conjecture you care about, a bound you think is not tight, a proof you want checked. Write to <b>wenqi.zhu@maths.ox.ac.uk</b>.</p>
+      <div class="cta"><a class="btn p" href="#results">See the results</a><a class="btn" href="/ask/">Send us your hardest question</a></div>
+      <p class="hard">We welcome the hardest questions you have: a conjecture you care about, a bound you think is not tight, a proof you want checked. A researcher on our team reads every question and replies by email.</p>
     </div>
     <div class="fig" role="img" aria-label="Animated diagram: a human expert sets a question; a lead agent dispatches research lanes to four model families; findings flow into a shared evidence log, are reviewed by a different model, and enter the record. One lane is closed after a failed check.">
       <svg id="flow" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet"></svg>
@@ -167,14 +170,14 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <section class="ask band" id="ask"><div class="wrap">
   <div>
     <h2>We welcome your hardest questions</h2>
-    <p class="lede">So far we have worked mostly on numerical linear algebra, polynomial optimisation and complexity theory. We would like questions from other fields too. You will get a traceable answer, including the routes that failed.</p>
+    <p class="lede">So far we have worked mostly on numerical linear algebra, polynomial optimisation and complexity theory. We would like questions from other fields too. A researcher reads every question and replies by email, usually within a day. Questions are accepted under a real name, and the person who asks is credited on anything that comes of it.</p>
   </div>
-  <div class="box">
-    <div class="who">Write to</div>
-    <div class="mail" id="mail">wenqi.zhu@maths.ox.ac.uk</div>
-    <button class="btn copy" id="cp" type="button">Copy address</button>
-    <div class="who" id="cpmsg" aria-live="polite"></div>
-  </div>
+  <form class="box" action="/ask/" method="get">
+    <label class="who" for="hq">Your question</label>
+    <textarea id="hq" name="q" rows="4" maxlength="6000" placeholder="A conjecture you care about, a bound you think is not tight, a proof you want checked" style="width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,sans-serif;padding:10px 12px;resize:vertical"></textarea>
+    <button class="btn p copy" type="submit">Continue</button>
+    <div class="who" style="margin-top:8px">Or write to wenqi.zhu@maths.ox.ac.uk</div>
+  </form>
 </div></section>
 
 <section class="band" id="pursuing"><div class="wrap">
@@ -290,7 +293,7 @@ const PP=[
 ];
 document.getElementById("pap").innerHTML=PP.map(([t,m,k,u])=>`<li><div><div class="t">${sup(t)}</div><div class="m">${esc(m)}</div></div>${u?`<a class="btn" href="${u}">${esc(k)}</a>`:`<span class="b ms">Coming</span>`}</li>`).join("");
 
-document.getElementById("cp").addEventListener("click",async()=>{const m=document.getElementById("cpmsg");try{await navigator.clipboard.writeText("wenqi.zhu@maths.ox.ac.uk");m.textContent="Copied."}catch(e){m.textContent="Copy is blocked here; please select the address."}});
+
 
 const svg=document.getElementById("flow");
 const lanes=[["A","Claude"],["B","Codex"],["C","DeepSeek"],["D","Qwen"],["E","Claude"],["F","Codex"]];
