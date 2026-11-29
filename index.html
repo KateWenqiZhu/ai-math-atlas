@@ -227,6 +227,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 {
 const R=[
  {t:"Major results",c:"headline",items:[
+  {src:"Analytic number theory · Goldbach",lk:[["Preprint", "https://katewenqizhu.github.io/papers/goldbach-1plus-a/"], ["PDF", "https://katewenqizhu.github.io/papers/goldbach-1plus-a/main.pdf"], ["Zenodo", "https://doi.org/10.5281/zenodo.24653682"], ["Certificate and code", "https://katewenqizhu.github.io/papers/goldbach-1plus-a/release.zip"]],h:"Every Large Even Number Is p + rq with r ≤ q^{0.73307}",p:"Every sufficiently large even N is p + rq with p, q prime and r = 1 or prime, r ≤ q^{0.73307428661835795213}. Chen's theorem (1973) puts no restriction on r; the best previously proved exponent was 1.9 (Li and Liu, 2026). The proof completes two missing steps in Chan's sieve framework and adds a new Hecke moment estimate; the final inequality is an exact rational certificate.",from:"Proved: 1.9",to:"1.73307",l:["rev","ms","human"],lt:{ms:"Preprint · Zenodo"},who:"W. Zhu"},
   {src:"Circuit complexity",h:"List Distinctness Requires Superlinear Circuits, Assuming the Network-Volume Theorem",p:"Deciding whether a list of words is pairwise distinct needs ω(n) gates in fan-in-two Boolean circuits, at every input length. The derivation is checked in Lean; it assumes OpenAI's network-volume theorem (November 2026), which humans have not yet reviewed.",from:"Best known: 3.1n",to:"superlinear, conditionally",l:["cond","lean","human"],lt:{lean:"Lean-checked derivation"}},
   {src:"Real algebraic geometry · sums of squares",h:"Every Sum of Squares of Ternary Forms of Degree 2d Is a Sum of d+1 Squares",p:"The Blekherman–Dunbar–Sinn conjecture, with one proof for every d ≥ 2; d+1 is sharp.",from:"Known: d+2",to:"d+1, sharp",l:["ms","ur"],who:"W. Zhu and P. Nie"},
   {src:"Algebraic geometry · tensors",lk:[["Paper", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr25-paper.pdf"], ["Sketch of proof", "https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr25-sketch.pdf"], ["Code", "https://github.com/erenup/segre-secant-cohen-macaulay"]],h:"Secant Varieties of Segre Products Need Not Be Cohen–Macaulay",p:"An explicit counterexample and an infinite family.",from:"Conjectured 2016",to:"disproved",l:["ms","lean"],lt:{lean:"Lean (part)"},who:"W. Zhu and P. Nie"}
@@ -267,6 +268,7 @@ draw();
 
 const ST=["Question","Statement","Proof","AI review","Machine check","Human read","Paper"];
 const P=[
+ {h:"Goldbach (1+a): below 1.733",s:"New lower-sieve estimates for marked primes; proofs written, under cross-model review.",d:3,n:[3],x:"Cross-model review, then a second version"},
  {h:"Superlinear circuit lower bounds for list distinctness",s:"Conditional statement checked in Lean at every input length.",d:3,n:[3,4],x:"Review by a second model"},
  {h:"Limits of alternation-trading proofs: the paper",s:"Proof reviewed by a second model.",d:4,n:[4,6],x:"Write the paper; invite expert readers"},
  {h:"Sum-of-squares size–degree tightness: the paper",s:"36-page draft with machine-checked lower bounds.",d:5,n:[5,6],x:"Our own reading and references"},
