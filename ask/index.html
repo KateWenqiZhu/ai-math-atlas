@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ask your hardest question · AI for Mathematics Atlas</title>
-<meta name="description" content="Send the AI for Mathematics Atlas team your hardest mathematical question. A researcher reads every question and replies by email.">
+<title>Questions · AI for Mathematics Atlas</title>
+<meta name="description" content="Send the AI for Mathematics Atlas team your hardest mathematical question. A researcher reads every question and replies by email. Follow the questions mathematicians have asked and where each one stands.">
 <link rel="canonical" href="https://aimathatlas.org/ask/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a research team answering a colleague — warm, exact, no hype.
    IDEA: the page opens on one question box, like a chat; everything else explains what happens to the question.
@@ -121,12 +121,80 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 @media(max-width:600px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:14px;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}.brand{flex:none;font-size:16px}nav a.l{flex:none;white-space:nowrap}}
+
+/* Oxford register: serif display, quiet rules */
+h1,h2{font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.005em}
+h2{font-size:clamp(30px,3.6vw,44px)}
+.eyebrow{letter-spacing:.08em;text-transform:uppercase;font-size:12.5px}
+
+/* question of the week */
+.qwk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px;border:1px solid var(--gold);border-radius:18px;padding:24px;background:linear-gradient(180deg,rgba(217,169,58,.12),rgba(217,169,58,.03));margin-top:22px}
+.qwk .tag{display:inline-block;font-size:12px;font-weight:700;color:#001a3a;background:var(--gold);border-radius:6px;padding:2px 8px;letter-spacing:.04em;text-transform:uppercase}
+.qwk h3{font-family:"EB Garamond",Georgia,serif;font-size:clamp(22px,2.4vw,28px);font-weight:600;margin:12px 0 8px;line-height:1.2}
+.qwk p{margin:0 0 8px;color:#e9dcc0;font-size:15px}
+.qwk .side{border-left:1px solid rgba(217,169,58,.45);padding-left:22px;font-size:14.5px;color:#e9dcc0}
+.qwk .side b{color:var(--ink)}
+
+/* threads */
+.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.tbar .f{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:500 14px Inter;cursor:pointer}
+.tbar .f[aria-pressed="true"]{border-color:var(--gold);color:var(--ink);background:rgba(217,169,58,.1)}
+.tbar .sum{margin-left:auto;color:var(--mute);font-size:13.5px}
+.threads{display:grid;gap:14px;margin-top:16px}
+.th{border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.th>summary{list-style:none;cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}
+.th>summary::-webkit-details-marker{display:none}
+.th>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:16px}
+.th .fld{color:var(--sky);font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.th .q{font-family:"EB Garamond",Georgia,serif;font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.25;margin:4px 0 6px;grid-column:1}
+.th .by{color:var(--mute);font-size:14px;grid-column:1}
+.th .by b{color:var(--ink);font-weight:600}
+.th .rt{grid-column:2;grid-row:1/span 3;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.th .more{color:var(--mute);font-size:13px}
+.th[open] .more{color:var(--gold)}
+.th .more::after{content:" ▾"}.th[open] .more::after{content:" ▴"}
+.st{font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid;white-space:nowrap}
+.st.active{color:var(--sky);border-color:var(--sky);background:rgba(90,169,255,.08)}
+.st.partly{color:var(--gold);border-color:var(--gold);background:rgba(217,169,58,.08)}
+.st.closed{color:var(--teal);border-color:var(--teal);background:rgba(95,209,193,.08)}
+.tb{padding:0 20px 20px;border-top:1px solid var(--line)}
+.stand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.stand div{border-radius:12px;padding:14px 16px;background:rgba(0,26,58,.55);border:1px solid var(--line)}
+.stand h4{margin:0 0 6px;font:600 13px Inter;color:var(--gold);letter-spacing:.04em;text-transform:uppercase}
+.stand p{margin:0;font-size:15px}
+.posts{list-style:none;margin:18px 0 0;padding:0 0 0 18px;border-left:2px solid var(--line);display:grid;gap:14px}
+.posts li{position:relative}
+.posts li::before{content:"";position:absolute;left:-25px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--panel);border:2px solid var(--sky)}
+.posts li.k::before{background:var(--gold);border-color:var(--gold)}
+.posts .d{font-size:12.5px;color:var(--mute);font-weight:600}
+.posts .d span{color:var(--sky);margin-left:6px}
+.posts p{margin:2px 0 0;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.acts .btn{min-height:38px;font-size:14px;padding:0 14px}
+.acts small{color:var(--mute);font-size:13px}
+.ev{font-size:12px;color:var(--mute);border:1px dashed var(--line);border-radius:6px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+
+/* how we answer */
+.cad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.cad .c{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--panel)}
+.cad .when{font:600 12.5px Inter;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.cad h3{margin:8px 0 8px;font-size:19px}
+.cad ul{margin:0;padding-left:18px;color:var(--mute);font-size:14.5px;display:grid;gap:6px}
+.cad li b{color:var(--ink);font-weight:600}
+.sts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.sts div{border-radius:14px;padding:14px 18px;border:1px solid var(--line)}
+.sts p{margin:8px 0 0;color:var(--mute);font-size:14.5px}
+.tools{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;padding:18px 22px;background:var(--panel);margin-top:14px}
+.tools p{margin:0;color:var(--mute);max-width:72ch;font-size:15px}
+.tools b{color:var(--ink)}
+@media(max-width:900px){.qwk,.cad,.sts,.stand{grid-template-columns:1fr}.qwk .side{border-left:0;border-top:1px solid rgba(217,169,58,.45);padding:14px 0 0}}
+@media(max-width:600px){.th>summary{grid-template-columns:1fr}.th .rt{grid-column:1;grid-row:auto;flex-direction:row;align-items:center;justify-content:space-between}.tbar .sum{margin-left:0;width:100%}}
 </style>
 </head>
 <body>
 <nav aria-label="Sections"><div class="wrap">
   <a class="brand" href="/">AI for Mathematics <span>Atlas</span></a>
-  <a class="l on" href="/ask/" aria-current="page">Ask</a><a class="l" href="/#results">Results</a><a class="l" href="/sos-atlas/">SoS Atlas</a><a class="l" href="#board">Question board</a><a class="l" href="#how">How it works</a><a class="l" href="/#about">About</a>
+  <a class="l on" href="/ask/" aria-current="page">Questions</a><a class="l" href="/#results">Results</a><a class="l" href="/sos-atlas/">SoS Atlas</a><a class="l" href="/news/">Seminars and news</a><a class="l" href="#threads">Threads</a><a class="l" href="#how">How we answer</a><a class="l" href="/#about">About</a>
 </div></nav>
 
 <header class="front band" id="top"><div class="wrap">
@@ -156,41 +224,66 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;
     <button class="chip" type="button" data-t="Please check this proof: ">Check my proof</button>
     <button class="chip" type="button" data-t="Is there a counterexample to ">Find a counterexample</button>
   </div>
-  <div class="trust"><span><b>Real names only</b> · every question is credited</span><span><b>A person replies</b> · usually within a day</span><span><b>No instant answers</b> · every reply is reviewed</span></div>
+  <div class="trust"><span><b>Real names only</b> · every question is credited</span><span><b>A person replies</b> · usually within a day</span><span><b>Up to ten ideas</b> · every one checked</span></div>
 </div></header>
 
+<section class="board band" id="threads"><div class="wrap">
+  <div class="eyebrow">Questions in progress</div>
+  <h2>Asked by mathematicians, worked on in the open</h2>
+  <p class="lede">Every question keeps its thread: who asked it, where it was first raised, what we have found and what is still open. Statuses are updated by a person each week.</p>
+
+  <div class="qwk" id="qow"></div>
+
+  <div class="tbar" role="group" aria-label="Filter by status">
+    <button class="f" type="button" data-s="all" aria-pressed="true">All</button>
+    <button class="f" type="button" data-s="active" aria-pressed="false">Active</button>
+    <button class="f" type="button" data-s="partly" aria-pressed="false">Partly closed</button>
+    <button class="f" type="button" data-s="closed" aria-pressed="false">Closed</button>
+    <span class="sum" id="sum"></span>
+  </div>
+  <div class="threads" id="list"></div>
+</div></section>
+
 <section class="band" id="how"><div class="wrap">
-  <h2>What happens to your question</h2>
-  <p class="lede">We do not answer on the spot. A question that deserves an answer gets the same treatment as our own research, and a person signs off on what we send you.</p>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Received</h3><p>You get an acknowledgement straight away: the question is with the team.</p><div class="t">Instant</div></div>
-    <div class="step"><div class="n">2</div><h3>Workflow and human review</h3><p>The question runs through our cross-model workflow. A human reviewer in the AI team reads the question and the first findings.</p><div class="t">Same day</div></div>
-    <div class="step"><div class="n">3</div><h3>A researcher picks it up</h3><p>A researcher from our pool takes the question and writes to you by email: what we found, what failed, and what we propose next.</p><div class="t">About one day</div></div>
-    <div class="step"><div class="n">4</div><h3>Its own repository</h3><p>A question we pursue gets its own GitHub problem repository. It records everyone who contributed, starting with you.</p><div class="t">If we pursue it</div></div>
+  <div class="eyebrow">How we answer</div>
+  <h2>A person replies, with ideas you can check</h2>
+  <p class="lede">We do not answer on the spot. A question that deserves an answer gets the same treatment as our own research, and a person signs off on everything we send.</p>
+  <div class="cad">
+    <div class="c"><div class="when">Within a day</div><h3>A reply with up to ten ideas</h3><ul>
+      <li>A named researcher writes to you by email.</li>
+      <li>Up to <b>ten starting ideas</b>, each saying what is known, what we would try and how it would be checked.</li>
+      <li>Ideas come from several models; a different model checks each one, and a person reads all of them before they are sent.</li>
+    </ul></div>
+    <div class="c"><div class="when">Every day</div><h3>Triage by a person</h3><ul>
+      <li>New questions are read and sorted by a person on the team.</li>
+      <li><b>Same question, combined:</b> when several people ask it, we merge them into one thread and credit everyone who asked.</li>
+      <li>Literature that already answers the question is sent straight back, with the reference.</li>
+    </ul></div>
+    <div class="c"><div class="when">Every week</div><h3>Review and introductions</h3><ul>
+      <li>The team chooses the <b>question of the week</b>.</li>
+      <li>Statuses are reviewed and every thread gets its update.</li>
+      <li><b>Introductions:</b> people who ask or follow the same question are put in touch, when both agree.</li>
+    </ul></div>
+  </div>
+  <div class="sts">
+    <div><span class="st active">Active</span><p>We are working on it. The thread says which routes are open and which have failed.</p></div>
+    <div><span class="st partly">Partly closed</span><p>Part of the question is answered. The thread says exactly which part, and what remains open.</p></div>
+    <div><span class="st closed">Closed</span><p>Answered by a written proof or an explicit counterexample, and the person who asked has seen it.</p></div>
   </div>
   <div class="rules">
     <div class="rule"><h3>Real names only</h3><p>We accept questions only under a real name and institution, so every result can be traced back to the person who asked. Anonymous questions are not accepted.</p></div>
-    <div class="rule"><h3>Everyone is credited</h3><p>If a question leads to a paper, the person who asked it and every contributor are named on it.</p></div>
-    <div class="rule"><h3>Same question, combined</h3><p>When several people ask the same question, we combine them into one entry and credit all of them together.</p></div>
+    <div class="rule"><h3>Everyone is credited</h3><p>If a question leads to a paper, the person who asked it and every contributor are named on it. A question we pursue gets its own repository recording every contribution.</p></div>
+    <div class="rule"><h3>Honest statuses</h3><p>Nothing is marked closed until there is a written proof or a counterexample. Partial answers say what they do not cover.</p></div>
   </div>
-</div></section>
-
-<section class="board band" id="board"><div class="wrap">
-  <h2>Question board</h2>
-  <p class="lede">Questions are ranked by interest — how many mathematicians asked or followed them — never by difficulty. Each week a person on the team chooses one question of the week.</p>
-  <div class="bgrid">
-    <div class="qow" id="qow"></div>
-    <div class="list">
-      <div class="lh"><h3>Most followed</h3><span>Ranked by interest</span></div>
-      <div id="rows"></div>
-    </div>
+  <div class="tools">
+    <p><b>Working with AI on your own questions?</b> Open Math OS is a platform for AI-assisted mathematics in teams: open-weight models, formalisation, skills and subagents. Oxford mathematicians can apply for team accounts.</p>
+    <a class="btn" href="https://www.openmathmodel.org/" rel="noopener">Open Math OS</a>
   </div>
-  <div class="legend">Status: <span class="pill">Received</span><span class="pill s1">In review</span><span class="pill s2">Picked up</span><span class="pill s3">Repository open</span><span class="pill s3">Solved</span></div>
 </div></section>
 
 <footer class="band"><div class="wrap">
   <div>AI for Mathematics Atlas · Mathematical Institute, University of Oxford</div>
-  <div>Questions can also be sent to <a href="mailto:wenqi.zhu@maths.ox.ac.uk">wenqi.zhu@maths.ox.ac.uk</a>.</div>
+  <div>Statuses as of 30 November 2026. Questions can also be sent to <a href="mailto:wenqi.zhu@maths.ox.ac.uk">wenqi.zhu@maths.ox.ac.uk</a>.</div>
 </div></footer>
 
 <script>
@@ -200,9 +293,6 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;
 const ENDPOINT = "";
 const TEAM = "wenqi.zhu@maths.ox.ac.uk";
 
-/* The board. Fill from real questions only. combined: number of people who asked the same question; follows: people following it.
-   status: received | review | picked | repo | solved. Set week:true on the human-chosen question of the week. */
-const QUESTIONS = [];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -279,20 +369,143 @@ async function send(ev, me, ask) {
   done.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-/* board */
-const ST = { received: ["", "Received"], review: ["s1", "In review"], picked: ["s2", "Picked up"], repo: ["s3", "Repository open"], solved: ["s3", "Solved"] };
-const askers = x => x.combined > 1 ? `${esc(x.by)} and ${x.combined - 1} other${x.combined > 2 ? "s" : ""}` : esc(x.by);
-const week = QUESTIONS.find(x => x.week);
-$("#qow").innerHTML = week
-  ? `<span class="tag">Question of the week</span><h3>${esc(week.title)}</h3><p>Asked by ${askers(week)}. ${esc(week.why || "")}</p>`
-  : `<span class="tag">Question of the week</span><h3>Chosen by people, every week</h3><p>Each Monday someone on the team reads the new questions and picks one to feature here, with a note on why it matters. The first pick goes up once the first questions are in.</p>`;
-const rows = $("#rows");
-const ranked = [...QUESTIONS].sort((a, b) => (b.combined + b.follows) - (a.combined + a.follows));
-rows.innerHTML = ranked.length
-  ? ranked.map((x, i) => `<div class="row"><div class="rank">${i + 1}</div><div><div class="q">${esc(x.title)}</div><div class="m">${esc(x.area || "")}${x.area ? " · " : ""}asked by ${askers(x)} · <span class="pill ${ST[x.status][0]}">${ST[x.status][1]}</span></div></div><div class="int">${x.combined + x.follows}<small>interested</small></div></div>`).join("")
-  : `<div class="empty">The board opens with the first questions. Every entry shows who asked it, how many people asked or follow it, and where it stands.</div>
-     <div class="row example" aria-label="Example of how an entry looks"><div class="rank">1</div><div><div class="q">Your question, in one line</div><div class="m">Your field · asked by you and 2 others · <span class="pill s2">Picked up</span></div></div><div class="int">—<small>interested</small></div></div>`;
+/* threads. Real questions only. status: active | partly | closed.
+   posts: [date, who, text, key?]. Update statuses by hand each week. */
+const SITE = "https://katewenqizhu.github.io/assets/pdf";
+const THREADS = [
+ {id:"tensor-gap",week:true,status:"active",field:"Tensors · asymptotic rank",
+  q:"Is there an explicit δ > 0 such that every tensor with asymptotic rank above three has asymptotic rank at least 3 + δ?",
+  by:"Raised with <b>Qiyuan Chen</b>",
+  from:"Question 2 of our note Four questions on asymptotic tensor rank and matrix multiplication (November 2026).",
+  known:"The question reduces to 3 × 3 × 3 tensors, and the first value above three is at most 4. If the matrix multiplication exponent ω is above 2, the small Coppersmith–Winograd tensor gives a value below 3.931.",
+  open:"No explicit δ is known. We are looking for a threshold and a finite power that certify the whole sublevel.",
+  why:"It is the first gap in the asymptotic spectrum above three, and it sits next to the exponent of matrix multiplication.",
+  posts:[["17 Nov 2026","Atlas team","Four questions written up with Qiyuan Chen; this one opened as a thread.",1],
+         ["Nov 2026","Atlas team","Reduction to the 3 × 3 × 3 format written out; a numerical length-14 decomposition is the proposed starting point for an upper-bound experiment."]]},
+
+ {id:"iv01",status:"closed",field:"Matrix analysis · interval matrices",
+  q:"Do two vertex matrices certify a whole interval of nonsingular sign-regular matrices?",
+  by:"Asked by <b>Jürgen Garloff</b>, <b>Mohammad Adm</b> and <b>Jihad Titi</b>",
+  from:"Garloff's question on totally nonnegative interval matrices goes back to 1982; the general conjecture was stated by Garloff, Adm and Titi in 2016.",
+  known:"Yes, in every dimension and for every signature: two vertex matrices decide the whole interval.",
+  open:"With the conjecturers, we are now deriving sharper criteria for nonsingular sign-regular matrices.",
+  posts:[["1982","Origin","Garloff raises the interval question for totally nonnegative matrices."],
+         ["2016","Origin","Garloff, Adm and Titi state the general conjecture for sign-regular matrices."],
+         ["Oct 2026","Atlas team","A proof in full generality is sent to Professor Garloff.",1],
+         ["Nov 2026","Atlas team","Jürgen Garloff and Mohammad Adm join the work; together we start on sharper criteria."],
+         ["30 Nov 2026","Atlas team","Joint manuscript: title agreed, final revisions under way."]],
+  links:[["Paper",SITE+"/interval-matrices/2026-11/iv01-paper.pdf"]],
+  authors:"W. Zhu, J. Garloff, M. Adm, K. Zou and P. Nie"},
+
+ {id:"ke02",status:"partly",field:"Numerical linear algebra · eigenvalues",
+  q:"Can a deterministic diagonal perturbation separate the eigenvalues of every Hermitian tridiagonal matrix?",
+  by:"Asked by <b>Aleksandros Sobczyk</b>; posed at the Simons Institute",
+  from:"Raised by Sobczyk in his deterministic analysis of Hermitian eigenproblems, and posed as Problem 3.2, Deterministic Minami perturbation, at the Simons Institute workshop Linear Systems and Eigenvalue Problems (Berkeley, October 2025).",
+  known:"Yes for tridiagonal matrices: D = t · diag(1, …, n), with t found in O(log n) steps, gives gap(T + D) > cδ²n⁻¹² while ‖D‖ ≤ δ.",
+  open:"The general question, deterministic pseudospectral shattering for arbitrary matrices.",
+  posts:[["Oct 2025","Origin","Posed as Problem 3.2 at the Simons Institute workshop."],
+         ["Nov 2026","Atlas team","Deterministic algorithm for the tridiagonal case; on arXiv, under review.",1],
+         ["Nov 2026","Atlas team","Aleksandros Sobczyk reads the paper; a discussion on the general case is planned for early December."]],
+  links:[["arXiv:2611.21055","https://arxiv.org/abs/2611.21055"]],
+  authors:"W. Zhu and P. Nie"},
+
+ {id:"tr23",status:"partly",field:"Tensors · asymptotic rank",
+  q:"Are the sublevels of asymptotic tensor rank irreducible?",
+  by:"Asked by <b>Christandl, Hoeberechts, Nieuwboer, Vrana and Zuiddam</b>; brought to us by <b>Qiyuan Chen</b>",
+  from:"Asked at the end of Asymptotic tensor rank is characterized by polynomials (STOC 2025), after proving that the sublevels are Zariski closed.",
+  known:"No in order four: an explicit counterexample.",
+  open:"Order three. A reducible three-mode sublevel would refute the asymptotic rank conjecture.",
+  posts:[["2025","Origin","Christandl, Hoeberechts, Nieuwboer, Vrana and Zuiddam ask whether the sublevels are irreducible."],
+         ["Autumn 2026","Atlas team","The question comes to us through discussions with Qiyuan Chen."],
+         ["Nov 2026","Atlas team","Explicit order-four counterexample; manuscript with Qiyuan Chen.",1],
+         ["Now","Atlas team","Order three remains open and active."]],
+  links:[["Paper",SITE+"/tensor-rank/2026-11/tr23-paper.pdf"]],
+  authors:"W. Zhu, Q. Chen and P. Nie"},
+
+ {id:"bds",status:"closed",field:"Real algebraic geometry · sums of squares",
+  q:"Is every sum of squares of ternary forms of degree 2d a sum of d + 1 squares?",
+  by:"The <b>Blekherman–Dunbar–Sinn</b> conjecture; Lean formalisation with <b>Jingjing Wei</b>",
+  from:"Blekherman, Dunbar and Sinn conjectured that the Pythagoras number of ternary forms of degree 2d is d + 1.",
+  known:"Yes, for every d ≥ 2, and d + 1 is sharp. The whole proof is formalised in Lean 4, with an independent kernel check.",
+  open:"Nothing in the statement. Next: journal submission.",
+  posts:[["Nov 2026","Atlas team","One proof for every degree."],
+         ["23 Nov 2026","Atlas team","Jingjing Wei's team takes on the Lean 4 formalisation."],
+         ["28 Nov 2026","Atlas team","Formalisation complete and checked independently; every degree settled.",1]],
+  authors:"W. Zhu, S. Cui, J. Wei, K. Zou and P. Nie"},
+
+ {id:"tensor-values",status:"partly",field:"Tensors · quantum functionals",
+  q:"Which values do the quantum functionals take on 3 × 3 × 3 tensors?",
+  by:"Raised with <b>Qiyuan Chen</b>",
+  from:"Question 3 of Four questions on asymptotic tensor rank and matrix multiplication (November 2026).",
+  known:"At symmetric weights, the largest value on unstable tensors is exactly 2.980600720…, the value (A(t)B(t)²)^{1/3}/t at the positive root of 4t⁵ + 2t⁴ + 2t³ + t² − 3t − 3. The gap below three is about 0.0194.",
+  open:"The full list of values, and the gap at general weights.",
+  ev:"written proof, not yet reviewed",
+  posts:[["17 Nov 2026","Atlas team","Exact largest unstable value at symmetric weights, with its Gibbs certificate.",1]]},
+
+ {id:"tensor-finite",status:"active",field:"Tensors · asymptotic rank",
+  q:"Does asymptotic tensor rank take only finitely many values on 3 × 3 × 3 tensors?",
+  by:"Raised with <b>Qiyuan Chen</b>",
+  from:"Question 1 of Four questions on asymptotic tensor rank and matrix multiplication (November 2026).",
+  known:"The values are well ordered and each sublevel is closed. Finiteness is equivalent to a uniform bound on the number of irreducible components. On tight tensors the question reduces to two explicit curves.",
+  open:"A uniform bound on the exceptional parameters along the two curves.",
+  posts:[["17 Nov 2026","Atlas team","Reduction to two curves written out; the exceptional parameters are algebraic.",1]]},
+
+ {id:"omega",status:"active",field:"Complexity · matrix multiplication",
+  q:"Which degenerations of multiplication tensors could bring the exponent ω below 9/4?",
+  by:"Raised with <b>Qiyuan Chen</b>",
+  from:"Question 4 of Four questions on asymptotic tensor rank and matrix multiplication (November 2026).",
+  known:"An obstruction: with a shared three-dimensional leg, every degeneration between these partial direct sums respects the Amanov–van den Berg–Zuiddam formal value.",
+  open:"A four-dimensional shared leg, and the lower bound R(M₃) ≥ 18.",
+  posts:[["17 Nov 2026","Atlas team","Obstruction for a three-dimensional shared leg; four dimensions is the next case.",1]]}
+];
+
+const STL = {active:"Active", partly:"Partly closed", closed:"Closed"};
+const sup2 = s => s.replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>");
+const mail = (kind, t) => {
+  const subj = (kind === "f" ? "Follow: " : "Introduce me: ") + t.q.slice(0, 80);
+  const body = kind === "f"
+    ? "Please add me to the followers of this question.\n\nName:\nInstitution:\n"
+    : "I work on this question too and would like to be introduced to the people who asked or follow it.\n\nName:\nInstitution:\nWhat I work on:\n";
+  return `mailto:${TEAM}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+};
+const card = t => `
+<details class="th" id="${t.id}" data-s="${t.status}">
+  <summary>
+    <div class="fld">${t.field}</div>
+    <div class="q">${t.q}</div>
+    <div class="by">${t.by}</div>
+    <div class="rt"><span class="st ${t.status}">${STL[t.status]}</span><span class="more">Thread</span></div>
+  </summary>
+  <div class="tb">
+    <p class="note" style="margin-top:14px">${t.from}</p>
+    <div class="stand">
+      <div><h4>What we know</h4><p>${sup2(t.known)}${t.ev ? `<span class="ev">${t.ev}</span>` : ""}</p></div>
+      <div><h4>Still open</h4><p>${t.open}</p></div>
+    </div>
+    <ol class="posts">${t.posts.map(p => `<li class="${p[3] ? "k" : ""}"><div class="d">${p[0]}<span>${p[1]}</span></div><p>${p[2]}</p></li>`).join("")}</ol>
+    <div class="acts">
+      ${(t.links || []).map(l => `<a class="btn" href="${l[1]}" rel="noopener">${l[0]}</a>`).join("")}
+      <a class="btn" href="${mail("f", t)}">Follow</a>
+      <a class="btn" href="${mail("i", t)}">I work on this too</a>
+      ${t.authors ? `<small>${t.authors}</small>` : ""}
+    </div>
+  </div>
+</details>`;
+
+const wk = THREADS.find(t => t.week);
+$("#qow").innerHTML = `<div><span class="tag">Question of the week</span><h3>${wk.q}</h3><p>${wk.by}. ${wk.why}</p><a class="btn" href="#${wk.id}" style="margin-top:6px">Open the thread</a></div>
+  <div class="side"><p><b>What we know.</b> ${wk.known}</p><p><b>Still open.</b> ${wk.open}</p><p style="color:var(--mute);font-size:13px">Chosen by a person on the team each Monday.</p></div>`;
+
+const list = $("#list");
+list.innerHTML = THREADS.map(card).join("");
+const counts = THREADS.reduce((a, t) => (a[t.status]++, a), {active:0, partly:0, closed:0});
+$("#sum").textContent = `${counts.active} active · ${counts.partly} partly closed · ${counts.closed} closed`;
+document.querySelectorAll(".tbar .f").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tbar .f").forEach(x => x.setAttribute("aria-pressed", x === b));
+  list.querySelectorAll(".th").forEach(d => d.hidden = !(b.dataset.s === "all" || d.dataset.s === b.dataset.s));
+}));
+document.querySelector('a[href="#' + wk.id + '"]').addEventListener("click", () => { $("#" + wk.id).open = true; });
+const openHash = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; };
+openHash(); addEventListener("hashchange", openHash);
 }
 </script>
-</body>
-</html>

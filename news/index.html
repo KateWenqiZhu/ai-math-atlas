@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seminars and news · AI for Mathematics Atlas</title>
+<meta name="description" content="Talks, reading groups and public lectures on AI and mathematics in Oxford, with news from the questions the AI for Mathematics Atlas is working on.">
+<link rel="canonical" href="https://aimathatlas.org/news/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a department noticeboard — what is on, where, for whom. TYPE: EB Garamond display over Inter; Oxford blue and gold. */
+
+/* VOICE: a research team answering a colleague — warm, exact, no hype.
+   IDEA: the page opens on one question box, like a chat; everything else explains what happens to the question.
+   COLOUR and TYPE: as the Atlas — Oxford blue ground, sky #5aa9ff, gold #d9a93a; Inter Tight + Inter. */
+:root{color-scheme:dark;--bg:#001a3a;--bg2:#002147;--panel:#06294f;--panel2:#0a3263;--line:#1e4a80;--ink:#f3f6fb;--mute:#a9bcd6;--sky:#5aa9ff;--gold:#d9a93a;--coral:#ff7a6b;--teal:#5fd1c1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:700}
+h3{font-size:18px;font-weight:600;line-height:1.25}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{color:var(--mute);max-width:66ch;margin:10px 0 0}
+nav{position:sticky;top:0;z-index:5;background:rgba(0,26,58,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1240px}
+.brand{font-family:"Inter Tight";font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand span{color:var(--gold)}
+nav a.l{color:var(--mute);text-decoration:none;font-size:14px;padding:8px 2px}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink)}
+nav a.on{color:var(--gold);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--sky);color:var(--ink);background:transparent;cursor:pointer}
+.btn:hover{background:rgba(90,169,255,.12)}
+.btn.p{background:var(--sky);color:#001a3a}
+.btn.p:hover{background:#7dbcff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+
+h1,h2{font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.005em}
+h2{font-size:clamp(30px,3.6vw,44px)}
+.eyebrow{color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px}
+.top{background:radial-gradient(900px 420px at 20% -10%,#0b3a74 0%,transparent 65%),var(--bg2);border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(38px,5.4vw,64px);margin:10px 0 12px;max-width:18ch}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kind{color:var(--sky);font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.cal{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.cal li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.cal li.hl{background:linear-gradient(90deg,rgba(217,169,58,.10),transparent 70%);border-left:3px solid var(--gold);padding-left:14px;margin-left:-17px}
+.dt{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 0;background:var(--panel);height:max-content}
+.dt b{font:600 30px/1 "EB Garamond",Georgia,serif;color:var(--ink)}
+.dt span{font-size:13px;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+.dt i{font-style:normal;font-size:12px;color:var(--mute)}
+.cal h3{font-family:"EB Garamond",Georgia,serif;font-size:clamp(21px,2.2vw,26px);font-weight:600;margin:6px 0 8px;line-height:1.2}
+.cal p{margin:0 0 8px;color:#d6e1f0;max-width:78ch}
+.meta{color:var(--mute);font-size:14px;margin-top:4px}
+.cal .btn{margin-top:12px;min-height:38px;font-size:14px}
+.ser{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.s{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel)}
+.s h3{font-family:"EB Garamond",Georgia,serif;font-size:21px;font-weight:600;margin:6px 0 8px}
+.s p{margin:0 0 8px;color:var(--mute);font-size:14.5px}
+.s a{font-size:14px}
+.vids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:18px;margin-top:24px;align-items:start}
+.vids figure{margin:0}
+.vf{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;max-height:560px}
+.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+figcaption span{color:var(--mute);font-size:13px}
+.vnote{border:1px solid var(--gold);border-radius:14px;padding:20px;background:rgba(217,169,58,.06)}
+.vnote h3{font-family:"EB Garamond",Georgia,serif;font-size:24px;font-weight:600;margin:0 0 8px}
+.vnote p{color:#e9dcc0;margin:0 0 14px}
+.news{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.news li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:22px;padding:18px 0;border-bottom:1px solid var(--line)}
+.news time{color:var(--gold);font-weight:600;font-size:14px;padding-top:4px}
+.news h3{font-family:"EB Garamond",Georgia,serif;font-size:22px;font-weight:600;margin:0 0 6px;line-height:1.25}
+.news p{margin:0 0 6px;color:var(--mute)}
+.news a{font-size:14px}
+.tools{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;padding:18px 22px;background:var(--panel);margin-top:14px}
+.tools:first-child{margin-top:0}
+.tools p{margin:0;color:var(--mute);max-width:72ch;font-size:15px}
+.tools b{color:var(--ink)}
+footer{color:var(--mute);font-size:13.5px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;max-width:1240px}
+@media(max-width:900px){.ser{grid-template-columns:repeat(2,minmax(0,1fr))}.vids{grid-template-columns:1fr 1fr}.vnote{grid-column:1/-1}}
+@media(max-width:600px){.ser,.vids{grid-template-columns:1fr}.cal li{grid-template-columns:64px minmax(0,1fr);gap:14px}.cal li.hl{margin-left:-11px;padding-left:8px}.news li{grid-template-columns:1fr;gap:4px}.vf{max-height:none}
+nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:14px;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}.brand{flex:none;font-size:16px}nav a.l{flex:none;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:600px){}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+  <a class="brand" href="/">AI for Mathematics <span>Atlas</span></a>
+  <a class="l" href="/ask/">Questions</a><a class="l" href="/#results">Results</a><a class="l" href="/sos-atlas/">SoS Atlas</a><a class="l on" href="/news/" aria-current="page">Seminars and news</a><a class="l" href="#upcoming">Upcoming</a><a class="l" href="#series">Series</a><a class="l" href="#watch">Watch</a><a class="l" href="/#about">About</a>
+</div></nav>
+
+<header class="top band" id="top"><div class="wrap">
+  <div class="eyebrow">Seminars, lectures and news · Oxford</div>
+  <h1>Learning to do mathematics with AI, together</h1>
+  <p class="lede">Talks, reading groups and public lectures on AI and mathematics, in Oxford and beyond, with news from the questions we are working on. Everyone is welcome to come, ask and disagree.</p>
+</div></header>
+
+<section class="band" id="upcoming"><div class="wrap">
+  <h2>Upcoming</h2>
+  <p class="lede">Times are UK time. Michaelmas Term 2026 and Hilary Term 2027.</p>
+  <ol class="cal">
+    <li><div class="dt"><b>3</b><span>Dec</span><i>Thu</i></div><div>
+      <div class="kind">Working session · open to AIIMO</div>
+      <h3>AI-assisted research: how we work, with live examples</h3>
+      <p>Kate Wenqi Zhu. A short, informal session at the end of the C6.5 Theories of Deep Learning lecture, open to members of AIIMO.</p>
+      <div class="meta">12:30 · Lecture Theatre 2, Mathematical Institute</div></div></li>
+    <li class="hl"><div class="dt"><b>3</b><span>Dec</span><i>Thu</i></div><div>
+      <div class="kind">Oxford Mathematics Public Lecture</div>
+      <h3>The day mathematics changed: the AI crisis</h3>
+      <p>Alain Goriely on how computers, and now AI, are changing mathematical research, what the upheaval means for careers and research programmes, and the new possibilities it opens for learning, discovery and teaching. Alain Goriely is Statutory Professor of Mathematical Modelling at Oxford and Gresham Professor of Geometry.</p>
+      <div class="meta">17:00–18:00 · Andrew Wiles Building, Mathematical Institute · in person, registration through the Mathematical Institute</div>
+      <div class="meta">Online on the Oxford Mathematics YouTube channel from Thursday 17 December, 17:00, and any time after; no registration needed. Supported by XTX Markets.</div>
+      <a class="btn" href="https://www.youtube.com/c/OxfordMathematics" rel="noopener">Oxford Mathematics on YouTube</a></div></li>
+    <li><div class="dt"><b>8</b><span>Dec</span><i>Tue</i></div><div>
+      <div class="kind">Optopus Reading Group</div>
+      <h3>AI-assisted mathematical research: examples and workflow</h3>
+      <p>Kate Wenqi Zhu. How we trace AI-assisted proofs back to their sources and give credit, and where AI helps most: problems that reduce to exact identities and checkable certificates.</p>
+      <div class="meta">11:00–11:30 · Room S2.37, Mathematical Institute</div></div></li>
+    <li><div class="dt"><b>17</b><span>Dec</span><i>Thu</i></div><div>
+      <div class="kind">Online premiere</div>
+      <h3>Alain Goriely: The day mathematics changed: the AI crisis</h3>
+      <p>The public lecture of 3 December, broadcast for everyone.</p>
+      <div class="meta">17:00–18:00 · Oxford Mathematics YouTube channel, and any time after</div></div></li>
+    <li><div class="dt"><b>8</b><span>Jan</span><i>Fri</i></div><div>
+      <div class="kind">Early-career meeting · ICMS, Edinburgh</div>
+      <h3>Maths and AI: a meeting for early-career researchers</h3>
+      <p>Talks and a panel on community organising in the morning; small working groups in the afternoon, including one on constructive and ethical ways to use AI in research projects. Open to early-career researchers across the UK. Organised by Francesco Fournier-Facio (Heriot-Watt) and Emily Roff.</p>
+      <div class="meta">ICMS, Edinburgh · details from the organisers</div></div></li>
+    <li><div class="dt"><b>4</b><span>Feb</span><i>Wed</i></div><div>
+      <div class="kind">Numerical Analysis internal seminar</div>
+      <h3>AI agents on open problems in numerical linear algebra</h3>
+      <p>Kate Wenqi Zhu. Results on problems from the Open Problems in Numerical Linear Algebra catalogue, and the workflow behind them: how the proofs are made traceable, interpretable and independently checkable.</p>
+      <div class="meta">Hilary Term, week 3 · Mathematical Institute · 20 minutes and questions</div></div></li>
+    <li><div class="dt"><b>HT</b><span>2027</span><i>tba</i></div><div>
+      <div class="kind">AIIMO · AI in Mathematics Oxford</div>
+      <h3>A session on AI-assisted research workflows</h3>
+      <p>Kate Wenqi Zhu at a Hilary Term meeting of the student group. Date to be announced by AIIMO.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="band alt" id="series"><div class="wrap">
+  <h2>Series</h2>
+  <p class="lede">Regular places in Oxford to learn, read and argue about AI and mathematics.</p>
+  <div class="ser">
+    <div class="s"><div class="kind">Student reading group</div><h3>AIIMO: AI in Mathematics Oxford</h3><p>A student-run group reading and discussing how AI is used in mathematics, with invited speakers through the year.</p></div>
+    <div class="s"><div class="kind">Reading group</div><h3>Optopus</h3><p>The optimisation reading group at the Mathematical Institute.</p></div>
+    <div class="s"><div class="kind">Public lectures</div><h3>Oxford Mathematics Public Lectures</h3><p>Lectures for everyone, in the Andrew Wiles Building and online. Supported by XTX Markets.</p><a href="https://www.youtube.com/c/OxfordMathematics" rel="noopener">Watch past lectures</a></div>
+    <div class="s"><div class="kind">Seminar</div><h3>Numerical Analysis internal seminar</h3><p>Short research talks from the numerical analysis group, twenty minutes each, followed by questions.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="watch"><div class="wrap">
+  <h2>Watch</h2>
+  <p class="lede">Short films from Oxford Mathematics on AI and mathematics.</p>
+  <div class="vids">
+    <figure><div class="vf"><iframe src="https://www.youtube-nocookie.com/embed/2rFYBoIkpmE" title="My new partners · Oxford Mathematics" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption><b>My new partners</b><span>Oxford Mathematics · short</span></figcaption></figure>
+    <figure><div class="vf"><iframe src="https://www.youtube-nocookie.com/embed/R9VQnNv5SoI" title="AI does the math · Oxford Mathematics" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption><b>AI does the math</b><span>Oxford Mathematics · short</span></figcaption></figure>
+    <div class="vnote"><h3>Coming 17 December</h3><p>Alain Goriely's public lecture, The day mathematics changed: the AI crisis, on the Oxford Mathematics channel.</p><a class="btn" href="https://www.youtube.com/c/OxfordMathematics" rel="noopener">Oxford Mathematics channel</a></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="news"><div class="wrap">
+  <h2>From the Atlas</h2>
+  <p class="lede">News from questions mathematicians have asked us. Each item links to its thread.</p>
+  <ul class="news">
+    <li><time>30 Nov 2026</time><div><h3>Sign-regular interval conjecture: joint paper with the conjecturers nears completion</h3><p>With Jürgen Garloff and Mohammad Adm, the title is agreed and the manuscript is in final revision.</p><a href="/ask/#iv01">Thread</a></div></li>
+    <li><time>28 Nov 2026</time><div><h3>Blekherman–Dunbar–Sinn conjecture formalised in Lean</h3><p>Jingjing Wei's team completed the Lean 4 formalisation, with an independent kernel check. Every degree is settled.</p><a href="/ask/#bds">Thread</a></div></li>
+    <li><time>Nov 2026</time><div><h3>Deterministic eigenvalue separation for tridiagonal matrices</h3><p>An answer to the tridiagonal case of a question posed at the Simons Institute in 2025; on arXiv and under review.</p><a href="/ask/#ke02">Thread</a></div></li>
+    <li><time>17 Nov 2026</time><div><h3>Four questions on asymptotic tensor rank, with Qiyuan Chen</h3><p>Four new threads, one already partly closed with an exact value. One is this week's question of the week.</p><a href="/ask/#tensor-gap">Threads</a></div></li>
+  </ul>
+</div></section>
+
+<section class="band" id="tools"><div class="wrap">
+  <div class="tools">
+    <p><b>Trying AI on your own mathematics?</b> Open Math OS is a platform for AI-assisted mathematics in teams: open-weight models, formalisation, skills and subagents. Oxford mathematicians can apply for team accounts.</p>
+    <a class="btn" href="https://www.openmathmodel.org/" rel="noopener">Open Math OS</a>
+  </div>
+  <div class="tools">
+    <p><b>Running a talk or reading group on AI and mathematics?</b> Tell us and we will list it here.</p>
+    <a class="btn" href="mailto:wenqi.zhu@maths.ox.ac.uk?subject=Seminar%20listing">Send an event</a>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div>AI for Mathematics Atlas · Mathematical Institute, University of Oxford</div>
+  <div>Listings as of 30 November 2026. Corrections welcome.</div>
+</div></footer>
+</body>
+</html>
