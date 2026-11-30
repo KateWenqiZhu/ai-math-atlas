@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Questions · AI for Mathematics Atlas</title>
+<title>Ask your hardest question · AI for Mathematics Atlas</title>
 <meta name="description" content="Send the AI for Mathematics Atlas team your hardest mathematical question. A researcher reads every question and replies by email. Follow the questions mathematicians have asked and where each one stands.">
 <link rel="canonical" href="https://aimathatlas.org/ask/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,7 +194,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 <body>
 <nav aria-label="Sections"><div class="wrap">
   <a class="brand" href="/">AI for Mathematics <span>Atlas</span></a>
-  <a class="l on" href="/ask/" aria-current="page">Questions</a><a class="l" href="/#results">Results</a><a class="l" href="/sos-atlas/">SoS Atlas</a><a class="l" href="/news/">Seminars and news</a><a class="l" href="#threads">Threads</a><a class="l" href="#how">How we answer</a><a class="l" href="/#about">About</a>
+  <a class="l on" href="/ask/" aria-current="page">Ask a question</a><a class="l" href="/stories/">Stories</a><a class="l" href="/#results">Results</a><a class="l" href="/sos-atlas/">SoS Atlas</a><a class="l" href="/news/">News and events</a><a class="l" href="/#about">About</a>
 </div></nav>
 
 <header class="front band" id="top"><div class="wrap">
@@ -227,21 +227,11 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   <div class="trust"><span><b>Real names only</b> · every question is credited</span><span><b>A person replies</b> · usually within a day</span><span><b>Up to ten ideas</b> · every one checked</span></div>
 </div></header>
 
-<section class="board band" id="threads"><div class="wrap">
-  <div class="eyebrow">Questions in progress</div>
-  <h2>Asked by mathematicians, worked on in the open</h2>
-  <p class="lede">Every question keeps its thread: who asked it, where it was first raised, what we have found and what is still open. Statuses are updated by a person each week.</p>
-
-  <div class="qwk" id="qow"></div>
-
-  <div class="tbar" role="group" aria-label="Filter by status">
-    <button class="f" type="button" data-s="all" aria-pressed="true">All</button>
-    <button class="f" type="button" data-s="active" aria-pressed="false">Active</button>
-    <button class="f" type="button" data-s="partly" aria-pressed="false">Partly closed</button>
-    <button class="f" type="button" data-s="closed" aria-pressed="false">Closed</button>
-    <span class="sum" id="sum"></span>
-  </div>
-  <div class="threads" id="list"></div>
+<section class="board band" id="stories"><div class="wrap">
+  <div class="eyebrow">Stories</div>
+  <h2>Questions that became results</h2>
+  <p class="lede">Garloff's interval conjecture, a question from a Simons Institute workshop, a question Qiyuan Chen brought us: each has its story, from the question to the answer and the people who joined.</p>
+  <div style="margin-top:18px"><a class="btn p" href="/stories/">Read the stories</a></div>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
@@ -283,7 +273,7 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 
 <footer class="band"><div class="wrap">
   <div>AI for Mathematics Atlas · Mathematical Institute, University of Oxford</div>
-  <div>Statuses as of 30 November 2026. Questions can also be sent to <a href="mailto:wenqi.zhu@maths.ox.ac.uk">wenqi.zhu@maths.ox.ac.uk</a>.</div>
+  <div>Questions can also be sent to <a href="mailto:wenqi.zhu@maths.ox.ac.uk">wenqi.zhu@maths.ox.ac.uk</a>.</div>
 </div></footer>
 
 <script>
@@ -369,143 +359,5 @@ async function send(ev, me, ask) {
   done.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-/* threads. Real questions only. status: active | partly | closed.
-   posts: [date, who, text, key?]. Update statuses by hand each week. */
-const SITE = "https://katewenqizhu.github.io/assets/pdf";
-const THREADS = [
- {id:"tensor-gap",week:true,status:"active",field:"Tensors · asymptotic rank",
-  q:"Is there an explicit δ > 0 such that every tensor with asymptotic rank above three has asymptotic rank at least 3 + δ?",
-  by:"Raised with <b>Qiyuan Chen</b>",
-  from:"Question 2 of our note Four questions on asymptotic tensor rank and matrix multiplication (November 2026).",
-  known:"The question reduces to 3 × 3 × 3 tensors, and the first value above three is at most 4. If the matrix multiplication exponent ω is above 2, the small Coppersmith–Winograd tensor gives a value below 3.931.",
-  open:"No explicit δ is known. We are looking for a threshold and a finite power that certify the whole sublevel.",
-  why:"It is the first gap in the asymptotic spectrum above three, and it sits next to the exponent of matrix multiplication.",
-  posts:[["17 Nov 2026","Atlas team","Four questions written up with Qiyuan Chen; this one opened as a thread.",1],
-         ["Nov 2026","Atlas team","Reduction to the 3 × 3 × 3 format written out; a numerical length-14 decomposition is the proposed starting point for an upper-bound experiment."]]},
-
- {id:"iv01",status:"closed",field:"Matrix analysis · interval matrices",
-  q:"Do two vertex matrices certify a whole interval of nonsingular sign-regular matrices?",
-  by:"Asked by <b>Jürgen Garloff</b>, <b>Mohammad Adm</b> and <b>Jihad Titi</b>",
-  from:"Garloff's question on totally nonnegative interval matrices goes back to 1982; the general conjecture was stated by Garloff, Adm and Titi in 2016.",
-  known:"Yes, in every dimension and for every signature: two vertex matrices decide the whole interval.",
-  open:"With the conjecturers, we are now deriving sharper criteria for nonsingular sign-regular matrices.",
-  posts:[["1982","Origin","Garloff raises the interval question for totally nonnegative matrices."],
-         ["2016","Origin","Garloff, Adm and Titi state the general conjecture for sign-regular matrices."],
-         ["Oct 2026","Atlas team","A proof in full generality is sent to Professor Garloff.",1],
-         ["Nov 2026","Atlas team","Jürgen Garloff and Mohammad Adm join the work; together we start on sharper criteria."],
-         ["30 Nov 2026","Atlas team","Joint manuscript: title agreed, final revisions under way."]],
-  links:[["Paper",SITE+"/interval-matrices/2026-11/iv01-paper.pdf"]],
-  authors:"W. Zhu, J. Garloff, M. Adm, K. Zou and P. Nie"},
-
- {id:"ke02",status:"partly",field:"Numerical linear algebra · eigenvalues",
-  q:"Can a deterministic diagonal perturbation separate the eigenvalues of every Hermitian tridiagonal matrix?",
-  by:"Asked by <b>Aleksandros Sobczyk</b>; posed at the Simons Institute",
-  from:"Raised by Sobczyk in his deterministic analysis of Hermitian eigenproblems, and posed as Problem 3.2, Deterministic Minami perturbation, at the Simons Institute workshop Linear Systems and Eigenvalue Problems (Berkeley, October 2025).",
-  known:"Yes for tridiagonal matrices: D = t · diag(1, …, n), with t found in O(log n) steps, gives gap(T + D) > cδ²n⁻¹² while ‖D‖ ≤ δ.",
-  open:"The general question, deterministic pseudospectral shattering for arbitrary matrices.",
-  posts:[["Oct 2025","Origin","Posed as Problem 3.2 at the Simons Institute workshop."],
-         ["Nov 2026","Atlas team","Deterministic algorithm for the tridiagonal case; on arXiv, under review.",1],
-         ["Nov 2026","Atlas team","Aleksandros Sobczyk reads the paper; a discussion on the general case is planned for early December."]],
-  links:[["arXiv:2611.21055","https://arxiv.org/abs/2611.21055"]],
-  authors:"W. Zhu and P. Nie"},
-
- {id:"tr23",status:"partly",field:"Tensors · asymptotic rank",
-  q:"Are the sublevels of asymptotic tensor rank irreducible?",
-  by:"Asked by <b>Christandl, Hoeberechts, Nieuwboer, Vrana and Zuiddam</b>; brought to us by <b>Qiyuan Chen</b>",
-  from:"Asked at the end of Asymptotic tensor rank is characterized by polynomials (STOC 2025), after proving that the sublevels are Zariski closed.",
-  known:"No in order four: an explicit counterexample.",
-  open:"Order three. A reducible three-mode sublevel would refute the asymptotic rank conjecture.",
-  posts:[["2025","Origin","Christandl, Hoeberechts, Nieuwboer, Vrana and Zuiddam ask whether the sublevels are irreducible."],
-         ["Autumn 2026","Atlas team","The question comes to us through discussions with Qiyuan Chen."],
-         ["Nov 2026","Atlas team","Explicit order-four counterexample; manuscript with Qiyuan Chen.",1],
-         ["Now","Atlas team","Order three remains open and active."]],
-  links:[["Paper",SITE+"/tensor-rank/2026-11/tr23-paper.pdf"]],
-  authors:"W. Zhu, Q. Chen and P. Nie"},
-
- {id:"bds",status:"closed",field:"Real algebraic geometry · sums of squares",
-  q:"Is every sum of squares of ternary forms of degree 2d a sum of d + 1 squares?",
-  by:"The <b>Blekherman–Dunbar–Sinn</b> conjecture; Lean formalisation with <b>Jingjing Wei</b>",
-  from:"Blekherman, Dunbar and Sinn conjectured that the Pythagoras number of ternary forms of degree 2d is d + 1.",
-  known:"Yes, for every d ≥ 2, and d + 1 is sharp. The whole proof is formalised in Lean 4, with an independent kernel check.",
-  open:"Nothing in the statement. Next: journal submission.",
-  posts:[["Nov 2026","Atlas team","One proof for every degree."],
-         ["23 Nov 2026","Atlas team","Jingjing Wei's team takes on the Lean 4 formalisation."],
-         ["28 Nov 2026","Atlas team","Formalisation complete and checked independently; every degree settled.",1]],
-  authors:"W. Zhu, S. Cui, J. Wei, K. Zou and P. Nie"},
-
- {id:"tensor-values",status:"partly",field:"Tensors · quantum functionals",
-  q:"Which values do the quantum functionals take on 3 × 3 × 3 tensors?",
-  by:"Raised with <b>Qiyuan Chen</b>",
-  from:"Question 3 of Four questions on asymptotic tensor rank and matrix multiplication (November 2026).",
-  known:"At symmetric weights, the largest value on unstable tensors is exactly 2.980600720…, the value (A(t)B(t)²)^{1/3}/t at the positive root of 4t⁵ + 2t⁴ + 2t³ + t² − 3t − 3. The gap below three is about 0.0194.",
-  open:"The full list of values, and the gap at general weights.",
-  ev:"written proof, not yet reviewed",
-  posts:[["17 Nov 2026","Atlas team","Exact largest unstable value at symmetric weights, with its Gibbs certificate.",1]]},
-
- {id:"tensor-finite",status:"active",field:"Tensors · asymptotic rank",
-  q:"Does asymptotic tensor rank take only finitely many values on 3 × 3 × 3 tensors?",
-  by:"Raised with <b>Qiyuan Chen</b>",
-  from:"Question 1 of Four questions on asymptotic tensor rank and matrix multiplication (November 2026).",
-  known:"The values are well ordered and each sublevel is closed. Finiteness is equivalent to a uniform bound on the number of irreducible components. On tight tensors the question reduces to two explicit curves.",
-  open:"A uniform bound on the exceptional parameters along the two curves.",
-  posts:[["17 Nov 2026","Atlas team","Reduction to two curves written out; the exceptional parameters are algebraic.",1]]},
-
- {id:"omega",status:"active",field:"Complexity · matrix multiplication",
-  q:"Which degenerations of multiplication tensors could bring the exponent ω below 9/4?",
-  by:"Raised with <b>Qiyuan Chen</b>",
-  from:"Question 4 of Four questions on asymptotic tensor rank and matrix multiplication (November 2026).",
-  known:"An obstruction: with a shared three-dimensional leg, every degeneration between these partial direct sums respects the Amanov–van den Berg–Zuiddam formal value.",
-  open:"A four-dimensional shared leg, and the lower bound R(M₃) ≥ 18.",
-  posts:[["17 Nov 2026","Atlas team","Obstruction for a three-dimensional shared leg; four dimensions is the next case.",1]]}
-];
-
-const STL = {active:"Active", partly:"Partly closed", closed:"Closed"};
-const sup2 = s => s.replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>");
-const mail = (kind, t) => {
-  const subj = (kind === "f" ? "Follow: " : "Introduce me: ") + t.q.slice(0, 80);
-  const body = kind === "f"
-    ? "Please add me to the followers of this question.\n\nName:\nInstitution:\n"
-    : "I work on this question too and would like to be introduced to the people who asked or follow it.\n\nName:\nInstitution:\nWhat I work on:\n";
-  return `mailto:${TEAM}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-};
-const card = t => `
-<details class="th" id="${t.id}" data-s="${t.status}">
-  <summary>
-    <div class="fld">${t.field}</div>
-    <div class="q">${t.q}</div>
-    <div class="by">${t.by}</div>
-    <div class="rt"><span class="st ${t.status}">${STL[t.status]}</span><span class="more">Thread</span></div>
-  </summary>
-  <div class="tb">
-    <p class="note" style="margin-top:14px">${t.from}</p>
-    <div class="stand">
-      <div><h4>What we know</h4><p>${sup2(t.known)}${t.ev ? `<span class="ev">${t.ev}</span>` : ""}</p></div>
-      <div><h4>Still open</h4><p>${t.open}</p></div>
-    </div>
-    <ol class="posts">${t.posts.map(p => `<li class="${p[3] ? "k" : ""}"><div class="d">${p[0]}<span>${p[1]}</span></div><p>${p[2]}</p></li>`).join("")}</ol>
-    <div class="acts">
-      ${(t.links || []).map(l => `<a class="btn" href="${l[1]}" rel="noopener">${l[0]}</a>`).join("")}
-      <a class="btn" href="${mail("f", t)}">Follow</a>
-      <a class="btn" href="${mail("i", t)}">I work on this too</a>
-      ${t.authors ? `<small>${t.authors}</small>` : ""}
-    </div>
-  </div>
-</details>`;
-
-const wk = THREADS.find(t => t.week);
-$("#qow").innerHTML = `<div><span class="tag">Question of the week</span><h3>${wk.q}</h3><p>${wk.by}. ${wk.why}</p><a class="btn" href="#${wk.id}" style="margin-top:6px">Open the thread</a></div>
-  <div class="side"><p><b>What we know.</b> ${wk.known}</p><p><b>Still open.</b> ${wk.open}</p><p style="color:var(--mute);font-size:13px">Chosen by a person on the team each Monday.</p></div>`;
-
-const list = $("#list");
-list.innerHTML = THREADS.map(card).join("");
-const counts = THREADS.reduce((a, t) => (a[t.status]++, a), {active:0, partly:0, closed:0});
-$("#sum").textContent = `${counts.active} active · ${counts.partly} partly closed · ${counts.closed} closed`;
-document.querySelectorAll(".tbar .f").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".tbar .f").forEach(x => x.setAttribute("aria-pressed", x === b));
-  list.querySelectorAll(".th").forEach(d => d.hidden = !(b.dataset.s === "all" || d.dataset.s === b.dataset.s));
-}));
-document.querySelector('a[href="#' + wk.id + '"]').addEventListener("click", () => { $("#" + wk.id).open = true; });
-const openHash = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.open = true; };
-openHash(); addEventListener("hashchange", openHash);
 }
 </script>
