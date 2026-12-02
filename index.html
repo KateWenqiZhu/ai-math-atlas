@@ -125,34 +125,81 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 @media(max-width:600px){nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:14px;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}.brand{flex:none;font-size:16px}nav a.l{flex:none;white-space:nowrap}}
 .newb{display:inline-flex;gap:10px;align-items:baseline;margin-bottom:14px;padding:6px 12px;border:1px solid var(--gold);border-radius:999px;color:#f3e3bd;text-decoration:none;font-size:13.5px;line-height:1.35;max-width:100%}.newb b{flex:none;white-space:nowrap;color:#001a3a;background:var(--gold);border-radius:6px;padding:0 6px;font-size:12px}.newb:hover{background:rgba(217,169,58,.12)}
+.hbox{margin-top:22px;border:1px solid #2c5f9e;border-radius:16px;background:var(--panel);padding:14px;box-shadow:0 18px 60px rgba(0,10,30,.45)}
+.hbox label{display:block;color:var(--gold);font-weight:600;font-size:14px;margin:0 2px 6px}
+.hbox textarea{width:100%;border:0;background:transparent;color:var(--ink);font:16.5px/1.55 Inter,sans-serif;resize:vertical;padding:4px 2px}
+.hbox textarea::placeholder{color:#7f97b8}
+.hbox textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.hrow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.reply{border:1px solid var(--gold);border-radius:18px;background:linear-gradient(180deg,rgba(217,169,58,.1),rgba(6,41,79,.7));padding:22px}
+.rtop{display:flex;align-items:center;gap:8px;color:var(--gold);font-weight:600;font-size:13.5px}
+.rtop .dot{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.reply ol{list-style:none;counter-reset:r;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.reply li{counter-increment:r;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 12px}
+.reply li::before{content:counter(r);grid-row:span 2;width:30px;height:30px;border-radius:8px;background:var(--sky);color:#001a3a;font:700 14px "Inter Tight";display:grid;place-items:center}
+.reply li b{font-family:"Inter Tight";font-size:17px}
+.reply li span{color:#d6e1f0;font-size:14.5px}
+.rbot{margin-top:16px;border-top:1px solid rgba(217,169,58,.45);padding-top:12px;color:#e9dcc0;font-size:14.5px}
+.rbot b{color:var(--ink)}
+.fig.wf{margin-top:22px;max-width:980px}
+@media(min-width:901px){.hero .grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}}
+@media(max-width:600px){.newb{border-radius:14px}}
+.hero h1{font-size:clamp(34px,4.2vw,54px)}
+.reply{margin-top:64px}
+@media(max-width:900px){.reply{margin-top:0}}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.lc{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.lc p{margin:0;color:var(--mute);font-size:14.5px}
+.lt{align-self:flex-start;font-size:12px;font-weight:700;color:#001a3a;background:var(--gold);border-radius:6px;padding:2px 8px}
+.dept{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:rgba(6,41,79,.6)}
+.dept p{margin:0;color:var(--mute);font-size:15px}.dept b{color:var(--ink)}
+#results .stats{margin-top:18px}
+@media(max-width:900px){.learn{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <nav aria-label="Sections"><div class="wrap">
   <a class="brand" href="#top">AI for Mathematics <span>Atlas</span></a>
-  <a class="l ask" href="/ask/">Ask a question</a><a class="l" href="/stories/">Stories</a><a class="l" href="#results">Results</a><a class="l" href="/sos-atlas/">SoS Atlas</a><a class="l" href="/news/">News and events</a><a class="l" href="#pursuing">Pursuing</a><a class="l" href="#workflow">Workflow</a><a class="l" href="#papers">Papers</a><a class="l" href="#about">About</a>
+  <a class="l ask" href="/ask/">Community</a><a class="l" href="/stories/">Stories</a><a class="l" href="#results">Results</a><a class="l" href="/sos-atlas/">SoS Atlas</a><a class="l" href="/news/">News and events</a><a class="l" href="#pursuing">Pursuing</a><a class="l" href="#workflow">Workflow</a><a class="l" href="#papers">Papers</a><a class="l" href="#about">About</a>
 </div></nav>
 
 <header class="hero band" id="top"><div class="wrap">
   <div class="grid">
     <div>
-      <a class="newb" href="https://doi.org/10.5281/zenodo.24690767" rel="noopener"><b>New</b> Improved bound for the Goldbach conjecture: Theorem (1+1.70845) on the Goldbach Conjecture and Theorem (1−1.67293) on the Twin Prime Conjecture →</a>
-      <div class="eyebrow">Traceable multi-agent mathematics · Oxford</div>
-      <h1>One lead, many lanes, every step on the record</h1>
-      <p class="lede">A human expert chooses the question. A lead agent splits it into lanes run on different models. Every claim is checked by a different model, by Lean where possible, and kept with its evidence. Results are ranked by importance, each with its status.</p>
-      <div class="cta"><a class="btn p" href="#results">See the results</a><a class="btn" href="/ask/">Send us your hardest question</a></div>
-      <p class="hard">We welcome the hardest questions you have: a conjecture you care about, a bound you think is not tight, a proof you want checked. A researcher on our team reads every question and replies by email.</p>
+      <div class="eyebrow">Open to everyone · Started at Oxford Mathematics</div>
+      <h1>An open community for traceable, teachable mathematics with AI</h1>
+      <p class="lede">Bring a question. It stays yours, with your name on it. Every step is on the record, so you can follow it, check it and learn from it.</p>
+      <form class="hbox" action="/ask/" method="get">
+        <label for="hq">What are you working on?</label>
+        <textarea id="hq" name="q" rows="3" maxlength="6000" placeholder="A result you want to understand, a bound you think is not tight, a conjecture you care about" required></textarea>
+        <input type="hidden" name="go" value="1">
+        <div class="hrow"><span class="who">A first reply straight away; a person reads every question.</span><button class="btn p" type="submit">Explore it together</button></div>
+      </form>
+      <div class="cta"><a class="btn" href="/stories/">See questions others brought</a><a class="btn" href="#results">See the results</a></div>
     </div>
-    <div class="fig" role="img" aria-label="Animated diagram: a human expert sets a question; a lead agent dispatches research lanes to four model families; findings flow into a shared evidence log, are reviewed by a different model, and enter the record. One lane is closed after a failed check.">
-      <svg id="flow" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="reply" aria-label="What a first reply contains">
+      <div class="rtop"><span class="dot"></span>Atlas · first reply, written by AI</div>
+      <ol>
+        <li><b>Where it stands</b><span>Known, solved, partly solved or open, as far as the literature shows.</span></li>
+        <li><b>Related literature</b><span>The closest papers, and which part of each is relevant. Every link comes from a live search.</span></li>
+        <li><b>Four routes to try</b><span>Four different ideas, each with a first step and a way to check it.</span></li>
+        <li><b>At Oxford</b><span>Courses for the background; groups and seminars working nearby.</span></li>
+      </ol>
+      <div class="rbot"><b>Then a person.</b> Our project lead reads your question. If it is selected, we bring in people who may be interested in it, and everyone who contributes is named.</div>
     </div>
   </div>
   <div class="pstrip">
-    <div class="ps x"><h3>Cross-model</h3><p>No model checks its own work. Lanes run on Claude, Codex, DeepSeek and Qwen; each result is reviewed by a different model, and Lean is the neutral referee.</p></div>
-    <div class="ps"><h3>Teachable and traceable</h3><p>Every lemma and number points back to a source or a computation, so a specialist can follow it.</p></div>
-    <div class="ps"><h3>Every theorem becomes a skill</h3><p>A finished proof becomes a reusable procedure for the next problem.</p></div>
-    <div class="ps"><h3>Not scattered knowledge</h3><p>Results are joined into one atlas. <a href="/sos-atlas/">SoS Atlas</a> maps which classes of polynomials have exact sum-of-squares certificates, and how to find them.</p></div>
+    <div class="ps"><h3>Traceable</h3><p>Every lemma, number and reference points back to its source, and every question to the person who asked it.</p></div>
+    <div class="ps"><h3>Trackable</h3><p>Each question carries an honest status: active, partly closed or closed. Failed routes are kept, with the reason they failed.</p></div>
+    <div class="ps"><h3>Teachable</h3><p>A finished proof becomes a reusable skill, and every reply points to the courses and groups that can take you further.</p></div>
+    <div class="ps x"><h3>Cross-model</h3><p>No model checks its own work. Lanes run on Claude, Codex, DeepSeek and Qwen, and Lean is the neutral referee where possible.</p></div>
   </div>
+
+</div></header>
+
+<section class="band" id="results"><div class="wrap">
+  <h2>Results, by importance</h2>
+  <p class="lede">Ranked by the potential impact of the result if it holds. Within each group, results we have already written up come first.</p>
   <div class="stats">
     <div class="stat"><b>79</b><span>research lanes opened since autumn 2026</span></div>
     <div class="stat"><b>87</b><span>statements accepted after cross-model review</span></div>
@@ -160,26 +207,35 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <div class="stat"><b>500</b><span>open problems from public catalogues triaged</span></div>
   </div>
   <div class="notice"><b>Status first.</b> These are AI-assisted working results. Unless a card says "arXiv" or "under review", nothing here is peer reviewed yet. Corrections are welcome.</div>
-</div></header>
-
-<section class="band" id="results"><div class="wrap">
-  <h2>Results, by importance</h2>
-  <p class="lede">Ranked by the potential impact of the result if it holds. Within each group, results we have already written up come first.</p>
   <div class="chips" role="group" aria-label="Filter by status"></div>
   <div id="res"></div>
 </div></section>
 
-<section class="ask band" id="ask"><div class="wrap">
-  <div>
-    <h2>We welcome your hardest questions</h2>
-    <p class="lede">So far we have worked mostly on numerical linear algebra, polynomial optimisation and complexity theory. We would like questions from other fields too. You get a first reply straight away, and a specialist follows up within a few days. Questions are accepted under a real name, and the person who asks is credited on anything that comes of it.</p>
+<section class="band" id="community" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="eyebrow">How the community works</div>
+  <h2>Your question, on the record</h2>
+  <p class="lede">The Atlas is a shared record of questions and how they move forward. Anyone can bring one: a student meeting a topic for the first time, or a researcher with a conjecture. Each question keeps the name of the person who asked it.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Bring a question</h3><p>Write it as precisely as you can. You get a first reply straight away, written by AI and labelled as such, with its sources.</p></div>
+    <div class="step"><div class="n">2</div><h3>A person reads it</h3><p>Leave your name and email, and our project lead reads it. A person usually writes back within a few days.</p></div>
+    <div class="step"><div class="n">3</div><h3>People join in</h3><p>If a question is selected, we bring in people who may be interested. Same questions are combined, and the people asking them introduced.</p></div>
+    <div class="step"><div class="n">4</div><h3>Everyone is credited</h3><p>Each question we take on gets its own page. The person who asked and every contributor are named on anything that comes of it.</p></div>
   </div>
-  <form class="box" action="/ask/" method="get">
-    <label class="who" for="hq">Your question</label>
-    <textarea id="hq" name="q" rows="4" maxlength="6000" placeholder="A conjecture you care about, a bound you think is not tight, a proof you want checked" style="width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,sans-serif;padding:10px 12px;resize:vertical"></textarea>
-    <button class="btn p copy" type="submit">Continue</button>
-    <div class="who" style="margin-top:8px">Or write to wenqi.zhu@maths.ox.ac.uk</div>
-  </form>
+  <div class="cta"><a class="btn p" href="/ask/">Bring a question</a><a class="btn" href="/stories/">Read the stories so far</a></div>
+</div></section>
+
+<section class="band" id="learn"><div class="wrap">
+  <div class="eyebrow">Learning together</div>
+  <h2>A clean way to use AI in mathematics, learnt by doing</h2>
+  <p class="lede">Many students ask the same thing: how should we learn mathematics now? Our answer is to practise in the open, on real questions, with every step checked and credited.</p>
+  <div class="learn">
+    <div class="lc"><span class="lt">Hands-on</span><h3>Working groups</h3><p>Not a talk to sit through. A lead brings a problem and its background; participants explore it during the week with their own AI workflows, then meet to check arguments and share what worked and what failed.</p></div>
+    <div class="lc"><span class="lt">In preparation</span><h3>An open lecture series</h3><p>How to build a research workflow with AI: framing a good question, opening many routes, judging what AI produces, and keeping every step traceable.</p></div>
+    <div class="lc"><span class="lt">With students</span><h3>Reading groups and talks</h3><p>We work with student-led groups on AI in mathematics, and give talks on our practice. Upcoming sessions are listed under <a href="/news/">News and events</a>.</p></div>
+  </div>
+  <div class="dept">
+    <p><b>Alongside the department.</b> Oxford Mathematics sets out its response to AI, through four task forces, on its page <a href="https://www.maths.ox.ac.uk/about-us/ai-and-oxford-mathematics" rel="noopener">AI and Oxford Mathematics</a>. The Atlas is a working example of one practice: open, traceable and teachable.</p>
+  </div>
 </div></section>
 
 <section class="band" id="pursuing"><div class="wrap">
@@ -190,6 +246,10 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 <section class="band" id="workflow" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
   <h2>How a result earns its place</h2>
+  <p class="lede">A human expert chooses the question. A lead agent splits it into lanes run on different models. Every claim is checked by a different model, by Lean where possible, and kept with its evidence.</p>
+    <div class="fig wf" role="img" aria-label="Animated diagram: a human expert sets a question; a lead agent dispatches research lanes to four model families; findings flow into a shared evidence log, are reviewed by a different model, and enter the record. One lane is closed after a failed check.">
+      <svg id="flow" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>An exact question</h3><p>The human expert fixes the statement first. A weaker statement is never substituted to make a proof pass.</p></div>
     <div class="step"><div class="n">2</div><h3>Lanes in parallel</h3><p>The lead agent opens lanes, one idea each. Failed routes are kept, with the reason they failed.</p></div>
@@ -207,7 +267,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <section class="band about" id="about"><div class="wrap">
   <div>
     <h2>About the Atlas</h2>
-    <p class="lede">The Atlas was started by researchers at the Mathematical Institute, University of Oxford, and is led by Kate Wenqi Zhu. It began in autumn 2026 to test one idea: different AI models can work on hard mathematics together, if every step is recorded, checked by another model, and understood by a human before anything is claimed.</p>
+    <p class="lede">The Atlas is an open community started by researchers at the Mathematical Institute, University of Oxford, and is led by Kate Wenqi Zhu. It began in autumn 2026 to test one idea: different AI models can work on hard mathematics together, if every step is recorded, checked by another model, and understood by a human before anything is claimed.</p>
     <p class="lede">Ping Nie is the main collaborator on the catalogue results. Co-authors of each result are named on its card. The people named are responsible for every statement and manuscript.</p>
   </div>
   <div class="person">
@@ -222,7 +282,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 <footer class="band"><div class="wrap">
   <div>Kate Wenqi Zhu · Mathematical Institute, University of Oxford · AI for Mathematics Atlas</div>
-  <div>Statuses as of 30 November 2026. Corrections welcome.</div>
+  <div>Statuses as of 2 December 2026. Corrections welcome.</div>
 </div></footer>
 
 <script>
