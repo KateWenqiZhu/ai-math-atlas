@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Questions · Atlas admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#001a3a;--panel:#06294f;--line:#1d4677;--ink:#eef4fb;--mute:#a9bdd8;--sky:#5aa9ff;--gold:#d9a93a;--green:#5fd3a2;--coral:#ff8a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+h1{font:700 26px "Inter Tight",Inter,sans-serif;margin:0}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mute{color:var(--mute)}
+button,.btn{font:600 14px Inter,sans-serif;border-radius:9px;border:1px solid #2c5f9e;background:transparent;color:var(--ink);padding:8px 14px;cursor:pointer}
+button.p{background:var(--sky);border-color:var(--sky);color:#001a3a}
+input,select{font:15px Inter,sans-serif;padding:9px 12px;border-radius:9px;border:1px solid #355f92;background:#00142e;color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#login{max-width:380px;margin:12vh auto;border:1px solid #2c5f9e;border-radius:16px;background:var(--panel);padding:26px;display:grid;gap:12px}
+#login .err{color:var(--coral);min-height:20px;font-size:14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 14px}
+.bar input{flex:1;min-width:200px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel)}
+.stat b{display:block;font:700 22px "Inter Tight"}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px;margin-bottom:12px}
+.card.h{border-color:var(--gold)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px}
+.tag.h{background:var(--gold);color:#001a3a}.tag.a{border:1px solid #355f92;color:var(--mute)}
+.q{margin:10px 0 6px;font-size:16px;white-space:pre-wrap}
+.who{font-size:14px}.who a{color:var(--sky)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--sky);font-size:14px}
+.md{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.md h4{font:600 12px Inter;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin:12px 0 4px}
+.md p,.md li{font-size:14.5px}.md ul,.md ol{padding-left:22px;margin:0 0 6px}
+.md a{color:var(--sky);overflow-wrap:anywhere}
+.nv{font-size:12px;color:var(--coral);border:1px dashed var(--coral);border-radius:5px;padding:0 5px}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form id="login" autocomplete="off">
+    <h1>Atlas questions</h1>
+    <div class="mute">For the project team. Enter the admin password.</div>
+    <label for="pw" class="hide">Admin password</label>
+    <input id="pw" type="password" placeholder="Admin password" autocomplete="current-password" required>
+    <button class="p" type="submit">Open</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+
+  <main id="app" class="hide">
+    <div class="top">
+      <div><h1>Atlas questions</h1><div class="mute" id="sub"></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="reload" type="button">Refresh</button><button id="csv" type="button">Download CSV</button><button id="out" type="button">Sign out</button></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <label for="find" class="hide">Search</label>
+      <input id="find" type="search" placeholder="Search questions, names, institutions">
+      <label for="show" class="hide">Show</label>
+      <select id="show"><option value="all">All questions</option><option value="h">Passed to the project lead</option><option value="a">AI reply only</option></select>
+    </div>
+    <div id="list"></div>
+  </main>
+</div>
+<script>
+{
+const ENDPOINT = "https://atlas-ask.kate-s-zhu.workers.dev";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let items = [], total = 0, token = "";
+try { token = sessionStorage.getItem("atlas-admin") || ""; } catch (e) {}
+
+function inline(s){return s.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).replace(/\(link not verified\)/g,'<span class="nv">link not verified</span>');}
+function md(src){const L=esc(src).split(/\r?\n/);let o="",l=null;const c=()=>{if(l){o+=`</${l}>`;l=null}};for(const r of L){const x=r.trimEnd();let m;if(!x.trim()){c();continue}if((m=x.match(/^#{2,4}\s+(.*)$/))){c();o+=`<h4>${inline(m[1])}</h4>`;continue}if((m=x.match(/^\s*\d+[.)]\s+(.*)$/))){if(l!=="ol"){c();o+="<ol>";l="ol"}o+=`<li>${inline(m[1])}</li>`;continue}if((m=x.match(/^\s*[-*•]\s+(.*)$/))){if(l!=="ul"){c();o+="<ul>";l="ul"}o+=`<li>${inline(m[1])}</li>`;continue}c();o+=`<p>${inline(x)}</p>`}c();return o}
+function typeset(el){if(window.renderMathInElement){try{renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})}catch(e){}}}
+const when = t => { try { return new Date(t).toLocaleString("en-GB", {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}); } catch (e) { return t; } };
+
+async function load() {
+  $("#err").textContent = "";
+  const r = await fetch(ENDPOINT + "/admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token }) }).catch(() => null);
+  if (!r) { $("#err").textContent = "Could not reach the service."; return false; }
+  if (r.status === 401) { $("#err").textContent = "That password is not right."; return false; }
+  if (!r.ok) { $("#err").textContent = "The service returned an error (" + r.status + ")."; return false; }
+  const d = await r.json(); items = d.items || []; total = d.total || items.length;
+  try { sessionStorage.setItem("atlas-admin", token); } catch (e) {}
+  $("#login").classList.add("hide"); $("#app").classList.remove("hide");
+  render(); return true;
+}
+
+function render() {
+  const h = items.filter(x => x.asker).length;
+  const today = new Date().toISOString().slice(0, 10);
+  const t = items.filter(x => String(x.created).startsWith(today)).length;
+  $("#sub").textContent = total > items.length ? `Showing the latest ${items.length} of ${total}` : `${total} questions`;
+  $("#stats").innerHTML = `<div class="stat"><b>${total}</b><span class="mute">questions</span></div><div class="stat"><b>${h}</b><span class="mute">passed to the project lead</span></div><div class="stat"><b>${t}</b><span class="mute">today</span></div>`;
+  const f = $("#find").value.trim().toLowerCase(), show = $("#show").value;
+  const rows = items.filter(x => (show === "all" || (show === "h") === !!x.asker) &&
+    (!f || [x.question, x.area, x.asker && x.asker.name, x.asker && x.asker.institution, x.asker && x.asker.email].join(" ").toLowerCase().includes(f)));
+  $("#list").innerHTML = rows.length ? rows.map(x => `
+    <article class="card ${x.asker ? "h" : ""}">
+      <div class="meta"><span>${esc(when(x.created))}</span>${x.asker ? '<span class="tag h">Passed to the project lead</span>' : '<span class="tag a">AI reply only</span>'}${x.area ? `<span>${esc(x.area)}</span>` : ""}<span>${esc(x.id)}</span></div>
+      <div class="q">${esc(x.question)}</div>
+      ${x.asker ? `<div class="who"><b>${esc(x.asker.name)}</b> · ${esc(x.asker.institution)} · <a href="mailto:${esc(x.asker.email)}?subject=${encodeURIComponent("Your question on the AI for Mathematics Atlas")}">${esc(x.asker.email)}</a>${x.asker.page ? ` · ${esc(x.asker.page)}` : ""}</div>` : ""}
+      ${x.answer ? `<details><summary>AI first reply</summary><div class="md">${md(x.answer)}</div></details>` : ""}
+    </article>`).join("") : '<div class="empty">No questions match.</div>';
+  document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { if (d.open) typeset(d); }, { once: true }));
+}
+
+function csv() {
+  const cols = ["created","id","status","name","institution","email","page","area","question","answer"];
+  const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const lines = [cols.join(",")].concat(items.map(x => [x.created, x.id, x.asker ? "passed to project lead" : "AI reply only", x.asker && x.asker.name, x.asker && x.asker.institution, x.asker && x.asker.email, x.asker && x.asker.page, x.area, x.question, x.answer].map(q).join(",")));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type: "text/csv" }));
+  a.download = "atlas-questions-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
+}
+
+$("#login").addEventListener("submit", e => { e.preventDefault(); token = $("#pw").value.trim(); load(); });
+$("#reload").addEventListener("click", load);
+$("#csv").addEventListener("click", csv);
+$("#out").addEventListener("click", () => { try { sessionStorage.removeItem("atlas-admin"); } catch (e) {} location.reload(); });
+$("#find").addEventListener("input", render);
+$("#show").addEventListener("change", render);
+if (token) load(); else $("#pw").focus();
+}
+</script>
+</body>
+</html>
