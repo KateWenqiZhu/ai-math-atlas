@@ -145,7 +145,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 @media(min-width:901px){.hero .grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}}
 @media(max-width:600px){.newb{border-radius:14px}}
 .hero h1{font-size:clamp(34px,4.2vw,54px)}
-.reply{margin-top:64px}
+
 @media(max-width:900px){.reply{margin-top:0}}
 .learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
 .lc{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
@@ -177,15 +177,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
       </form>
       <div class="cta"><a class="btn" href="/stories/">See questions others brought</a><a class="btn" href="#results">See the results</a></div>
     </div>
-    <div class="reply" aria-label="What a first reply contains">
-      <div class="rtop"><span class="dot"></span>Atlas · first reply, written by AI</div>
-      <ol>
-        <li><b>Where it stands</b><span>Known, solved, partly solved or open, as far as the literature shows.</span></li>
-        <li><b>Related literature</b><span>The closest papers, and which part of each is relevant. Every link comes from a live search.</span></li>
-        <li><b>Four routes to try</b><span>Four different ideas, each with a first step and a way to check it.</span></li>
-        <li><b>At Oxford</b><span>Courses for the background; groups and seminars working nearby.</span></li>
-      </ol>
-      <div class="rbot"><b>Then a person.</b> Our project lead reads your question. If it is selected, we bring in people who may be interested in it, and everyone who contributes is named.</div>
+    <div class="fig" role="img" aria-label="Animated diagram: a human expert sets a question; a lead agent dispatches research lanes to four model families; findings flow into a shared evidence log, are reviewed by a different model, and enter the record. One lane is closed after a failed check.">
+      <svg id="flow" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet"></svg>
     </div>
   </div>
   <div class="pstrip">
@@ -247,9 +240,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <section class="band" id="workflow" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
   <h2>How a result earns its place</h2>
   <p class="lede">A human expert chooses the question. A lead agent splits it into lanes run on different models. Every claim is checked by a different model, by Lean where possible, and kept with its evidence.</p>
-    <div class="fig wf" role="img" aria-label="Animated diagram: a human expert sets a question; a lead agent dispatches research lanes to four model families; findings flow into a shared evidence log, are reviewed by a different model, and enter the record. One lane is closed after a failed check.">
-      <svg id="flow" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet"></svg>
-    </div>
+    
   <div class="steps">
     <div class="step"><div class="n">1</div><h3>An exact question</h3><p>The human expert fixes the statement first. A weaker statement is never substituted to make a proof pass.</p></div>
     <div class="step"><div class="n">2</div><h3>Lanes in parallel</h3><p>The lead agent opens lanes, one idea each. Failed routes are kept, with the reason they failed.</p></div>
