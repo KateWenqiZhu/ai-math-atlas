@@ -157,8 +157,45 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 h1,h2{font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.005em}
 </style>
+<meta name="robots" content="noindex, nofollow">
+<script>
+(function(){var ok=false;try{ok=sessionStorage.getItem("sos-ok")==="1"}catch(e){}
+if(!ok)document.documentElement.classList.add("sos-locked");})();
+</script>
+<style>
+html.sos-locked body>*:not(#sos-gate){display:none!important}
+#sos-gate{display:none}
+html.sos-locked #sos-gate{display:grid;min-height:100vh;place-items:center;padding:24px}
+#sos-gate .box{width:min(420px,100%);border:1px solid #2c5f9e;border-radius:16px;background:rgba(6,41,79,.85);padding:28px;text-align:center}
+#sos-gate h1{font:700 26px "Inter Tight",Inter,sans-serif;margin:0 0 6px;color:#fff}
+#sos-gate p{margin:0 0 18px;color:#a9bdd8;font-size:15px}
+#sos-gate input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid #355f92;background:#001a3a;color:#fff;font:16px Inter,sans-serif;text-align:center;letter-spacing:.2em}
+#sos-gate input:focus-visible{outline:2px solid #d9a93a;outline-offset:2px}
+#sos-gate button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#5aa9ff;color:#001a3a;font:600 16px Inter,sans-serif;cursor:pointer}
+#sos-gate .err{min-height:20px;margin-top:10px;color:#ff8a7a;font-size:14px}
+#sos-gate a{color:#5aa9ff;font-size:14px}
+</style>
 </head>
 <body>
+<div id="sos-gate" role="dialog" aria-labelledby="sos-gate-title">
+  <form class="box" id="sos-form" autocomplete="off">
+    <h1 id="sos-gate-title">SoS Atlas</h1>
+    <p>This page is open to invited readers. Enter the access code to continue.</p>
+    <label for="sos-code" style="position:absolute;left:-9999px">Access code</label>
+    <input id="sos-code" type="password" inputmode="text" autocapitalize="characters" placeholder="Access code" required>
+    <button type="submit">Enter</button>
+    <div class="err" id="sos-err" role="alert"></div>
+    <a href="/">Back to the AI for Mathematics Atlas</a>
+  </form>
+</div>
+<script>
+(function(){var f=document.getElementById("sos-form");if(!f)return;
+var i=document.getElementById("sos-code");if(document.documentElement.classList.contains("sos-locked"))i.focus();
+f.addEventListener("submit",function(e){e.preventDefault();
+if(i.value.trim().toUpperCase()==="SOS"){try{sessionStorage.setItem("sos-ok","1")}catch(x){}document.documentElement.classList.remove("sos-locked");window.scrollTo(0,0);}
+else{document.getElementById("sos-err").textContent="That code is not right.";i.select();}});})();
+</script>
+
 <nav aria-label="Sections"><div class="wrap">
   <a class="brand" href="/">AI for Mathematics <span>Atlas</span></a>
   <a class="l" href="/ask/">Community</a><a class="l" href="/stories/">Stories</a><a class="l" href="/#results">Results</a><a class="l on" href="/sos-atlas/" aria-current="page">SoS Atlas</a><a class="l" href="/news/">News and events</a><a class="l" href="#loop">How it works</a><a class="l" href="#skills">Skills</a><a class="l" href="#examples">Worked examples</a><a class="l" href="#atlas">The atlas</a>
