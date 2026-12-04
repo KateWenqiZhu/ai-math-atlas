@@ -113,14 +113,15 @@ function render() {
       <div class="q">${esc(x.question)}</div>
       ${x.asker ? `<div class="who"><b>${esc(x.asker.name)}</b> · ${esc(x.asker.institution)} · <a href="mailto:${esc(x.asker.email)}?subject=${encodeURIComponent("Your question on the AI for Mathematics Atlas")}">${esc(x.asker.email)}</a>${x.asker.page ? ` · ${esc(x.asker.page)}` : ""}</div>` : ""}
       ${x.answer ? `<details><summary>AI first reply</summary><div class="md">${md(x.answer)}</div></details>` : ""}
+      ${(x.turns || []).length ? `<details><summary>Follow-up conversation (${x.turns.length / 2} more rounds)</summary>${x.turns.map(t => `<div class="md"><b>${t.role === "assistant" ? "AI" : "Asker"}</b>${t.role === "assistant" ? md(t.content) : `<p>${esc(t.content)}</p>`}</div>`).join("")}</details>` : ""}
     </article>`).join("") : '<div class="empty">No questions match.</div>';
   document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { if (d.open) typeset(d); }, { once: true }));
 }
 
 function csv() {
-  const cols = ["created","id","status","name","institution","email","page","area","question","answer"];
+  const cols = ["created","id","status","name","institution","email","page","area","question","answer","followups"];
   const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
-  const lines = [cols.join(",")].concat(items.map(x => [x.created, x.id, x.asker ? "passed to project lead" : "AI reply only", x.asker && x.asker.name, x.asker && x.asker.institution, x.asker && x.asker.email, x.asker && x.asker.page, x.area, x.question, x.answer].map(q).join(",")));
+  const lines = [cols.join(",")].concat(items.map(x => [x.created, x.id, x.asker ? "passed to project lead" : "AI reply only", x.asker && x.asker.name, x.asker && x.asker.institution, x.asker && x.asker.email, x.asker && x.asker.page, x.area, x.question, x.answer, (x.turns || []).map(t => (t.role === "assistant" ? "AI: " : "Asker: ") + t.content).join("\n\n")].map(q).join(",")));
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type: "text/csv" }));
   a.download = "atlas-questions-" + new Date().toISOString().slice(0, 10) + ".csv"; a.click();
 }

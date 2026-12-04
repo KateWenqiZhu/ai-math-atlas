@@ -210,6 +210,30 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 .prog li.now{color:var(--ink)}.prog li.now::before{border-color:var(--gold);animation:tp 1s infinite}
 .prog li.done{color:var(--mute)}.prog li.done::before{background:var(--sky);border-color:var(--sky)}
 .msg.ans{background:rgba(6,41,79,.85);border:1px solid #2c5f9e}
+.tail{display:grid;gap:12px}
+.rn{display:none}
+@media(min-width:1360px){.rn{display:block;position:fixed;right:18px;top:96px;width:236px;z-index:5;text-align:left;background:rgba(6,41,79,.92);border:1px solid var(--gold);border-radius:16px;padding:16px 16px 14px;box-shadow:0 18px 50px rgba(0,10,30,.45);transition:opacity .2s}
+.rn.off{opacity:0;pointer-events:none}}
+.rn-k{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.rn-steps{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:10px;counter-reset:s}
+.rn-steps li{counter-increment:s;display:grid;grid-template-columns:24px 1fr;column-gap:8px;opacity:.55;transition:opacity .2s}
+.rn-steps li::before{content:counter(s);grid-row:span 2;width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font:600 12px/20px Inter;text-align:center}
+.rn-steps li.on{opacity:1}.rn-steps li.on::before{background:var(--gold);color:#001a3a}
+.rn-steps li.done{opacity:.8}.rn-steps li.done::before{content:"✓"}
+.rn-steps b{font-size:14.5px;color:var(--ink);line-height:1.3}.rn-steps span{font-size:12.8px;line-height:1.45;color:var(--mute)}
+.nexts{display:grid;gap:8px;text-align:left}
+.nexts .nl{font-size:12.5px;color:var(--gold);font-weight:600}
+.nexts .nb{display:flex;flex-wrap:wrap;gap:8px}
+.nexts button{border:1px solid #2c5f9e;background:rgba(6,41,79,.6);color:var(--ink);border-radius:999px;padding:8px 14px;font:14px/1.35 Inter,sans-serif;text-align:left;cursor:pointer;max-width:100%}
+.nexts button:hover{border-color:var(--sky);background:rgba(90,169,255,.12)}
+.nexts button.fill::after{content:" ✎";color:var(--gold)}
+.rn .btn{width:100%;margin-top:4px;justify-content:center}
+.remind{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px dashed var(--gold);border-radius:14px;padding:10px 14px;font-size:14.5px;color:var(--mute);text-align:left;background:rgba(217,169,58,.05)}
+.remind b{color:var(--ink)}
+.reply{border:1px solid #2c5f9e;border-radius:16px;background:var(--panel);padding:10px 12px}
+.reply textarea{width:100%;min-height:64px;resize:vertical;border:0;background:transparent;color:var(--ink);font:16px/1.5 Inter,sans-serif;padding:4px 4px 8px}
+.reply textarea::placeholder{color:#7f97b8}
+.reply .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .md h4{font:600 13px Inter;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin:16px 0 6px}
 .md h4:first-child{margin-top:2px}
 .md p{margin:0 0 8px;font-size:15.5px}
@@ -230,7 +254,17 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   <a class="l on" href="/ask/" aria-current="page">Community</a><a class="l" href="/stories/">Stories</a><a class="l" href="/#results">Results</a><a class="l" href="/sos-atlas/">SoS Atlas</a><a class="l" href="/news/">News and events</a><a class="l" href="/#about">About</a>
 </div></nav>
 
-<header class="front band" id="top"><div class="wrap">
+<header class="front band" id="top">
+<aside class="rn" id="rn" aria-label="How it works">
+  <div class="rn-k">How it works</div>
+  <ol class="rn-steps">
+    <li data-s="1" class="on"><b>Ask</b><span>An AI first reply: where the question stands, related literature, four routes to try, and Oxford resources.</span></li>
+    <li data-s="2"><b>Keep exploring</b><span>Talk it through as long as you like: pick a route, open a reference, or tell us about your own work.</span></li>
+    <li data-s="3"><b>Submit with your real name</b><span>A person reads it. Your name stays on the question, on its page and on any paper that comes from it.</span></li>
+  </ol>
+  <button class="btn p" type="button" id="rnb">Ask your question first</button>
+</aside>
+<div class="wrap">
   <div class="eyebrow">Open to everyone · Started at Oxford Mathematics</div>
   <h1>An open community for traceable, teachable mathematics with AI</h1>
   <p class="lede">Bring a question. It stays yours, with your name on it. Every step is on the record, so you can follow it, check it and learn from it.</p>
@@ -271,8 +305,8 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 
 <section class="band" id="how"><div class="wrap">
   <div class="eyebrow">What happens to your question</div>
-  <h2>A first reply now, a person next</h2>
-  <p class="lede">The first reply is written by AI and says so. It shows its sources, so you can check every one. A person then reads your question and decides how we can help.</p>
+  <h2>A conversation now, a person next</h2>
+  <p class="lede">The first reply is written by AI and says so. It shows its sources, so you can check every one. You can keep talking it through with the AI for several rounds; a person then reads your question and decides how we can help.</p>
   <div class="cad">
     <div class="c"><div class="when">Straight away</div><h3>A first reply in four parts</h3><ul>
       <li><b>Where it stands:</b> known, solved, partly solved or open, as far as the literature shows.</li>
@@ -366,9 +400,11 @@ function typeset(el) {
     try { renderMathInElement(el, { delimiters: [{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}], throwOnError: false }); } catch (e) {}
   }
 }
-const bubble = (cls, html) => { const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html; thread.appendChild(d); return d; };
+let tail = null;
+const bubble = (cls, html) => { const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html; if (tail && tail.parentNode) thread.insertBefore(d, tail); else thread.appendChild(d); return d; };
 
-let question = "", area = "", qid = "", answerText = "";
+let question = "", area = "", qid = "", answerText = "", handed = false, firstNext = [];
+const convo = [];
 
 composer.addEventListener("submit", async e => {
   e.preventDefault();
@@ -388,7 +424,7 @@ composer.addEventListener("submit", async e => {
     try {
       const r = await fetch(ENDPOINT.replace(/\/$/, "") + "/answer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, area }) });
       const d = await r.json().catch(() => ({}));
-      if (r.ok && d.answer) { ok = true; qid = d.id; answerText = d.answer; }
+      if (r.ok && d.answer) { ok = true; qid = d.id; answerText = d.answer; firstNext = d.next || []; }
       else why = d.error || String(r.status);
     } catch (x) { why = "network"; }
   }
@@ -398,19 +434,119 @@ composer.addEventListener("submit", async e => {
   if (ok) {
     const a = bubble("team ans", `<div class="from">Atlas · first reply, written by AI</div><div class="md">${md(answerText)}</div><p class="note">Written by AI from a live web search; not yet checked by a person. Links marked "link not verified" did not come from the search. Read the sources before relying on them.</p>`);
     typeset(a);
+    openChat(); setStep(2); showNext(firstNext, true);
+    return;
   } else {
     const msg = why === "rate_limited" ? "You have asked several questions in the last hour, so the first reply is paused for a while."
       : why === "busy" ? "Many people are asking at the moment, so the AI first reply is paused."
       : "The AI first reply is not available right now.";
     bubble("team", `<div class="from">Atlas</div><p>${msg} Your question still reaches a person: leave your details below and our project lead will read it.</p>`);
   }
-  handover(me);
+  handover(me); rnb.textContent = "Submit with my real name";
 });
 
-function handover(me) {
-  const h = bubble("team", `
+const rn = $("#rn"), rnb = $("#rnb");
+function setStep(n) { rn.querySelectorAll(".rn-steps li").forEach(li => { const k = +li.dataset.s; li.className = k < n ? "done" : k === n ? "on" : ""; }); }
+function fallbackNext(first) {
+  const zh = /[\u4e00-\u9fff]/.test(question);
+  if (first) return zh
+    ? [{ kind: "ask", text: "我们先展开第一条路线，第一步具体怎么做？" }, { kind: "ask", text: "最相关的那篇参考文献，能带我读一下关键部分吗？" }, { kind: "ask", text: "这四条路线各自的难点在哪里？" }, { kind: "fill", text: "我的背景和目前的工作是……" }]
+    : [{ kind: "ask", text: "Let's explore route 1: what is the first concrete step?" }, { kind: "ask", text: "Walk me through the key part of the most relevant reference" }, { kind: "ask", text: "Where is each of the four routes most likely to get stuck?" }, { kind: "fill", text: "My background and current work are in ..." }];
+  return zh
+    ? [{ kind: "ask", text: "再深入一步，下一步该做什么？" }, { kind: "ask", text: "能举一个具体的小例子吗？" }, { kind: "fill", text: "我是这样理解的：" }]
+    : [{ kind: "ask", text: "Go one step deeper: what should I do next?" }, { kind: "ask", text: "Can you show a small concrete example?" }, { kind: "fill", text: "Here is how I see it: " }];
+}
+function showNext(list, first) {
+  document.querySelectorAll(".nexts").forEach(x => x.remove());
+  if (!tail) return;
+  if (!Array.isArray(list) || !list.length) list = fallbackNext(first);
+  const box = document.createElement("div"); box.className = "nexts";
+  box.innerHTML = `<div class="nl">Where next? Pick one, or write your own</div><div class="nb"></div>`;
+  for (const it of list.slice(0, 4)) {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = it.text;
+    if (it.kind === "fill") b.className = "fill";
+    b.addEventListener("click", () => {
+      const fq = $("#fq"); if (!fq || fq.disabled) return;
+      fq.value = it.text; fq.dispatchEvent(new Event("input"));
+      if (it.kind === "fill") { fq.value = it.text.replace(/\s*(\.\.\.|…+)\s*$/, " "); fq.dispatchEvent(new Event("input")); fq.focus(); fq.setSelectionRange(fq.value.length, fq.value.length); }
+      else $("#reply").requestSubmit();
+    });
+    box.querySelector(".nb").appendChild(b);
+  }
+  thread.insertBefore(box, tail);
+  typeset(box);
+}
+function openForm() {
+  const f = $("#who");
+  if (f) { f.scrollIntoView({ behavior: "smooth", block: "center" }); f.querySelector("input").focus({ preventScroll: true }); return; }
+  if (!tail) { q.scrollIntoView({ behavior: "smooth", block: "center" }); q.focus({ preventScroll: true }); return; }
+  $("#remind").classList.add("hide");
+  handover(null, $("#slot")); setStep(3);
+  const g = $("#who"); g.scrollIntoView({ behavior: "smooth", block: "center" }); g.querySelector("input").focus({ preventScroll: true });
+}
+rnb.addEventListener("click", () => { if (!handed) openForm(); });
+if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => rn.classList.toggle("off", !e.isIntersecting)), { rootMargin: "0px 0px -35% 0px" }).observe($("#top"));
+
+function openChat() {
+  tail = document.createElement("div");
+  tail.className = "tail";
+  tail.innerHTML = `
+    <div class="remind" id="remind"><span><b>Want a person to take this further?</b> Submit your question with your real name any time, and our project lead will read the whole conversation.</span><button class="btn sp" type="button" id="leave">Submit with my real name</button></div>
+    <div id="slot"></div>
+    <form class="reply" id="reply" novalidate>
+      <textarea id="fq" maxlength="4000" placeholder="Keep going: ask a follow-up, push back on a route, or try one step together…"></textarea>
+      <div class="bar"><span class="count" id="fleft"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="again2">New question</button><button class="btn p" id="fgo" type="submit" disabled>Send</button></span></div>
+    </form>`;
+  thread.appendChild(tail);
+  const fq = $("#fq"), fgo = $("#fgo"), reply = $("#reply");
+  fq.addEventListener("input", () => { fgo.disabled = fq.value.trim().length < 2; });
+  fq.addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && !fgo.disabled) reply.requestSubmit(); });
+  $("#again2").addEventListener("click", () => { location.href = "/ask/"; });
+  $("#leave").addEventListener("click", () => { openForm(); setStep(3); });
+  rnb.textContent = "Submit with my real name";
+  reply.addEventListener("submit", ask2);
+  fq.focus({ preventScroll: true });
+}
+
+async function ask2(e) {
+  e.preventDefault();
+  const fq = $("#fq"), fgo = $("#fgo");
+  const msg = fq.value.trim();
+  if (msg.length < 2 || fgo.disabled) return;
+  fq.value = ""; fgo.disabled = true; fq.disabled = true;
+  document.querySelectorAll(".nexts").forEach(x => x.remove());
+  const me = bubble("me", ""); me.textContent = msg;
+  const wait = bubble("team", `<div class="from">Atlas · AI</div><ul class="prog"><li class="now">Thinking it through</li></ul>`);
+  wait.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  let d = {}, r = null;
+  try { r = await fetch(ENDPOINT.replace(/\/$/, "") + "/followup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: qid, message: msg }) }); d = await r.json().catch(() => ({})); } catch (x) {}
+  wait.remove();
+  if (r && r.ok && d.answer) {
+    convo.push(["You", msg], ["AI", d.answer]);
+    const a = bubble("team ans", `<div class="from">Atlas · AI</div><div class="md">${md(d.answer)}</div>`);
+    typeset(a);
+    showNext(d.next, false);
+    if (typeof d.left === "number") $("#fleft").textContent = d.left > 0 && d.left <= 5 ? `${d.left} messages left in this conversation` : "";
+    if (d.left <= 0) { $("#reply").classList.add("hide"); bubble("team", `<div class="from">Atlas</div><p>This conversation has reached its length limit.${handed ? "" : " Submit it with your real name so a person can pick it up from here."}</p>`); }
+  } else {
+    const why = d.error || "";
+    const text = why === "rate_limited" ? "You have sent many messages in the last hour, so the AI is paused for a while."
+      : why === "busy" ? "Many people are asking at the moment, so the AI is paused."
+      : why === "conversation_full" ? "This conversation has reached its length limit."
+      : why === "person_daily" ? "You have reached today's message limit. Please come back tomorrow."
+      : "The AI could not reply just now. Please try again in a moment.";
+    bubble("team", `<div class="from">Atlas</div><p>${text}${handed ? "" : " You can still submit it with your real name so a person reads the conversation."}</p>`);
+    if (why !== "conversation_full" && why !== "person_daily") fq.value = msg;
+  }
+  fq.disabled = false; fgo.disabled = fq.value.trim().length < 2;
+}
+
+function handover(me, slot) {
+  const h = slot ? Object.assign(document.createElement("div"), { className: "msg team" }) : bubble("team", "");
+  if (slot) slot.appendChild(h);
+  h.innerHTML = (`
     <div class="from">Atlas</div>
-    <p><b>Would you like a person to take this further?</b> Leave your details and we pass your question to our project lead. If it is selected, we contact people in our network who may be interested in it, and a person usually writes back within a few days.</p>
+    <p><b>Would you like a person to take this further?</b> Leave your details and we pass your question${slot ? " and this conversation" : ""} to our project lead. If it is selected, we contact people in our network who may be interested in it, and a person usually writes back within a few days.</p>
     <form class="form" id="who" novalidate>
       <label><span>Full name <span class="req">*</span></span><input name="name" autocomplete="name" required></label>
       <label><span>Institution <span class="req">*</span></span><input name="inst" autocomplete="organization" required></label>
@@ -418,9 +554,10 @@ function handover(me) {
       <label><span>Web page or ORCID</span><input name="page" autocomplete="url"></label>
       <label class="consent"><input type="checkbox" name="ok" required><span>Show my name as the person who asked this question, on its public page and on any paper that comes from it.</span></label>
       <div class="err" id="err" role="alert"></div>
-      <div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" type="submit">Send to our project lead</button><button class="btn" type="button" id="again">Ask another question</button></div>
+      <div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" type="submit">Send to our project lead</button>${slot ? '<button class="btn" type="button" id="later">Not now</button>' : '<button class="btn" type="button" id="again">Ask another question</button>'}</div>
     </form>`);
-  $("#again").addEventListener("click", () => { location.href = "/ask/"; });
+  if (slot) $("#later").addEventListener("click", () => { h.remove(); $("#remind").classList.remove("hide"); setStep(2); });
+  else $("#again").addEventListener("click", () => { location.href = "/ask/"; });
   $("#who").addEventListener("submit", ev => send(ev, h));
 }
 
@@ -443,15 +580,17 @@ async function send(ev, h) {
   if (W3F_KEY) {
     try {
       const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ access_key: W3F_KEY, subject: "Atlas question: " + question.slice(0, 70).replace(/\s+/g, " "), from_name: "AI for Mathematics Atlas", replyto: who.email, name: who.name, email: who.email, message: text + (answerText ? `\n\n--- AI first reply ---\n${answerText}` : "") }) });
+        body: JSON.stringify({ access_key: W3F_KEY, subject: "Atlas question: " + question.slice(0, 70).replace(/\s+/g, " "), from_name: "AI for Mathematics Atlas", replyto: who.email, name: who.name, email: who.email, message: text + (answerText ? `\n\n--- AI first reply ---\n${answerText}` : "") + convo.map(([w, t]) => `\n\n--- ${w} ---\n${t}`).join("") }) });
       const j = await r.json().catch(() => ({})); mailed = r.ok && j.success !== false;
     } catch (x) {}
   }
   const viaMail = !stored && !mailed;
   if (viaMail) location.href = `mailto:${TEAM}?subject=${encodeURIComponent("Atlas question: " + question.slice(0, 60).replace(/\s+/g, " "))}&body=${encodeURIComponent(text)}`;
-  h.remove();
+  h.remove(); handed = true; setStep(4);
+  rnb.textContent = qid ? `Submitted · ${qid}` : "Submitted"; rnb.disabled = true;
   const first = esc(who.name.split(/\s+/)[0]);
-  const done = bubble("team", `
+  const done = (tail ? (() => { const x = Object.assign(document.createElement("div"), { className: "msg team" }); $("#slot").appendChild(x); return x; })() : bubble("team", ""));
+  done.innerHTML = (`
     <div class="from">Atlas</div>
     <p><b>Thank you, ${first}. Your question is with our project lead.</b>${qid ? ` Reference ${esc(qid)}.` : ""}</p>
     ${viaMail ? "<p>One last step: your email app has opened with everything filled in. Press <b>Send</b> there to hand it over.</p>" : ""}
@@ -460,7 +599,7 @@ async function send(ev, h) {
       <li><i>2</i><span>If yours is selected, we contact people in our network who may be interested in it.</span></li>
       <li><i>3</i><span>A person usually writes to you at <b>${esc(who.email)}</b> within a few days.</span></li>
     </ul>
-    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/stories/">See how other questions went</a><a class="btn" href="/ask/">Ask another question</a></div>`);
+    ${tail ? "<p>You can keep talking with the AI below; our project lead will see the whole conversation.</p>" : '<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/stories/">See how other questions went</a><a class="btn" href="/ask/">Ask another question</a></div>'}`);
   done.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
