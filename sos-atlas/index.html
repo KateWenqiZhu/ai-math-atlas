@@ -165,7 +165,7 @@ h1,h2{font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-weight:600;
 if(!ok)document.documentElement.classList.add("sos-locked");})();
 </script>
 <style>
-html.sos-locked body>*:not(#sos-gate){display:none!important}
+html.sos-locked body>*:not(#sos-gate):not(.pi-note):not(style){display:none!important}
 #sos-gate{display:none}
 html.sos-locked #sos-gate{display:grid;min-height:100vh;place-items:center;padding:24px}
 #sos-gate .box{width:min(420px,100%);border:1px solid #2c5f9e;border-radius:16px;background:rgba(6,41,79,.85);padding:28px;text-align:center}
@@ -198,6 +198,8 @@ if(i.value.trim().toUpperCase()==="SOS"){try{sessionStorage.setItem("sos-ok","1"
 else{document.getElementById("sos-err").textContent="That code is not right.";i.select();}});})();
 </script>
 
+<style>.pi-note{background:#00152e;border-bottom:1px solid rgba(217,169,58,.35);color:#b9c7da;font:13px/1.5 Inter,system-ui,sans-serif;text-align:center;padding:7px 16px}.pi-note a{color:#d9a93a;text-decoration:underline;text-underline-offset:2px}.pi-note b{color:#e8eef7;font-weight:600}</style>
+<div class="pi-note" role="note"><b>A personal initiative</b> by Kate Wenqi Zhu, contributing to <a href="https://www.maths.ox.ac.uk/about-us/ai-and-oxford-mathematics">AI and Oxford Mathematics</a>. These are personal pages and they do not represent the views of the Mathematical Institute or the University of Oxford.</div>
 <nav aria-label="Sections"><div class="wrap">
   <a class="brand" href="/">AI for Mathematics <span>Atlas</span></a>
   <a class="l" href="/ask/">Community</a><a class="l" href="/stories/">Stories</a><a class="l" href="/#results">Results</a><a class="l on" href="/sos-atlas/" aria-current="page">SoS Atlas</a><a class="l" href="/news/">News and events</a><a class="l" href="#loop">How it works</a><a class="l" href="#skills">Skills</a><a class="l" href="#examples">Worked examples</a><a class="l" href="#atlas">The atlas</a>
@@ -526,6 +528,7 @@ else{document.getElementById("sos-err").textContent="That code is not right.";i.
 <footer class="band"><div class="wrap">
   <div>SoS Atlas · part of the <a href="/">AI for Mathematics Atlas</a> · Mathematical Institute, University of Oxford</div>
   <div>Statuses as of 28 November 2026. Corrections welcome.</div>
+  <div>These are personal pages and they do not represent the views of the Mathematical Institute or the University of Oxford. For the department's work on AI, see <a href="https://www.maths.ox.ac.uk/about-us/ai-and-oxford-mathematics">AI and Oxford Mathematics</a>.</div>
 </div></footer>
 
 <script>
